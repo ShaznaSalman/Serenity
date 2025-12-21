@@ -38,3 +38,20 @@ class _WebFrame extends StatelessWidget {
   static const _maxWidth = 600.0;
 
   @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    if (!kIsWeb || mq.size.width <= _maxWidth) return child;
+    return ColoredBox(
+      color: Theme.of(context).colorScheme.surfaceContainerLowest,
+      child: Center(
+        child: SizedBox(
+          width: _maxWidth,
+          child: MediaQuery(
+            data: mq.copyWith(size: Size(_maxWidth, mq.size.height)),
+            child: ClipRect(child: child),
+          ),
+        ),
+      ),
+    );
+  }
+}
