@@ -18,3 +18,17 @@ Future<void> main() async {
   };
   try {
     await PrayerAlertService.instance.init();
+  } catch (e) {
+    // Reminders are optional; never block the app from starting.
+    debugPrint('Notification setup failed: $e');
+  }
+
+  runApp(
+    ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+      ],
+      child: const SerenityApp(),
+    ),
+  );
+}
