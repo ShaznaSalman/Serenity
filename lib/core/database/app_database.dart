@@ -38,3 +38,23 @@ DateTime dayOf(DateTime dt) => DateTime(dt.year, dt.month, dt.day);
     YogaSessions,
     SavedYogaFlows,
   ],
+)
+class AppDatabase extends _$AppDatabase {
+  AppDatabase([QueryExecutor? executor]) : super(executor ?? openConnection());
+
+  @override
+  int get schemaVersion => 6;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+        onCreate: (m) => m.createAll(),
+        onUpgrade: (m, from, to) async {
+          if (from < 2) {
+            // v2: Faith module.
+            await m.createTable(salahLogs);
+            await m.createTable(quranBookmarks);
+            await m.createTable(quranSessions);
+            await m.createTable(dhikrLogs);
+            await m.createTable(fastLogs);
+            await m.createTable(customDuas);
+          }
