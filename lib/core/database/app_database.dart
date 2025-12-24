@@ -98,3 +98,23 @@ class AppDatabase extends _$AppDatabase {
           ..orderBy([(t) => OrderingTerm.desc(t.createdAt)])
           ..limit(limit))
         .watch();
+  }
+
+  Stream<Mood?> watchLatestMoodToday() {
+    final start = dayOf(DateTime.now());
+    final end = start.add(const Duration(days: 1));
+    return (select(moods)
+          ..where((t) =>
+              t.createdAt.isBiggerOrEqualValue(start) &
+              t.createdAt.isSmallerThanValue(end))
+          ..orderBy([(t) => OrderingTerm.desc(t.createdAt)])
+          ..limit(1))
+        .watchSingleOrNull();
+  }
+
+  // -------------------------------------------------------------- Journal
+  Future<int> insertJournalEntry(JournalEntriesCompanion entry) =>
+      into(journalEntries).insert(entry);
+
+  Future<bool> deleteJournalEntry(int id) async {
+    final count =
