@@ -118,3 +118,23 @@ class AppDatabase extends _$AppDatabase {
 
   Future<bool> deleteJournalEntry(int id) async {
     final count =
+        await (delete(journalEntries)..where((t) => t.id.equals(id))).go();
+    return count > 0;
+  }
+
+  Stream<List<JournalEntry>> watchJournalEntries() {
+    return (select(journalEntries)
+          ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]))
+        .watch();
+  }
+
+  // --------------------------------------------------------------- Habits
+  Future<int> insertHabit(HabitsCompanion habit) => into(habits).insert(habit);
+
+  Future<void> archiveHabit(int id) =>
+      (update(habits)..where((t) => t.id.equals(id)))
+          .write(const HabitsCompanion(archived: Value(true)));
+
+  Stream<List<Habit>> watchActiveHabits() {
+    return (select(habits)
+          ..where((t) => t.archived.equals(false))
