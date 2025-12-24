@@ -78,3 +78,23 @@ class AppDatabase extends _$AppDatabase {
             await m.createTable(oneRepMaxes);
           }
           if (from < 6) {
+            // v6: Yoga.
+            await m.createTable(yogaSessions);
+            await m.createTable(savedYogaFlows);
+          }
+        },
+        // Needed for ON DELETE CASCADE (e.g. deleting a routine's steps).
+        beforeOpen: (_) async {
+          await customStatement('PRAGMA foreign_keys = ON');
+          await syncBuiltinExercises();
+        },
+      );
+
+  // ---------------------------------------------------------------- Moods
+  Future<int> insertMood(MoodsCompanion mood) => into(moods).insert(mood);
+
+  Stream<List<Mood>> watchRecentMoods({int limit = 30}) {
+    return (select(moods)
+          ..orderBy([(t) => OrderingTerm.desc(t.createdAt)])
+          ..limit(limit))
+        .watch();
