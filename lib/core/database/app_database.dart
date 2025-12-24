@@ -58,3 +58,23 @@ class AppDatabase extends _$AppDatabase {
             await m.createTable(fastLogs);
             await m.createTable(customDuas);
           }
+          if (from < 3) {
+            // v3: Routines and day plan.
+            await m.createTable(routines);
+            await m.createTable(routineSteps);
+            await m.createTable(stepCompletions);
+          }
+          if (from < 4) {
+            // v4: Workouts.
+            await m.createTable(exercises);
+            await m.createTable(workoutTemplates);
+            await m.createTable(templateExercises);
+            await m.createTable(workouts);
+            await m.createTable(workoutSets);
+          }
+          if (from < 5) {
+            // v5: Programs.
+            await m.createTable(programEnrollments);
+            await m.createTable(oneRepMaxes);
+          }
+          if (from < 6) {
