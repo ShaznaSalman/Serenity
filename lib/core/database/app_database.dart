@@ -138,3 +138,23 @@ class AppDatabase extends _$AppDatabase {
   Stream<List<Habit>> watchActiveHabits() {
     return (select(habits)
           ..where((t) => t.archived.equals(false))
+          ..orderBy([(t) => OrderingTerm.asc(t.createdAt)]))
+        .watch();
+  }
+
+  Stream<List<HabitLog>> watchLogsForDay(DateTime day) {
+    final d = dayOf(day);
+    return (select(habitLogs)..where((t) => t.day.equals(d))).watch();
+  }
+
+  /// Toggles a habit's completion for [day]: inserts a log if absent,
+  /// removes it if already present.
+  Future<void> toggleHabitForDay(int habitId, DateTime day) async {
+    final d = dayOf(day);
+    final existing = await (select(habitLogs)
+          ..where((t) => t.habitId.equals(habitId) & t.day.equals(d)))
+        .get();
+    if (existing.isEmpty) {
+      await into(habitLogs).insert(
+        HabitLogsCompanion.insert(habitId: habitId, day: d),
+      );
