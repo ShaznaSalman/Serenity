@@ -158,3 +158,23 @@ class AppDatabase extends _$AppDatabase {
       await into(habitLogs).insert(
         HabitLogsCompanion.insert(habitId: habitId, day: d),
       );
+    } else {
+      await (delete(habitLogs)
+            ..where((t) => t.habitId.equals(habitId) & t.day.equals(d)))
+          .go();
+    }
+  }
+
+  /// Returns the current consecutive-day streak for a habit (ending today).
+  Future<int> currentStreak(int habitId) async {
+    final logs = await (select(habitLogs)
+          ..where((t) => t.habitId.equals(habitId)))
+        .get();
+    final days = logs.map((l) => dayOf(l.day)).toSet();
+    return computeStreak(days, DateTime.now());
+  }
+
+  // ------------------------------------------------------------ Gratitude
+  Future<int> insertGratitude(GratitudeEntriesCompanion entry) =>
+      into(gratitudeEntries).insert(entry);
+
