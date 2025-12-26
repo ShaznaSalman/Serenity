@@ -238,3 +238,23 @@ class AppDatabase extends _$AppDatabase {
           seconds: seconds,
           surah: Value(surah)));
 
+  /// Total seconds of Quran reading logged on [day].
+  Stream<int> watchQuranSecondsOn(DateTime day) {
+    final start = dayOf(day);
+    final end = start.add(const Duration(days: 1));
+    final sum = quranSessions.seconds.sum();
+    return (selectOnly(quranSessions)
+          ..addColumns([sum])
+          ..where(quranSessions.createdAt.isBiggerOrEqualValue(start) &
+              quranSessions.createdAt.isSmallerThanValue(end)))
+        .map((r) => r.read(sum) ?? 0)
+        .watchSingle();
+  }
+
+  // ---------------------------------------------------------------- Dhikr
+  Future<void> addDhikr(String phrase, int count) =>
+      into(dhikrLogs).insert(DhikrLogsCompanion.insert(
+          createdAt: DateTime.now(), phrase: phrase, count: count));
+
+  Stream<int> watchDhikrCountOn(DateTime day) {
+    final start = dayOf(day);
