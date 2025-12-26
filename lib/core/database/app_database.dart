@@ -198,3 +198,23 @@ class AppDatabase extends _$AppDatabase {
   }
 
   /// Cycles a prayer's mark for [day]: none -> prayed -> late -> none.
+  Future<void> cycleSalah(DateTime day, String prayer) async {
+    final d = dayOf(day);
+    final row = await (select(salahLogs)
+          ..where((t) => t.day.equals(d) & t.prayer.equals(prayer)))
+        .getSingleOrNull();
+    if (row == null) {
+      await into(salahLogs).insert(
+          SalahLogsCompanion.insert(day: d, prayer: prayer));
+    } else if (row.status == 'prayed') {
+      await (update(salahLogs)..where((t) => t.id.equals(row.id)))
+          .write(const SalahLogsCompanion(status: Value('late')));
+    } else {
+      await (delete(salahLogs)..where((t) => t.id.equals(row.id))).go();
+    }
+  }
+
+  // ---------------------------------------------------------------- Quran
+  Stream<List<QuranBookmark>> watchBookmarks() {
+    return (select(quranBookmarks)
+          ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]))
