@@ -218,3 +218,23 @@ class AppDatabase extends _$AppDatabase {
   Stream<List<QuranBookmark>> watchBookmarks() {
     return (select(quranBookmarks)
           ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]))
+        .watch();
+  }
+
+  /// Adds a bookmark, or removes it if that ayah is already bookmarked.
+  /// Returns true if the ayah is bookmarked afterwards.
+  Future<bool> toggleBookmark(int surah, int ayah) async {
+    final q = delete(quranBookmarks)
+      ..where((t) => t.surah.equals(surah) & t.ayah.equals(ayah));
+    if (await q.go() > 0) return false;
+    await into(quranBookmarks).insert(QuranBookmarksCompanion.insert(
+        surah: surah, ayah: ayah, createdAt: DateTime.now()));
+    return true;
+  }
+
+  Future<void> addQuranSession(int seconds, int? surah) =>
+      into(quranSessions).insert(QuranSessionsCompanion.insert(
+          createdAt: DateTime.now(),
+          seconds: seconds,
+          surah: Value(surah)));
+
