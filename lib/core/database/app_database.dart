@@ -178,3 +178,23 @@ class AppDatabase extends _$AppDatabase {
   Future<int> insertGratitude(GratitudeEntriesCompanion entry) =>
       into(gratitudeEntries).insert(entry);
 
+  Stream<List<GratitudeEntry>> watchGratitude() {
+    return (select(gratitudeEntries)
+          ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]))
+        .watch();
+  }
+
+  // ------------------------------------------------------------ Breathing
+  Future<int> insertBreathingSession(BreathingSessionsCompanion s) =>
+      into(breathingSessions).insert(s);
+
+  // ---------------------------------------------------------------- Salah
+  Stream<List<SalahLog>> watchSalahBetween(DateTime from, DateTime to) {
+    return (select(salahLogs)
+          ..where((t) =>
+              t.day.isBiggerOrEqualValue(dayOf(from)) &
+              t.day.isSmallerOrEqualValue(dayOf(to))))
+        .watch();
+  }
+
+  /// Cycles a prayer's mark for [day]: none -> prayed -> late -> none.
