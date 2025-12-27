@@ -258,3 +258,23 @@ class AppDatabase extends _$AppDatabase {
 
   Stream<int> watchDhikrCountOn(DateTime day) {
     final start = dayOf(day);
+    final end = start.add(const Duration(days: 1));
+    final sum = dhikrLogs.count.sum();
+    return (selectOnly(dhikrLogs)
+          ..addColumns([sum])
+          ..where(dhikrLogs.createdAt.isBiggerOrEqualValue(start) &
+              dhikrLogs.createdAt.isSmallerThanValue(end)))
+        .map((r) => r.read(sum) ?? 0)
+        .watchSingle();
+  }
+
+  // -------------------------------------------------------------- Fasting
+  Stream<List<FastLog>> watchFasts() {
+    return (select(fastLogs)..orderBy([(t) => OrderingTerm.desc(t.day)]))
+        .watch();
+  }
+
+  /// Sets the fast for [day] to [kind], or clears it when [kind] is null.
+  Future<void> setFast(DateTime day, String? kind) async {
+    final d = dayOf(day);
+    await (delete(fastLogs)..where((t) => t.day.equals(d))).go();
