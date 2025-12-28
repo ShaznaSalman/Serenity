@@ -278,3 +278,23 @@ class AppDatabase extends _$AppDatabase {
   Future<void> setFast(DateTime day, String? kind) async {
     final d = dayOf(day);
     await (delete(fastLogs)..where((t) => t.day.equals(d))).go();
+    if (kind != null) {
+      await into(fastLogs)
+          .insert(FastLogsCompanion.insert(day: d, kind: kind));
+    }
+  }
+
+  // ----------------------------------------------------------------- Duas
+  Stream<List<CustomDua>> watchCustomDuas() {
+    return (select(customDuas)
+          ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]))
+        .watch();
+  }
+
+  Future<int> insertCustomDua(CustomDuasCompanion d) =>
+      into(customDuas).insert(d);
+
+  Future<void> deleteCustomDua(int id) =>
+      (delete(customDuas)..where((t) => t.id.equals(id))).go();
+
+  // ------------------------------------------------------------- Routines
