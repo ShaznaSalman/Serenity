@@ -298,3 +298,23 @@ class AppDatabase extends _$AppDatabase {
       (delete(customDuas)..where((t) => t.id.equals(id))).go();
 
   // ------------------------------------------------------------- Routines
+  Stream<List<Routine>> watchRoutines() {
+    return (select(routines)
+          ..where((t) => t.archived.equals(false))
+          ..orderBy([
+            (t) => OrderingTerm.asc(t.sortOrder),
+            (t) => OrderingTerm.asc(t.id),
+          ]))
+        .watch();
+  }
+
+  Stream<Routine?> watchRoutine(int id) =>
+      (select(routines)..where((t) => t.id.equals(id))).watchSingleOrNull();
+
+  /// All steps of active routines, in routine then position order.
+  Stream<List<RoutineStep>> watchActiveSteps() {
+    final q = select(routineSteps).join([
+      innerJoin(routines, routines.id.equalsExp(routineSteps.routineId)),
+    ])
+      ..where(routines.archived.equals(false))
+      ..orderBy([
