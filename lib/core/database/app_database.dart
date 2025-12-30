@@ -338,3 +338,23 @@ class AppDatabase extends _$AppDatabase {
       final maxOrder = routines.sortOrder.max();
       final top = await (selectOnly(routines)..addColumns([maxOrder]))
           .map((r) => r.read(maxOrder))
+          .getSingle();
+      final id = await into(routines)
+          .insert(routine.copyWith(sortOrder: Value((top ?? 0) + 1)));
+      for (var i = 0; i < steps.length; i++) {
+        await into(routineSteps).insert(
+            steps[i].copyWith(routineId: Value(id), position: Value(i)));
+      }
+      return id;
+    });
+  }
+
+  Future<void> updateRoutine(int id, RoutinesCompanion data) =>
+      (update(routines)..where((t) => t.id.equals(id))).write(data);
+
+  Future<void> deleteRoutine(int id) =>
+      (delete(routines)..where((t) => t.id.equals(id))).go();
+
+  /// Adds a step at the end of [routineId].
+  Future<int> addStep(int routineId, RoutineStepsCompanion step) async {
+    final maxPos = routineSteps.position.max();
