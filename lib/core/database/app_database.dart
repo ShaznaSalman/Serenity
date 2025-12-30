@@ -318,3 +318,23 @@ class AppDatabase extends _$AppDatabase {
     ])
       ..where(routines.archived.equals(false))
       ..orderBy([
+        OrderingTerm.asc(routineSteps.routineId),
+        OrderingTerm.asc(routineSteps.position),
+      ]);
+    return q.watch().map((rows) => [for (final r in rows) r.readTable(routineSteps)]);
+  }
+
+  Stream<List<RoutineStep>> watchStepsOf(int routineId) {
+    return (select(routineSteps)
+          ..where((t) => t.routineId.equals(routineId))
+          ..orderBy([(t) => OrderingTerm.asc(t.position)]))
+        .watch();
+  }
+
+  /// Creates a routine and its steps (positions are assigned in list order).
+  Future<int> createRoutine(
+      RoutinesCompanion routine, List<RoutineStepsCompanion> steps) {
+    return transaction(() async {
+      final maxOrder = routines.sortOrder.max();
+      final top = await (selectOnly(routines)..addColumns([maxOrder]))
+          .map((r) => r.read(maxOrder))
