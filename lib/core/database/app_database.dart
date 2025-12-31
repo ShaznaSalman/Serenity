@@ -358,3 +358,23 @@ class AppDatabase extends _$AppDatabase {
   /// Adds a step at the end of [routineId].
   Future<int> addStep(int routineId, RoutineStepsCompanion step) async {
     final maxPos = routineSteps.position.max();
+    final top = await (selectOnly(routineSteps)
+          ..addColumns([maxPos])
+          ..where(routineSteps.routineId.equals(routineId)))
+        .map((r) => r.read(maxPos))
+        .getSingle();
+    return into(routineSteps).insert(step.copyWith(
+        routineId: Value(routineId), position: Value((top ?? -1) + 1)));
+  }
+
+  Future<void> updateStep(int id, RoutineStepsCompanion data) =>
+      (update(routineSteps)..where((t) => t.id.equals(id))).write(data);
+
+  Future<void> deleteStep(int id) =>
+      (delete(routineSteps)..where((t) => t.id.equals(id))).go();
+
+  /// Persists a new order: [stepIds] in their new sequence.
+  Future<void> reorderSteps(List<int> stepIds) => transaction(() async {
+        for (var i = 0; i < stepIds.length; i++) {
+          await (update(routineSteps)..where((t) => t.id.equals(stepIds[i])))
+              .write(RoutineStepsCompanion(position: Value(i)));
