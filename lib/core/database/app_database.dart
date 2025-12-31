@@ -438,3 +438,23 @@ class AppDatabase extends _$AppDatabase {
               row.instructions != d.steps.join('\n') ||
               row.primaryMuscle != d.primary ||
               row.secondaryMuscles != d.secondary.join(',') ||
+              row.equipment != d.equipment ||
+              row.kind != d.kind) {
+            await (update(exercises)..where((t) => t.id.equals(row.id)))
+                .write(data);
+          }
+        }
+      });
+
+  Stream<List<Exercise>> watchExercises() {
+    return (select(exercises)
+          ..where((t) => t.archived.equals(false))
+          ..orderBy([(t) => OrderingTerm.asc(t.name)]))
+        .watch();
+  }
+
+  Stream<Exercise?> watchExercise(int id) =>
+      (select(exercises)..where((t) => t.id.equals(id))).watchSingleOrNull();
+
+  Future<Exercise?> exerciseByKey(String key) =>
+      (select(exercises)..where((t) => t.key.equals(key))).getSingleOrNull();
