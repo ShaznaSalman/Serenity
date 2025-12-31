@@ -398,3 +398,43 @@ class AppDatabase extends _$AppDatabase {
       );
     } else {
       await (delete(stepCompletions)
+            ..where((t) => t.stepId.equals(stepId) & t.day.equals(d)))
+          .go();
+    }
+  }
+
+  /// Completions since [from] (inclusive), for streaks and stats.
+  Stream<List<StepCompletion>> watchCompletionsSince(DateTime from) {
+    return (select(stepCompletions)
+          ..where((t) => t.day.isBiggerOrEqualValue(dayOf(from))))
+        .watch();
+  }
+
+  // ------------------------------------------------------------ Exercises
+  /// Inserts or refreshes the built-in exercises from [exerciseLibrary],
+  /// matched by key. User-created exercises are untouched.
+  Future<void> syncBuiltinExercises() => transaction(() async {
+        final existing = {
+          for (final e in await (select(exercises)
+                ..where((t) => t.builtin.equals(true)))
+              .get())
+            e.key: e,
+        };
+        for (final d in exerciseLibrary) {
+          final data = ExercisesCompanion(
+            key: Value(d.key),
+            name: Value(d.name),
+            primaryMuscle: Value(d.primary),
+            secondaryMuscles: Value(d.secondary.join(',')),
+            equipment: Value(d.equipment),
+            kind: Value(d.kind),
+            instructions: Value(d.steps.join('\n')),
+            builtin: const Value(true),
+          );
+          final row = existing[d.key];
+          if (row == null) {
+            await into(exercises).insert(data);
+          } else if (row.name != d.name ||
+              row.instructions != d.steps.join('\n') ||
+              row.primaryMuscle != d.primary ||
+              row.secondaryMuscles != d.secondary.join(',') ||
