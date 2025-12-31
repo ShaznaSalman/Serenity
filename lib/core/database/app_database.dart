@@ -378,3 +378,23 @@ class AppDatabase extends _$AppDatabase {
         for (var i = 0; i < stepIds.length; i++) {
           await (update(routineSteps)..where((t) => t.id.equals(stepIds[i])))
               .write(RoutineStepsCompanion(position: Value(i)));
+        }
+      });
+
+  Stream<Set<int>> watchDoneStepIds(DateTime day) {
+    final d = dayOf(day);
+    return (select(stepCompletions)..where((t) => t.day.equals(d)))
+        .watch()
+        .map((rows) => {for (final r in rows) r.stepId});
+  }
+
+  Future<void> setStepDone(int stepId, DateTime day, bool done) async {
+    final d = dayOf(day);
+    if (done) {
+      await into(stepCompletions).insert(
+        StepCompletionsCompanion.insert(
+            stepId: stepId, day: d, doneAt: DateTime.now()),
+        mode: InsertMode.insertOrIgnore,
+      );
+    } else {
+      await (delete(stepCompletions)
