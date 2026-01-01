@@ -458,3 +458,23 @@ class AppDatabase extends _$AppDatabase {
 
   Future<Exercise?> exerciseByKey(String key) =>
       (select(exercises)..where((t) => t.key.equals(key))).getSingleOrNull();
+
+  Future<int> insertExercise(ExercisesCompanion e) =>
+      into(exercises).insert(e);
+
+  // ---------------------------------------------------- Workout templates
+  Stream<List<WorkoutTemplate>> watchWorkoutTemplates() {
+    return (select(workoutTemplates)
+          ..orderBy([
+            (t) => OrderingTerm.asc(t.sortOrder),
+            (t) => OrderingTerm.asc(t.id),
+          ]))
+        .watch();
+  }
+
+  Stream<WorkoutTemplate?> watchWorkoutTemplate(int id) =>
+      (select(workoutTemplates)..where((t) => t.id.equals(id)))
+          .watchSingleOrNull();
+
+  /// Template slots joined with their exercise, in order.
+  Stream<List<(TemplateExercise, Exercise)>> watchTemplateExercises(int id) {
