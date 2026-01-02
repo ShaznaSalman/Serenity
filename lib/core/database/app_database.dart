@@ -498,3 +498,23 @@ class AppDatabase extends _$AppDatabase {
           .map((r) => r.read(maxOrder))
           .getSingle();
       final id = await into(workoutTemplates)
+          .insert(t.copyWith(sortOrder: Value((top ?? 0) + 1)));
+      for (var i = 0; i < slots.length; i++) {
+        await into(templateExercises).insert(
+            slots[i].copyWith(templateId: Value(id), position: Value(i)));
+      }
+      return id;
+    });
+  }
+
+  Future<void> updateWorkoutTemplate(int id, WorkoutTemplatesCompanion t) =>
+      (update(workoutTemplates)..where((x) => x.id.equals(id))).write(t);
+
+  Future<void> deleteWorkoutTemplate(int id) =>
+      (delete(workoutTemplates)..where((t) => t.id.equals(id))).go();
+
+  Future<void> addTemplateExercise(
+      int templateId, TemplateExercisesCompanion slot) async {
+    final maxPos = templateExercises.position.max();
+    final top = await (selectOnly(templateExercises)
+          ..addColumns([maxPos])
