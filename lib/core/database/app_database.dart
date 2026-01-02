@@ -478,3 +478,23 @@ class AppDatabase extends _$AppDatabase {
 
   /// Template slots joined with their exercise, in order.
   Stream<List<(TemplateExercise, Exercise)>> watchTemplateExercises(int id) {
+    final q = select(templateExercises).join([
+      innerJoin(
+          exercises, exercises.id.equalsExp(templateExercises.exerciseId)),
+    ])
+      ..where(templateExercises.templateId.equals(id))
+      ..orderBy([OrderingTerm.asc(templateExercises.position)]);
+    return q.watch().map((rows) => [
+          for (final r in rows)
+            (r.readTable(templateExercises), r.readTable(exercises)),
+        ]);
+  }
+
+  Future<int> createWorkoutTemplate(WorkoutTemplatesCompanion t,
+      List<TemplateExercisesCompanion> slots) {
+    return transaction(() async {
+      final maxOrder = workoutTemplates.sortOrder.max();
+      final top = await (selectOnly(workoutTemplates)..addColumns([maxOrder]))
+          .map((r) => r.read(maxOrder))
+          .getSingle();
+      final id = await into(workoutTemplates)
