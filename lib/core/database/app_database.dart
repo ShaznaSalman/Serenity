@@ -518,3 +518,23 @@ class AppDatabase extends _$AppDatabase {
     final maxPos = templateExercises.position.max();
     final top = await (selectOnly(templateExercises)
           ..addColumns([maxPos])
+          ..where(templateExercises.templateId.equals(templateId)))
+        .map((r) => r.read(maxPos))
+        .getSingle();
+    await into(templateExercises).insert(slot.copyWith(
+        templateId: Value(templateId), position: Value((top ?? -1) + 1)));
+  }
+
+  Future<void> updateTemplateExercise(int id, TemplateExercisesCompanion s) =>
+      (update(templateExercises)..where((t) => t.id.equals(id))).write(s);
+
+  Future<void> deleteTemplateExercise(int id) =>
+      (delete(templateExercises)..where((t) => t.id.equals(id))).go();
+
+  Future<void> reorderTemplateExercises(List<int> ids) =>
+      transaction(() async {
+        for (var i = 0; i < ids.length; i++) {
+          await (update(templateExercises)..where((t) => t.id.equals(ids[i])))
+              .write(TemplateExercisesCompanion(position: Value(i)));
+        }
+      });
