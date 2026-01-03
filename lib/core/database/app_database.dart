@@ -558,3 +558,23 @@ class AppDatabase extends _$AppDatabase {
           ..orderBy([(t) => OrderingTerm.desc(t.startedAt)])
           ..limit(limit))
         .watch();
+  }
+
+  /// Starts a workout, pre-filling sets from [templateId] if given.
+  /// Each planned set takes the weight/reps from the last time that
+  /// exercise was done, falling back to the plan's targets.
+  Future<int> startWorkout({required String name, int? templateId}) {
+    return transaction(() async {
+      final id = await into(workouts).insert(WorkoutsCompanion.insert(
+        name: name,
+        startedAt: DateTime.now(),
+        templateId: Value(templateId),
+      ));
+      if (templateId == null) return id;
+      final slots = await (select(templateExercises)
+            ..where((t) => t.templateId.equals(templateId))
+            ..orderBy([(t) => OrderingTerm.asc(t.position)]))
+          .get();
+      for (var i = 0; i < slots.length; i++) {
+        final slot = slots[i];
+        final prev = await lastSetsFor(slot.exerciseId);
