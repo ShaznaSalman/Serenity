@@ -538,3 +538,23 @@ class AppDatabase extends _$AppDatabase {
               .write(TemplateExercisesCompanion(position: Value(i)));
         }
       });
+
+  // ------------------------------------------------------------- Workouts
+  /// The unfinished workout, if any (only one is active at a time).
+  Stream<Workout?> watchActiveWorkout() {
+    return (select(workouts)
+          ..where((t) => t.endedAt.isNull())
+          ..orderBy([(t) => OrderingTerm.desc(t.startedAt)])
+          ..limit(1))
+        .watchSingleOrNull();
+  }
+
+  Stream<Workout?> watchWorkout(int id) =>
+      (select(workouts)..where((t) => t.id.equals(id))).watchSingleOrNull();
+
+  Stream<List<Workout>> watchFinishedWorkouts({int limit = 200}) {
+    return (select(workouts)
+          ..where((t) => t.endedAt.isNotNull())
+          ..orderBy([(t) => OrderingTerm.desc(t.startedAt)])
+          ..limit(limit))
+        .watch();
