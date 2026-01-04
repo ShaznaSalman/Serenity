@@ -578,3 +578,23 @@ class AppDatabase extends _$AppDatabase {
       for (var i = 0; i < slots.length; i++) {
         final slot = slots[i];
         final prev = await lastSetsFor(slot.exerciseId);
+        for (var s = 0; s < slot.sets; s++) {
+          final p =
+              s < prev.length ? prev[s] : (prev.isEmpty ? null : prev.last);
+          await into(workoutSets).insert(WorkoutSetsCompanion.insert(
+            workoutId: id,
+            exerciseId: slot.exerciseId,
+            exerciseOrder: i,
+            setIndex: s,
+            weight: Value(p?.weight ?? slot.targetWeight),
+            reps: Value(p?.reps ?? slot.targetReps),
+            seconds: Value(p?.seconds ?? slot.targetSeconds),
+            distanceKm: Value(p?.distanceKm),
+            restSeconds: Value(slot.restSeconds),
+          ));
+        }
+      }
+      return id;
+    });
+  }
+
