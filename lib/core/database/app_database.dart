@@ -598,3 +598,23 @@ class AppDatabase extends _$AppDatabase {
     });
   }
 
+  /// Done, non-warm-up sets from the most recent finished workout that
+  /// included [exerciseId], in set order.
+  Future<List<WorkoutSet>> lastSetsFor(int exerciseId) async {
+    final q = select(workoutSets).join([
+      innerJoin(workouts, workouts.id.equalsExp(workoutSets.workoutId)),
+    ])
+      ..where(workoutSets.exerciseId.equals(exerciseId) &
+          workoutSets.done.equals(true) &
+          workoutSets.setType.equals('warmup').not() &
+          workouts.endedAt.isNotNull())
+      ..orderBy([
+        OrderingTerm.desc(workouts.startedAt),
+        OrderingTerm.asc(workoutSets.setIndex),
+      ]);
+    final rows = await q.get();
+    if (rows.isEmpty) return const [];
+    final latest = rows.first.readTable(workouts).id;
+    return [
+      for (final r in rows)
+        if (r.readTable(workouts).id == latest) r.readTable(workoutSets),
