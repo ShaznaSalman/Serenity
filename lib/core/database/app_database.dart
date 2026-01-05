@@ -618,3 +618,23 @@ class AppDatabase extends _$AppDatabase {
     return [
       for (final r in rows)
         if (r.readTable(workouts).id == latest) r.readTable(workoutSets),
+    ];
+  }
+
+  Stream<List<WorkoutSet>> watchSetsOf(int workoutId) {
+    return (select(workoutSets)
+          ..where((t) => t.workoutId.equals(workoutId))
+          ..orderBy([
+            (t) => OrderingTerm.asc(t.exerciseOrder),
+            (t) => OrderingTerm.asc(t.setIndex),
+          ]))
+        .watch();
+  }
+
+  /// Adds an exercise at the end of a workout with [sets] sets,
+  /// pre-filled from last time.
+  Future<void> addExerciseToWorkout(int workoutId, int exerciseId,
+      {int sets = 3, int? defaultReps, int? defaultSeconds, int rest = 90}) async {
+    final maxOrder = workoutSets.exerciseOrder.max();
+    final top = await (selectOnly(workoutSets)
+          ..addColumns([maxOrder])
