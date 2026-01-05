@@ -638,3 +638,23 @@ class AppDatabase extends _$AppDatabase {
     final maxOrder = workoutSets.exerciseOrder.max();
     final top = await (selectOnly(workoutSets)
           ..addColumns([maxOrder])
+          ..where(workoutSets.workoutId.equals(workoutId)))
+        .map((r) => r.read(maxOrder))
+        .getSingle();
+    final order = (top ?? -1) + 1;
+    final prev = await lastSetsFor(exerciseId);
+    for (var s = 0; s < sets; s++) {
+      final p = s < prev.length ? prev[s] : (prev.isEmpty ? null : prev.last);
+      await into(workoutSets).insert(WorkoutSetsCompanion.insert(
+        workoutId: workoutId,
+        exerciseId: exerciseId,
+        exerciseOrder: order,
+        setIndex: s,
+        weight: Value(p?.weight),
+        reps: Value(p?.reps ?? defaultReps),
+        seconds: Value(p?.seconds ?? defaultSeconds),
+        distanceKm: Value(p?.distanceKm),
+        restSeconds: Value(rest),
+      ));
+    }
+  }
