@@ -658,3 +658,23 @@ class AppDatabase extends _$AppDatabase {
       ));
     }
   }
+
+  /// Appends a set to one exercise of a workout, copying its last set.
+  Future<void> addSet(int workoutId, int exerciseOrder) async {
+    final existing = await (select(workoutSets)
+          ..where((t) =>
+              t.workoutId.equals(workoutId) &
+              t.exerciseOrder.equals(exerciseOrder))
+          ..orderBy([(t) => OrderingTerm.asc(t.setIndex)]))
+        .get();
+    if (existing.isEmpty) return;
+    final last = existing.last;
+    await into(workoutSets).insert(WorkoutSetsCompanion.insert(
+      workoutId: workoutId,
+      exerciseId: last.exerciseId,
+      exerciseOrder: exerciseOrder,
+      setIndex: last.setIndex + 1,
+      weight: Value(last.weight),
+      reps: Value(last.reps),
+      seconds: Value(last.seconds),
+      distanceKm: Value(last.distanceKm),
