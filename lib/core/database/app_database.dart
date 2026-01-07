@@ -678,3 +678,23 @@ class AppDatabase extends _$AppDatabase {
       reps: Value(last.reps),
       seconds: Value(last.seconds),
       distanceKm: Value(last.distanceKm),
+      restSeconds: Value(last.restSeconds),
+    ));
+  }
+
+  /// Inserts warm-up sets before the existing sets of one exercise.
+  Future<void> addWarmupSets(int workoutId, int exerciseOrder,
+      List<({double weight, int reps})> warmups) {
+    return transaction(() async {
+      final existing = await (select(workoutSets)
+            ..where((t) =>
+                t.workoutId.equals(workoutId) &
+                t.exerciseOrder.equals(exerciseOrder)))
+          .get();
+      if (existing.isEmpty) return;
+      for (final s in existing) {
+        await (update(workoutSets)..where((t) => t.id.equals(s.id))).write(
+            WorkoutSetsCompanion(
+                setIndex: Value(s.setIndex + warmups.length)));
+      }
+      for (var i = 0; i < warmups.length; i++) {
