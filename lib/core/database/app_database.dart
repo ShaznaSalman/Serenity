@@ -698,3 +698,23 @@ class AppDatabase extends _$AppDatabase {
                 setIndex: Value(s.setIndex + warmups.length)));
       }
       for (var i = 0; i < warmups.length; i++) {
+        await into(workoutSets).insert(WorkoutSetsCompanion.insert(
+          workoutId: workoutId,
+          exerciseId: existing.first.exerciseId,
+          exerciseOrder: exerciseOrder,
+          setIndex: i,
+          setType: const Value('warmup'),
+          weight: Value(warmups[i].weight),
+          reps: Value(warmups[i].reps),
+          restSeconds: const Value(60),
+        ));
+      }
+    });
+  }
+
+  Future<void> updateSet(int id, WorkoutSetsCompanion data) =>
+      (update(workoutSets)..where((t) => t.id.equals(id))).write(data);
+
+  Future<void> deleteSet(int id) =>
+      (delete(workoutSets)..where((t) => t.id.equals(id))).go();
+
