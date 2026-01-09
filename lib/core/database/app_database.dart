@@ -738,3 +738,23 @@ class AppDatabase extends _$AppDatabase {
         if (left.isEmpty) {
           await (delete(workouts)..where((t) => t.id.equals(id))).go();
           return false;
+        }
+        await (update(workouts)..where((t) => t.id.equals(id)))
+            .write(WorkoutsCompanion(endedAt: Value(DateTime.now())));
+        final enrolled = await (select(programEnrollments)
+              ..where((t) => t.active.equals(true) & t.pendingWorkoutId.equals(id)))
+            .get();
+        for (final e in enrolled) {
+          await _advanceEnrollment(e);
+        }
+        return true;
+      });
+
+  Future<void> discardWorkout(int id) =>
+      (delete(workouts)..where((t) => t.id.equals(id))).go();
+
+  Future<void> deleteWorkout(int id) => discardWorkout(id);
+
+  /// Every done set of [exerciseId] in finished workouts, oldest first,
+  /// paired with its workout's start time and id.
+  Stream<List<(WorkoutSet, DateTime)>> watchHistoryOf(int exerciseId) {
