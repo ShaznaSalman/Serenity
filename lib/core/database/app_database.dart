@@ -758,3 +758,23 @@ class AppDatabase extends _$AppDatabase {
   /// Every done set of [exerciseId] in finished workouts, oldest first,
   /// paired with its workout's start time and id.
   Stream<List<(WorkoutSet, DateTime)>> watchHistoryOf(int exerciseId) {
+    final q = select(workoutSets).join([
+      innerJoin(workouts, workouts.id.equalsExp(workoutSets.workoutId)),
+    ])
+      ..where(workoutSets.exerciseId.equals(exerciseId) &
+          workoutSets.done.equals(true) &
+          workouts.endedAt.isNotNull())
+      ..orderBy([
+        OrderingTerm.asc(workouts.startedAt),
+        OrderingTerm.asc(workoutSets.setIndex),
+      ]);
+    return q.watch().map((rows) => [
+          for (final r in rows)
+            (r.readTable(workoutSets), r.readTable(workouts).startedAt),
+        ]);
+  }
+
+  /// Done sets in finished workouts since [from], for weekly stats.
+  Stream<List<(WorkoutSet, DateTime)>> watchDoneSetsSince(DateTime from) {
+    final q = select(workoutSets).join([
+      innerJoin(workouts, workouts.id.equalsExp(workoutSets.workoutId)),
