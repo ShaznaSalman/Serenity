@@ -718,3 +718,23 @@ class AppDatabase extends _$AppDatabase {
   Future<void> deleteSet(int id) =>
       (delete(workoutSets)..where((t) => t.id.equals(id))).go();
 
+  /// Removes one exercise (all its sets) from a workout.
+  Future<void> removeExerciseFromWorkout(int workoutId, int exerciseOrder) =>
+      (delete(workoutSets)
+            ..where((t) =>
+                t.workoutId.equals(workoutId) &
+                t.exerciseOrder.equals(exerciseOrder)))
+          .go();
+
+  /// Finishes a workout. Unticked sets are dropped. Returns false (and
+  /// deletes the workout) if nothing was done.
+  Future<bool> finishWorkout(int id) => transaction(() async {
+        await (delete(workoutSets)
+              ..where((t) => t.workoutId.equals(id) & t.done.equals(false)))
+            .go();
+        final left = await (select(workoutSets)
+              ..where((t) => t.workoutId.equals(id)))
+            .get();
+        if (left.isEmpty) {
+          await (delete(workouts)..where((t) => t.id.equals(id))).go();
+          return false;
