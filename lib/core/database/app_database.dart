@@ -798,3 +798,23 @@ class AppDatabase extends _$AppDatabase {
   }
 
   /// Starts [programKey], ending any other active program.
+  Future<int> enrollInProgram(String programKey) => transaction(() async {
+        await (update(programEnrollments)..where((t) => t.active.equals(true)))
+            .write(const ProgramEnrollmentsCompanion(active: Value(false)));
+        return into(programEnrollments).insert(
+            ProgramEnrollmentsCompanion.insert(
+                programKey: programKey, startedAt: DateTime.now()));
+      });
+
+  Future<void> leaveProgram(int enrollmentId) =>
+      (update(programEnrollments)..where((t) => t.id.equals(enrollmentId)))
+          .write(const ProgramEnrollmentsCompanion(active: Value(false)));
+
+  /// Moves an enrollment to its next session, finishing it after the last.
+  Future<void> _advanceEnrollment(ProgramEnrollment e) async {
+    final p = programByKey(e.programKey);
+    if (p == null) return;
+    var day = e.day + 1, week = e.week;
+    if (day >= p.days.length) {
+      day = 0;
+      week++;
