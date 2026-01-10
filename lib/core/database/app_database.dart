@@ -778,3 +778,23 @@ class AppDatabase extends _$AppDatabase {
   Stream<List<(WorkoutSet, DateTime)>> watchDoneSetsSince(DateTime from) {
     final q = select(workoutSets).join([
       innerJoin(workouts, workouts.id.equalsExp(workoutSets.workoutId)),
+    ])
+      ..where(workoutSets.done.equals(true) &
+          workouts.endedAt.isNotNull() &
+          workouts.startedAt.isBiggerOrEqualValue(from));
+    return q.watch().map((rows) => [
+          for (final r in rows)
+            (r.readTable(workoutSets), r.readTable(workouts).startedAt),
+        ]);
+  }
+
+  // ------------------------------------------------------------- Programs
+  Stream<ProgramEnrollment?> watchActiveEnrollment() {
+    return (select(programEnrollments)
+          ..where((t) => t.active.equals(true))
+          ..orderBy([(t) => OrderingTerm.desc(t.startedAt)])
+          ..limit(1))
+        .watchSingleOrNull();
+  }
+
+  /// Starts [programKey], ending any other active program.
