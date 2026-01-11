@@ -838,3 +838,23 @@ class AppDatabase extends _$AppDatabase {
         .getSingleOrNull();
     if (e != null) await _advanceEnrollment(e);
   }
+
+  /// Creates the workout for the enrollment's current session.
+  /// [items] are (exerciseId, prescription) in order.
+  Future<int> startProgramSession(int enrollmentId, String name,
+      List<(int, Prescription)> items) {
+    return transaction(() async {
+      final id = await into(workouts).insert(
+          WorkoutsCompanion.insert(name: name, startedAt: DateTime.now()));
+      for (var i = 0; i < items.length; i++) {
+        final (exId, rx) = items[i];
+        final prev = rx.weight == null ? await lastSetsFor(exId) : const <WorkoutSet>[];
+        for (var s = 0; s < rx.sets; s++) {
+          final p = s < prev.length ? prev[s] : (prev.isEmpty ? null : prev.last);
+          await into(workoutSets).insert(WorkoutSetsCompanion.insert(
+            workoutId: id,
+            exerciseId: exId,
+            exerciseOrder: i,
+            setIndex: s,
+            weight: Value(rx.weight ?? p?.weight),
+            reps: Value(rx.reps),
