@@ -818,3 +818,23 @@ class AppDatabase extends _$AppDatabase {
     if (day >= p.days.length) {
       day = 0;
       week++;
+    }
+    final done = week >= p.weeks;
+    await (update(programEnrollments)..where((t) => t.id.equals(e.id))).write(
+      ProgramEnrollmentsCompanion(
+        week: Value(done ? e.week : week),
+        day: Value(done ? e.day : day),
+        pendingWorkoutId: const Value(null),
+        active: Value(!done),
+        finishedAt: Value(done ? DateTime.now() : null),
+      ),
+    );
+  }
+
+  /// Skips the current session without logging it.
+  Future<void> skipProgramSession(int enrollmentId) async {
+    final e = await (select(programEnrollments)
+          ..where((t) => t.id.equals(enrollmentId)))
+        .getSingleOrNull();
+    if (e != null) await _advanceEnrollment(e);
+  }
