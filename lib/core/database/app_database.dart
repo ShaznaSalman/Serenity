@@ -858,3 +858,23 @@ class AppDatabase extends _$AppDatabase {
             setIndex: s,
             weight: Value(rx.weight ?? p?.weight),
             reps: Value(rx.reps),
+            seconds: Value(rx.seconds),
+            restSeconds: Value(rx.rest),
+          ));
+        }
+      }
+      await (update(programEnrollments)..where((t) => t.id.equals(enrollmentId)))
+          .write(ProgramEnrollmentsCompanion(pendingWorkoutId: Value(id)));
+      return id;
+    });
+  }
+
+  Stream<Map<int, double>> watchOneRepMaxes() => select(oneRepMaxes)
+      .watch()
+      .map((rows) => {for (final r in rows) r.exerciseId: r.kg});
+
+  Future<void> setOneRepMax(int exerciseId, double kg) =>
+      into(oneRepMaxes).insertOnConflictUpdate(OneRepMaxesCompanion.insert(
+          exerciseId: Value(exerciseId), kg: kg, updatedAt: DateTime.now()));
+
+  // ----------------------------------------------------------------- Yoga
