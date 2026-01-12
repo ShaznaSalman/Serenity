@@ -878,3 +878,23 @@ class AppDatabase extends _$AppDatabase {
           exerciseId: Value(exerciseId), kg: kg, updatedAt: DateTime.now()));
 
   // ----------------------------------------------------------------- Yoga
+  Future<void> logYogaSession(String title, String style, int seconds) =>
+      into(yogaSessions).insert(YogaSessionsCompanion.insert(
+          createdAt: DateTime.now(),
+          title: title,
+          style: style,
+          seconds: seconds));
+
+  Stream<List<YogaSession>> watchYogaSessions({int limit = 100}) {
+    return (select(yogaSessions)
+          ..orderBy([(t) => OrderingTerm.desc(t.createdAt)])
+          ..limit(limit))
+        .watch();
+  }
+
+  Stream<List<SavedYogaFlow>> watchSavedYogaFlows() {
+    return (select(savedYogaFlows)
+          ..orderBy([(t) => OrderingTerm.desc(t.createdAt)]))
+        .watch();
+  }
+
