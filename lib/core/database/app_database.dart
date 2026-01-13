@@ -898,3 +898,13 @@ class AppDatabase extends _$AppDatabase {
         .watch();
   }
 
+  Future<SavedYogaFlow?> savedYogaFlow(int id) =>
+      (select(savedYogaFlows)..where((t) => t.id.equals(id))).getSingleOrNull();
+
+  Future<int> saveYogaFlow(String name, String style, String stepsJson) =>
+      into(savedYogaFlows).insert(SavedYogaFlowsCompanion.insert(
+          name: name, style: style, steps: stepsJson, createdAt: DateTime.now()));
+
+  Future<void> deleteSavedYogaFlow(int id) =>
+      (delete(savedYogaFlows)..where((t) => t.id.equals(id))).go();
+}
