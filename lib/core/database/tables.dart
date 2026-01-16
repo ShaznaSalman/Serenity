@@ -38,3 +38,23 @@ class HabitLogs extends Table {
 }
 
 /// Short daily gratitude notes.
+class GratitudeEntries extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  DateTimeColumn get createdAt => dateTime()();
+  TextColumn get content => text()();
+}
+
+/// Completed breathing / meditation sessions, for streaks and stats.
+class BreathingSessions extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  DateTimeColumn get createdAt => dateTime()();
+  TextColumn get technique => text()();
+  IntColumn get durationSeconds => integer()();
+}
+
+// ------------------------------------------------------------------ Faith
+
+/// One of the five daily prayers marked for a given day.
+/// [prayer] is `fajr|dhuhr|asr|maghrib|isha`; [status] is `prayed|late`.
+class SalahLogs extends Table {
+  IntColumn get id => integer().autoIncrement()();
