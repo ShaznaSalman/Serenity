@@ -58,3 +58,23 @@ class BreathingSessions extends Table {
 /// [prayer] is `fajr|dhuhr|asr|maghrib|isha`; [status] is `prayed|late`.
 class SalahLogs extends Table {
   IntColumn get id => integer().autoIncrement()();
+  DateTimeColumn get day => dateTime()(); // normalized to midnight
+  TextColumn get prayer => text()();
+  TextColumn get status => text().withDefault(const Constant('prayed'))();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+        {day, prayer},
+      ];
+}
+
+/// A bookmarked ayah in the Quran reader.
+class QuranBookmarks extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get surah => integer()();
+  IntColumn get ayah => integer()();
+  DateTimeColumn get createdAt => dateTime()();
+  TextColumn get note => text().nullable()();
+}
+
+/// Time spent reading the Quran, for the daily reading goal.
