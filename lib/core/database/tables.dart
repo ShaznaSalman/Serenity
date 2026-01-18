@@ -78,3 +78,23 @@ class QuranBookmarks extends Table {
 }
 
 /// Time spent reading the Quran, for the daily reading goal.
+class QuranSessions extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  DateTimeColumn get createdAt => dateTime()();
+  IntColumn get seconds => integer()();
+  IntColumn get surah => integer().nullable()();
+}
+
+/// A saved tasbih/dhikr session.
+class DhikrLogs extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  DateTimeColumn get createdAt => dateTime()();
+  TextColumn get phrase => text()();
+  IntColumn get count => integer()();
+}
+
+/// A day the user fasted. [kind] is `ramadan|sunnah|qada|nafl`.
+class FastLogs extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  DateTimeColumn get day => dateTime().unique()(); // normalized to midnight
+  TextColumn get kind => text()();
