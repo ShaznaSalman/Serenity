@@ -98,3 +98,23 @@ class FastLogs extends Table {
   IntColumn get id => integer().autoIncrement()();
   DateTimeColumn get day => dateTime().unique()(); // normalized to midnight
   TextColumn get kind => text()();
+}
+
+/// Duas the user adds themselves.
+class CustomDuas extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  DateTimeColumn get createdAt => dateTime()();
+  TextColumn get title => text().withLength(min: 1, max: 80)();
+  TextColumn get arabic => text().nullable()();
+  TextColumn get translation => text()();
+  TextColumn get category => text().withDefault(const Constant('My duas'))();
+}
+
+// --------------------------------------------------------------- Routines
+
+/// A named sequence of steps (morning routine, "my day", hourly break...).
+///
+/// A routine can have its own start time ([timeOfDay] minutes after
+/// midnight, or anchored to a prayer via [anchor] + [offsetMinutes]); then it
+/// shows on Today's timeline as one entry that opens the player.
+class Routines extends Table {
