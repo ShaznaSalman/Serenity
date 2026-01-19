@@ -118,3 +118,23 @@ class CustomDuas extends Table {
 /// midnight, or anchored to a prayer via [anchor] + [offsetMinutes]); then it
 /// shows on Today's timeline as one entry that opens the player.
 class Routines extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text().withLength(min: 1, max: 60)();
+  TextColumn get emoji => text().nullable()();
+  IntColumn get colorValue => integer()(); // ARGB
+  /// Weekdays it runs on: bit (weekday - 1), Monday = bit 0. 127 = every day.
+  IntColumn get days => integer().withDefault(const Constant(127))();
+  IntColumn get timeOfDay => integer().nullable()();
+  TextColumn get anchor => text().nullable()(); // fajr|sunrise|dhuhr|asr|maghrib|isha
+  IntColumn get offsetMinutes => integer().withDefault(const Constant(0))();
+  BoolColumn get remind => boolean().withDefault(const Constant(false))();
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+  DateTimeColumn get createdAt => dateTime()();
+  BoolColumn get archived => boolean().withDefault(const Constant(false))();
+}
+
+/// One step of a routine. Timed steps (own [timeOfDay] or [anchor]) appear
+/// individually on Today's timeline.
+class RoutineSteps extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get routineId =>
