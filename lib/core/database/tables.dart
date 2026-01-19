@@ -138,3 +138,23 @@ class Routines extends Table {
 class RoutineSteps extends Table {
   IntColumn get id => integer().autoIncrement()();
   IntColumn get routineId =>
+      integer().references(Routines, #id, onDelete: KeyAction.cascade)();
+  IntColumn get position => integer()();
+  TextColumn get title => text().withLength(min: 1, max: 80)();
+  TextColumn get note => text().nullable()();
+  /// Timer for the player, if the step has a set length.
+  IntColumn get durationSeconds => integer().nullable()();
+  IntColumn get timeOfDay => integer().nullable()();
+  TextColumn get anchor => text().nullable()();
+  IntColumn get offsetMinutes => integer().withDefault(const Constant(0))();
+  BoolColumn get remind => boolean().withDefault(const Constant(false))();
+  /// Optional in-app route to open from this step (e.g. `/faith/quran`).
+  TextColumn get link => text().nullable()();
+}
+
+/// A step ticked off on a given day.
+class StepCompletions extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get stepId =>
+      integer().references(RoutineSteps, #id, onDelete: KeyAction.cascade)();
+  DateTimeColumn get day => dateTime()(); // normalized to midnight
