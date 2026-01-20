@@ -158,3 +158,23 @@ class StepCompletions extends Table {
   IntColumn get stepId =>
       integer().references(RoutineSteps, #id, onDelete: KeyAction.cascade)();
   DateTimeColumn get day => dateTime()(); // normalized to midnight
+  DateTimeColumn get doneAt => dateTime()();
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+        {stepId, day},
+      ];
+}
+
+// ---------------------------------------------------------------- Workouts
+
+/// An exercise: built-in (seeded from code, [key] set) or user-created.
+/// [kind] decides what a set records:
+/// `weight_reps` | `reps` | `time` | `distance_time`.
+class Exercises extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get key => text().nullable().unique()();
+  TextColumn get name => text().withLength(min: 1, max: 80)();
+  TextColumn get primaryMuscle => text()();
+  /// Comma-separated muscle keys.
+  TextColumn get secondaryMuscles => text().withDefault(const Constant(''))();
