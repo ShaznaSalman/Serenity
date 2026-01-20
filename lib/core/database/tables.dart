@@ -218,3 +218,23 @@ class Workouts extends Table {
   IntColumn get templateId => integer().nullable().references(
       WorkoutTemplates, #id, onDelete: KeyAction.setNull)();
   TextColumn get name => text()();
+  DateTimeColumn get startedAt => dateTime()();
+  DateTimeColumn get endedAt => dateTime().nullable()();
+  TextColumn get note => text().nullable()();
+}
+
+/// One set within a workout. Weight is stored in kg.
+/// [setType] is `warmup|normal|drop|failure`.
+class WorkoutSets extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get workoutId =>
+      integer().references(Workouts, #id, onDelete: KeyAction.cascade)();
+  IntColumn get exerciseId =>
+      integer().references(Exercises, #id, onDelete: KeyAction.cascade)();
+  /// Order of the exercise within the workout.
+  IntColumn get exerciseOrder => integer()();
+  IntColumn get setIndex => integer()();
+  TextColumn get setType => text().withDefault(const Constant('normal'))();
+  RealColumn get weight => real().nullable()();
+  IntColumn get reps => integer().nullable()();
+  IntColumn get seconds => integer().nullable()();
