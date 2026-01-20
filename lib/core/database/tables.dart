@@ -198,3 +198,23 @@ class WorkoutTemplates extends Table {
 
 /// One exercise slot in a plan, with its targets.
 class TemplateExercises extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get templateId =>
+      integer().references(WorkoutTemplates, #id, onDelete: KeyAction.cascade)();
+  IntColumn get exerciseId =>
+      integer().references(Exercises, #id, onDelete: KeyAction.cascade)();
+  IntColumn get position => integer()();
+  IntColumn get sets => integer().withDefault(const Constant(3))();
+  IntColumn get targetReps => integer().nullable()();
+  IntColumn get targetSeconds => integer().nullable()();
+  RealColumn get targetWeight => real().nullable()();
+  IntColumn get restSeconds => integer().withDefault(const Constant(90))();
+  TextColumn get note => text().nullable()();
+}
+
+/// A logged (or in-progress, when [endedAt] is null) workout session.
+class Workouts extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get templateId => integer().nullable().references(
+      WorkoutTemplates, #id, onDelete: KeyAction.setNull)();
+  TextColumn get name => text()();
