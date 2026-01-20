@@ -178,3 +178,23 @@ class Exercises extends Table {
   TextColumn get primaryMuscle => text()();
   /// Comma-separated muscle keys.
   TextColumn get secondaryMuscles => text().withDefault(const Constant(''))();
+  TextColumn get equipment => text()();
+  TextColumn get kind => text()();
+  /// Steps separated by newlines.
+  TextColumn get instructions => text().withDefault(const Constant(''))();
+  BoolColumn get builtin => boolean().withDefault(const Constant(false))();
+  BoolColumn get archived => boolean().withDefault(const Constant(false))();
+}
+
+/// A saved workout plan ("Upper body + core").
+class WorkoutTemplates extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text().withLength(min: 1, max: 60)();
+  TextColumn get note => text().nullable()();
+  IntColumn get colorValue => integer()();
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+  DateTimeColumn get createdAt => dateTime()();
+}
+
+/// One exercise slot in a plan, with its targets.
+class TemplateExercises extends Table {
