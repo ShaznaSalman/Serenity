@@ -238,3 +238,23 @@ class WorkoutSets extends Table {
   RealColumn get weight => real().nullable()();
   IntColumn get reps => integer().nullable()();
   IntColumn get seconds => integer().nullable()();
+  RealColumn get distanceKm => real().nullable()();
+  BoolColumn get done => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get completedAt => dateTime().nullable()();
+  /// Rest after this set, copied from the plan when started from one.
+  IntColumn get restSeconds => integer().nullable()();
+}
+
+// ---------------------------------------------------------------- Programs
+
+/// The user following a multi-week program (one active at a time).
+/// [week] and [day] are 0-based and point at the next session to do.
+class ProgramEnrollments extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get programKey => text()();
+  DateTimeColumn get startedAt => dateTime()();
+  IntColumn get week => integer().withDefault(const Constant(0))();
+  IntColumn get day => integer().withDefault(const Constant(0))();
+  /// Workout started for the current session; finishing it advances.
+  IntColumn get pendingWorkoutId => integer().nullable()();
+  BoolColumn get active => boolean().withDefault(const Constant(true))();
