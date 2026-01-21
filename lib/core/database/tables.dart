@@ -258,3 +258,23 @@ class ProgramEnrollments extends Table {
   /// Workout started for the current session; finishing it advances.
   IntColumn get pendingWorkoutId => integer().nullable()();
   BoolColumn get active => boolean().withDefault(const Constant(true))();
+  DateTimeColumn get finishedAt => dateTime().nullable()();
+}
+
+/// The user's one-rep max per exercise (kg), for %-based programs.
+class OneRepMaxes extends Table {
+  IntColumn get exerciseId =>
+      integer().references(Exercises, #id, onDelete: KeyAction.cascade)();
+  RealColumn get kg => real()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {exerciseId};
+}
+
+// -------------------------------------------------------------------- Yoga
+
+/// A completed (or partly completed) yoga session.
+class YogaSessions extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  DateTimeColumn get createdAt => dateTime()();
