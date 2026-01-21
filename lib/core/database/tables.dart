@@ -278,3 +278,16 @@ class OneRepMaxes extends Table {
 class YogaSessions extends Table {
   IntColumn get id => integer().autoIncrement()();
   DateTimeColumn get createdAt => dateTime()();
+  TextColumn get title => text()();
+  TextColumn get style => text()();
+  IntColumn get seconds => integer()();
+}
+
+/// A built session the user saved to repeat. [steps] is JSON.
+class SavedYogaFlows extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text().withLength(min: 1, max: 80)();
+  TextColumn get style => text()();
+  TextColumn get steps => text()();
+  DateTimeColumn get createdAt => dateTime()();
+}
