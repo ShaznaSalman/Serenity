@@ -1,0 +1,20 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/breathing/breathing_screen.dart';
+import '../../features/body/active_workout_screen.dart';
+import '../../features/body/body_screen.dart';
+import '../../features/body/exercise_screens.dart';
+import '../../features/body/generator_screen.dart';
+import '../../features/body/program_screens.dart';
+import '../../features/body/history_screens.dart';
+import '../../features/body/plan_screens.dart';
+import '../../features/dashboard/dashboard_screen.dart';
+import '../../features/yoga/yoga_library.dart';
+import '../../features/yoga/yoga_screens.dart';
+import '../../features/faith/duas_screen.dart';
+import '../../features/faith/faith_screen.dart';
+import '../../features/faith/faith_settings_screen.dart';
+import '../../features/faith/fasting_screen.dart';
+import '../../features/faith/qibla_screen.dart';
+import '../../features/faith/quran/quran_screens.dart';
