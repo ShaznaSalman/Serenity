@@ -78,3 +78,23 @@ final appRouter = GoRouter(
       path: '/body/workouts',
       builder: (_, _) => const WorkoutHistoryScreen(),
       routes: [
+        GoRoute(
+          path: ':id',
+          builder: (_, s) => WorkoutDetailScreen(
+            id: int.tryParse(s.pathParameters['id']!) ?? -1,
+            justFinished: s.uri.queryParameters['done'] == '1',
+          ),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/body/exercises',
+      builder: (_, _) => const ExerciseLibraryScreen(),
+      routes: [
+        GoRoute(
+          path: ':id',
+          builder: (_, s) => ExerciseDetailScreen(
+              id: int.tryParse(s.pathParameters['id']!) ?? -1),
+        ),
+      ],
+    ),
