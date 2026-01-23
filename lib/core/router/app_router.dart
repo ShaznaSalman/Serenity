@@ -98,3 +98,23 @@ final appRouter = GoRouter(
         ),
       ],
     ),
+    GoRoute(
+      path: '/body/plans/:id',
+      builder: (_, s) =>
+          PlanScreen(id: int.tryParse(s.pathParameters['id']!) ?? -1),
+    ),
+    GoRoute(
+        path: '/body/generate', builder: (_, _) => const GeneratorScreen()),
+    GoRoute(
+      path: '/body/yoga',
+      builder: (_, _) => const YogaScreen(),
+      routes: [
+        GoRoute(path: 'build', builder: (_, _) => const YogaBuilderScreen()),
+        GoRoute(path: 'poses', builder: (_, _) => const PoseDictionaryScreen()),
+        GoRoute(
+          path: 'play',
+          builder: (_, s) => s.extra is YogaFlow
+              ? YogaPlayerScreen(flow: s.extra! as YogaFlow)
+              : const YogaScreen(),
+        ),
+        GoRoute(
