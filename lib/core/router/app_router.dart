@@ -38,3 +38,23 @@ final appRouter = GoRouter(
         StatefulShellBranch(
           routes: [
             GoRoute(path: '/', builder: (_, _) => const DashboardScreen()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/faith', builder: (_, _) => const FaithScreen()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/body', builder: (_, _) => const BodyScreen()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+                path: '/habits', builder: (_, _) => const HabitsScreen()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
