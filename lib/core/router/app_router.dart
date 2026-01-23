@@ -18,3 +18,23 @@ import '../../features/faith/faith_settings_screen.dart';
 import '../../features/faith/fasting_screen.dart';
 import '../../features/faith/qibla_screen.dart';
 import '../../features/faith/quran/quran_screens.dart';
+import '../../features/faith/tasbih_screen.dart';
+import '../../features/habits/habits_screen.dart';
+import '../../features/journal/journal_screen.dart';
+import '../../features/mood/mood_screen.dart';
+import '../../features/more/more_screen.dart';
+import '../../features/routines/day_plan.dart';
+import '../../features/routines/routine_player_screen.dart';
+import '../../features/routines/routines_screen.dart';
+import '../../features/settings/settings_screen.dart';
+
+final appRouter = GoRouter(
+  initialLocation: '/',
+  routes: [
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, navigationShell) =>
+          _ScaffoldWithNavBar(navigationShell: navigationShell),
+      branches: [
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/', builder: (_, _) => const DashboardScreen()),
