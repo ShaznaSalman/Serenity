@@ -58,3 +58,23 @@ final appRouter = GoRouter(
         ),
         StatefulShellBranch(
           routes: [
+            GoRoute(path: '/more', builder: (_, _) => const MoreScreen()),
+          ],
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/breathing',
+      builder: (_, _) => const BreathingScreen(),
+    ),
+    GoRoute(path: '/mood', builder: (_, _) => const MoodScreen()),
+    GoRoute(path: '/journal', builder: (_, _) => const JournalScreen()),
+    GoRoute(
+      path: '/body/workout/:id',
+      builder: (_, s) =>
+          ActiveWorkoutScreen(id: int.tryParse(s.pathParameters['id']!) ?? -1),
+    ),
+    GoRoute(
+      path: '/body/workouts',
+      builder: (_, _) => const WorkoutHistoryScreen(),
+      routes: [
