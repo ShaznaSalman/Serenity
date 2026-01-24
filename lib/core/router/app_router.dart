@@ -118,3 +118,23 @@ final appRouter = GoRouter(
               : const YogaScreen(),
         ),
         GoRoute(
+          path: 'flows/:key',
+          builder: (_, s) => YogaFlowRoute(flowKey: s.pathParameters['key']!),
+        ),
+        GoRoute(
+          path: 'saved/:id',
+          builder: (_, s) => SavedYogaFlowRoute(
+              id: int.tryParse(s.pathParameters['id']!) ?? -1),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/body/programs',
+      builder: (_, _) => const ProgramsScreen(),
+      routes: [
+        GoRoute(
+          path: ':key',
+          builder: (_, s) =>
+              ProgramDetailScreen(programKey: s.pathParameters['key']!),
+        ),
+      ],
