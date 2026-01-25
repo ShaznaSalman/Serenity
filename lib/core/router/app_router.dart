@@ -158,3 +158,23 @@ final appRouter = GoRouter(
             GoRoute(
               path: 'play',
               builder: (_, state) => RoutinePlayerScreen(
+                  id: int.tryParse(state.pathParameters['id']!) ?? -1),
+            ),
+          ],
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/faith/quran',
+      builder: (_, _) => const QuranHomeScreen(),
+      routes: [
+        GoRoute(
+          path: ':surah',
+          builder: (_, state) => SurahReaderScreen(
+            surah: (int.tryParse(state.pathParameters['surah']!) ?? 1)
+                .clamp(1, 114),
+            initialAyah: int.tryParse(state.uri.queryParameters['ayah'] ?? ''),
+          ),
+        ),
+      ],
+    ),
