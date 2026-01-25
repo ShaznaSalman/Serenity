@@ -138,3 +138,23 @@ final appRouter = GoRouter(
               ProgramDetailScreen(programKey: s.pathParameters['key']!),
         ),
       ],
+    ),
+    GoRoute(
+      path: '/body/plates',
+      builder: (_, s) => PlateCalculatorScreen(
+          initialKg: double.tryParse(s.uri.queryParameters['kg'] ?? '')),
+    ),
+    GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
+    GoRoute(path: '/plan', builder: (_, _) => const DayPlanScreen()),
+    GoRoute(
+      path: '/routines',
+      builder: (_, _) => const RoutinesScreen(),
+      routes: [
+        GoRoute(
+          path: ':id',
+          builder: (_, state) => RoutineDetailScreen(
+              id: int.tryParse(state.pathParameters['id']!) ?? -1),
+          routes: [
+            GoRoute(
+              path: 'play',
+              builder: (_, state) => RoutinePlayerScreen(
