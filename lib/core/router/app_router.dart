@@ -178,3 +178,23 @@ final appRouter = GoRouter(
         ),
       ],
     ),
+    GoRoute(path: '/faith/qibla', builder: (_, _) => const QiblaScreen()),
+    GoRoute(path: '/faith/tasbih', builder: (_, _) => const TasbihScreen()),
+    GoRoute(path: '/faith/duas', builder: (_, _) => const DuasScreen()),
+    GoRoute(path: '/faith/fasting', builder: (_, _) => const FastingScreen()),
+    GoRoute(
+        path: '/faith/settings',
+        builder: (_, _) => const FaithSettingsScreen()),
+  ],
+);
+
+class _ScaffoldWithNavBar extends StatelessWidget {
+  const _ScaffoldWithNavBar({required this.navigationShell});
+  final StatefulNavigationShell navigationShell;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: navigationShell,
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: navigationShell.currentIndex,
