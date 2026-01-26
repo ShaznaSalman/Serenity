@@ -218,3 +218,18 @@ class _ScaffoldWithNavBar extends StatelessWidget {
             selectedIcon: Icon(Icons.fitness_center),
             label: 'Body',
           ),
+          NavigationDestination(
+            icon: Icon(Icons.track_changes_outlined),
+            selectedIcon: Icon(Icons.track_changes),
+            label: 'Habits',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.grid_view_outlined),
+            selectedIcon: Icon(Icons.grid_view),
+            label: 'More',
+          ),
+        ],
+      ),
+    );
+  }
+}
