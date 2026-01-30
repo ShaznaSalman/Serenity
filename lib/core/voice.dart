@@ -38,3 +38,23 @@ class VoiceCoach {
       await tts.stop();
       await tts.speak(text);
     } catch (e) {
+      debugPrint('Voice cue failed: $e');
+    }
+  }
+
+  Future<void> stop() async {
+    try {
+      await _tts?.stop();
+    } catch (_) {}
+  }
+}
+
+/// Whether spoken cues are on (persisted). Off by default.
+class VoiceEnabledNotifier extends Notifier<bool> {
+  static const _key = 'voice.enabled';
+
+  @override
+  bool build() =>
+      ref.read(sharedPreferencesProvider).getBool(_key) ?? false;
+
+  Future<void> set(bool v) async {
