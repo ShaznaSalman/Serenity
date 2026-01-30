@@ -18,3 +18,23 @@ class VoiceCoach {
     if (_tts != null) return _tts;
     try {
       final tts = FlutterTts();
+      await tts.setSpeechRate(0.5);
+      await tts.setLanguage('en-US');
+      return _tts = tts;
+    } catch (e) {
+      // No TTS engine (or tests): stay silent from now on.
+      debugPrint('Voice cues unavailable: $e');
+      _broken = true;
+      return null;
+    }
+  }
+
+  /// Speaks [text] if voice cues are on, interrupting anything playing.
+  Future<void> say(String text) async {
+    if (!_enabled()) return;
+    final tts = await _engine();
+    if (tts == null) return;
+    try {
+      await tts.stop();
+      await tts.speak(text);
+    } catch (e) {
