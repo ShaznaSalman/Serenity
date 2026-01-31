@@ -58,3 +58,23 @@ class VoiceEnabledNotifier extends Notifier<bool> {
       ref.read(sharedPreferencesProvider).getBool(_key) ?? false;
 
   Future<void> set(bool v) async {
+    state = v;
+    await ref.read(sharedPreferencesProvider).setBool(_key, v);
+  }
+}
+
+final voiceEnabledProvider =
+    NotifierProvider<VoiceEnabledNotifier, bool>(VoiceEnabledNotifier.new);
+
+final voiceCoachProvider = Provider<VoiceCoach>((ref) {
+  final coach = VoiceCoach(() => ref.read(voiceEnabledProvider));
+  ref.onDispose(coach.stop);
+  return coach;
+});
+
+/// "1 minute 30 seconds", "45 seconds" — for speaking durations.
+String spokenDuration(int seconds) {
+  final m = seconds ~/ 60, s = seconds % 60;
+  final parts = [
+    if (m > 0) '$m minute${m == 1 ? '' : 's'}',
+    if (s > 0) '$s second${s == 1 ? '' : 's'}',
