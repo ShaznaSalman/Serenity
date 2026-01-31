@@ -78,3 +78,24 @@ String spokenDuration(int seconds) {
   final parts = [
     if (m > 0) '$m minute${m == 1 ? '' : 's'}',
     if (s > 0) '$s second${s == 1 ? '' : 's'}',
+  ];
+  return parts.isEmpty ? '0 seconds' : parts.join(' ');
+}
+
+/// Speaker on/off button for app bars of guided screens.
+class VoiceToggleButton extends ConsumerWidget {
+  const VoiceToggleButton({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final on = ref.watch(voiceEnabledProvider);
+    return IconButton(
+      tooltip: on ? 'Turn voice off' : 'Turn voice on',
+      icon: Icon(on ? Icons.volume_up : Icons.volume_off_outlined),
+      onPressed: () {
+        ref.read(voiceEnabledProvider.notifier).set(!on);
+        if (on) ref.read(voiceCoachProvider).stop();
+      },
+    );
+  }
+}
