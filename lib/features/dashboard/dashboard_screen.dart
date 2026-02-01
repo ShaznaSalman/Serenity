@@ -18,3 +18,23 @@ class DashboardScreen extends ConsumerWidget {
     if (h < 17) return 'Good afternoon';
     return 'Good evening';
   }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final affirmation = ref.watch(dailyAffirmationProvider);
+    final todayMood = ref.watch(todayMoodProvider);
+
+    return Scaffold(
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+          children: [
+            Text(_greeting(),
+                style: Theme.of(context).textTheme.headlineMedium),
+            Text(
+              'Take a moment for yourself today.',
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+            ),
+            const SizedBox(height: 20),
