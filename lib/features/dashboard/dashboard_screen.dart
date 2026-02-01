@@ -38,3 +38,23 @@ class DashboardScreen extends ConsumerWidget {
                   ),
             ),
             const SizedBox(height: 20),
+
+            // Daily affirmation
+            Card(
+              color: Theme.of(context).colorScheme.primaryContainer,
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(Icons.wb_sunny_outlined, size: 18),
+                        const SizedBox(width: 8),
+                        Text('Today’s affirmation',
+                            style: Theme.of(context).textTheme.labelLarge),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      affirmation,
