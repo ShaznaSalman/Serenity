@@ -118,3 +118,23 @@ class DashboardScreen extends ConsumerWidget {
                           ),
                         ),
                         TextButton(
+                          onPressed: () => context.push('/mood'),
+                          child: const Text('Update'),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
+
+            Text('Quick actions',
+                style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 12),
+            GridView.count(
+              crossAxisCount: 2,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
