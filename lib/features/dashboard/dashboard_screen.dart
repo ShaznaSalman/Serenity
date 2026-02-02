@@ -98,3 +98,23 @@ class DashboardScreen extends ConsumerWidget {
                     }
                     final level = moodFor(mood.score);
                     return Row(
+                      children: [
+                        Text(level.emoji,
+                            style: const TextStyle(fontSize: 40)),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('Today you’re feeling',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .labelMedium),
+                              Text(level.label,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleLarge),
+                            ],
+                          ),
+                        ),
+                        TextButton(
