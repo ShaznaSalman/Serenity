@@ -58,3 +58,23 @@ class DashboardScreen extends ConsumerWidget {
                     const SizedBox(height: 10),
                     Text(
                       affirmation,
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleLarge
+                          ?.copyWith(height: 1.3),
+                    ),
+                  ],
+                ),
+              ),
+            ).animate().fadeIn(duration: 400.ms).slideY(begin: 0.1, end: 0),
+            const SizedBox(height: 16),
+
+            // Today's plan: now and next
+            const DayPlanCard(),
+            const SizedBox(height: 16),
+
+            // Mood check-in / today's mood
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: todayMood.when(
