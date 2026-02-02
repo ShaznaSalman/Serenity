@@ -78,3 +78,23 @@ class DashboardScreen extends ConsumerWidget {
               child: Padding(
                 padding: const EdgeInsets.all(20),
                 child: todayMood.when(
+                  loading: () => const SizedBox(
+                    height: 60,
+                    child: Center(child: CircularProgressIndicator()),
+                  ),
+                  error: (e, _) => Text('Error: $e'),
+                  data: (mood) {
+                    if (mood == null) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('How are you feeling?',
+                              style:
+                                  Theme.of(context).textTheme.titleMedium),
+                          const SizedBox(height: 16),
+                          const MoodCheckIn(),
+                        ],
+                      );
+                    }
+                    final level = moodFor(mood.score);
+                    return Row(
