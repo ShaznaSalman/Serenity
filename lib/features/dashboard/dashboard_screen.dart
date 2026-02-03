@@ -158,3 +158,23 @@ class DashboardScreen extends ConsumerWidget {
                   color: const Color(0xFF81C784),
                   onTap: () => context.go('/body'),
                 ),
+                _QuickAction(
+                  icon: Icons.mood,
+                  label: 'Mood',
+                  color: const Color(0xFFFFB74D),
+                  onTap: () => context.push('/mood'),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _QuickAction extends StatelessWidget {
+  const _QuickAction({
+    required this.icon,
+    required this.label,
+    required this.color,
