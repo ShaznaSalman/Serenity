@@ -138,3 +138,23 @@ class DashboardScreen extends ConsumerWidget {
               physics: const NeverScrollableScrollPhysics(),
               mainAxisSpacing: 12,
               crossAxisSpacing: 12,
+              childAspectRatio: 1.6,
+              children: [
+                _QuickAction(
+                  icon: Icons.air,
+                  label: 'Breathe',
+                  color: const Color(0xFF4DB6AC),
+                  onTap: () => context.push('/breathing'),
+                ),
+                _QuickAction(
+                  icon: Icons.list_alt,
+                  label: 'Routines',
+                  color: const Color(0xFF7986CB),
+                  onTap: () => context.push('/routines'),
+                ),
+                _QuickAction(
+                  icon: Icons.fitness_center,
+                  label: 'Workout',
+                  color: const Color(0xFF81C784),
+                  onTap: () => context.go('/body'),
+                ),
