@@ -198,3 +198,21 @@ class _QuickAction extends StatelessWidget {
               CircleAvatar(
                 backgroundColor: color.withValues(alpha: 0.25),
                 child: Icon(icon, color: Theme.of(context).colorScheme.onSurface),
+              ),
+              const SizedBox(width: 12),
+              // Shrinks rather than overflows on narrow phones / large text.
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(label,
+                      style: Theme.of(context).textTheme.titleMedium),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
