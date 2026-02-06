@@ -38,3 +38,23 @@ class MoodScreen extends ConsumerWidget {
                 padding: EdgeInsets.symmetric(vertical: 32),
                 child: Center(
                   child: Text('No check-ins yet. How are you feeling?'),
+                ),
+              )
+            else
+              ...moods.map((m) => _MoodTile(mood: m)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The 5-emoji quick check-in used on the Mood screen and the dashboard.
+class MoodCheckIn extends ConsumerWidget {
+  const MoodCheckIn({super.key, this.onLogged});
+  final VoidCallback? onLogged;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
