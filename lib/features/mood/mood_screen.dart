@@ -18,3 +18,23 @@ class MoodScreen extends ConsumerWidget {
       appBar: AppBar(title: const Text('Mood')),
       body: recent.when(
         loading: () => const Center(child: CircularProgressIndicator()),
+        error: (e, _) => Center(child: Text('Something went wrong: $e')),
+        data: (moods) => ListView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+          children: [
+            const _MoodCheckInCard(),
+            const SizedBox(height: 20),
+            if (moods.length >= 2) ...[
+              Text('Last ${moods.length} check-ins',
+                  style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: 12),
+              _MoodTrendChart(moods: moods.reversed.toList()),
+              const SizedBox(height: 20),
+            ],
+            Text('History', style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 8),
+            if (moods.isEmpty)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 32),
+                child: Center(
+                  child: Text('No check-ins yet. How are you feeling?'),
