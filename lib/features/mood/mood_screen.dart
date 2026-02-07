@@ -78,3 +78,23 @@ class MoodCheckIn extends ConsumerWidget {
               );
             }
           },
+        );
+      }).toList(),
+    );
+  }
+}
+
+class _MoodButton extends StatelessWidget {
+  const _MoodButton({required this.level, required this.onTap});
+  final MoodLevel level;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Material(
+          color: level.color.withValues(alpha: 0.18),
+          shape: const CircleBorder(),
+          child: InkWell(
+            customBorder: const CircleBorder(),
