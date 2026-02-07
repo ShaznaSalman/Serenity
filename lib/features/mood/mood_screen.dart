@@ -58,3 +58,23 @@ class MoodCheckIn extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: moodLevels.map((level) {
+        return _MoodButton(
+          level: level,
+          onTap: () async {
+            await ref.read(databaseProvider).insertMood(
+                  MoodsCompanion.insert(
+                    createdAt: DateTime.now(),
+                    score: level.score,
+                  ),
+                );
+            onLogged?.call();
+            if (context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  behavior: SnackBarBehavior.floating,
+                  content: Text('Logged: ${level.label} ${level.emoji}'),
+                ),
+              );
+            }
+          },
