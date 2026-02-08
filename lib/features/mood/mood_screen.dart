@@ -158,3 +158,23 @@ class _MoodTile extends StatelessWidget {
   }
 }
 
+class _MoodTrendChart extends StatelessWidget {
+  const _MoodTrendChart({required this.moods});
+  final List<Mood> moods; // oldest -> newest
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final spots = [
+      for (var i = 0; i < moods.length; i++)
+        FlSpot(i.toDouble(), moods[i].score.toDouble()),
+    ];
+    return SizedBox(
+      height: 160,
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 20, 16, 12),
+          child: LineChart(
+            LineChartData(
+              minY: 1,
+              maxY: 5,
