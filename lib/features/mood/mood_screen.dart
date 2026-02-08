@@ -138,3 +138,23 @@ class _MoodCheckInCard extends StatelessWidget {
 class _MoodTile extends StatelessWidget {
   const _MoodTile({required this.mood});
   final Mood mood;
+
+  @override
+  Widget build(BuildContext context) {
+    final level = moodFor(mood.score);
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: CircleAvatar(
+        backgroundColor: level.color.withValues(alpha: 0.2),
+        child: Text(level.emoji, style: const TextStyle(fontSize: 20)),
+      ),
+      title: Text(level.label),
+      subtitle: mood.note != null ? Text(mood.note!) : null,
+      trailing: Text(
+        DateFormat('MMM d, h:mm a').format(mood.createdAt),
+        style: Theme.of(context).textTheme.labelSmall,
+      ),
+    );
+  }
+}
+
