@@ -98,3 +98,43 @@ class _MoodButton extends StatelessWidget {
           shape: const CircleBorder(),
           child: InkWell(
             customBorder: const CircleBorder(),
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Text(level.emoji,
+                  style: const TextStyle(fontSize: 28)),
+            ),
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(level.label, style: Theme.of(context).textTheme.labelSmall),
+      ],
+    );
+  }
+}
+
+class _MoodCheckInCard extends StatelessWidget {
+  const _MoodCheckInCard();
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('How are you feeling right now?',
+                style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 16),
+            const MoodCheckIn(),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MoodTile extends StatelessWidget {
+  const _MoodTile({required this.mood});
+  final Mood mood;
