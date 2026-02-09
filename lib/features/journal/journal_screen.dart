@@ -38,3 +38,23 @@ class JournalScreen extends ConsumerWidget {
                   .deleteJournalEntry(list[i].id);
             }),
           );
+        },
+      ),
+    );
+  }
+
+  void _openEditor(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const JournalEditorScreen()),
+    );
+  }
+}
+
+class _EmptyJournal extends StatelessWidget {
+  const _EmptyJournal();
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
