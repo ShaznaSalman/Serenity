@@ -58,3 +58,23 @@ class _EmptyJournal extends StatelessWidget {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.auto_stories_outlined, size: 56),
+            const SizedBox(height: 16),
+            Text('Your journal is empty',
+                style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 8),
+            Text(
+              'Tap “Write” to capture a thought, a win, or how your day went.',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
