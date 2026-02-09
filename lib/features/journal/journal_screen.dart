@@ -18,3 +18,23 @@ class JournalScreen extends ConsumerWidget {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _openEditor(context),
         icon: const Icon(Icons.edit_outlined),
+        label: const Text('Write'),
+      ),
+      body: entries.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (e, _) => Center(child: Text('Something went wrong: $e')),
+        data: (list) {
+          if (list.isEmpty) {
+            return const _EmptyJournal();
+          }
+          return ListView.separated(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+            itemCount: list.length,
+            separatorBuilder: (_, _) => const SizedBox(height: 10),
+            itemBuilder: (context, i) =>
+                _JournalCard(entry: list[i], onDelete: () async {
+              await ref
+                  .read(databaseProvider)
+                  .deleteJournalEntry(list[i].id);
+            }),
+          );
