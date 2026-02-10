@@ -78,3 +78,23 @@ class _EmptyJournal extends StatelessWidget {
   }
 }
 
+class _JournalCard extends StatelessWidget {
+  const _JournalCard({required this.entry, required this.onDelete});
+  final JournalEntry entry;
+  final Future<void> Function() onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    return Dismissible(
+      key: ValueKey(entry.id),
+      direction: DismissDirection.endToStart,
+      background: Container(
+        alignment: Alignment.centerRight,
+        padding: const EdgeInsets.only(right: 24),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.errorContainer,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: const Icon(Icons.delete_outline),
+      ),
+      onDismissed: (_) => onDelete(),
