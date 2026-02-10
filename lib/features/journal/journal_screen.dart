@@ -98,3 +98,23 @@ class _JournalCard extends StatelessWidget {
         child: const Icon(Icons.delete_outline),
       ),
       onDismissed: (_) => onDelete(),
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                DateFormat('EEEE, MMM d · h:mm a').format(entry.createdAt),
+                style: Theme.of(context).textTheme.labelSmall,
+              ),
+              if (entry.title != null && entry.title!.isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Text(entry.title!,
+                    style: Theme.of(context).textTheme.titleMedium),
+              ],
+              const SizedBox(height: 6),
+              Text(entry.body, style: Theme.of(context).textTheme.bodyMedium),
+            ],
+          ),
+        ),
