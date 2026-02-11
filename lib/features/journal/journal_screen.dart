@@ -118,3 +118,23 @@ class _JournalCard extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class JournalEditorScreen extends ConsumerStatefulWidget {
+  const JournalEditorScreen({super.key});
+
+  @override
+  ConsumerState<JournalEditorScreen> createState() =>
+      _JournalEditorScreenState();
+}
+
+class _JournalEditorScreenState extends ConsumerState<JournalEditorScreen> {
+  final _title = TextEditingController();
+  final _body = TextEditingController();
+  bool _saving = false;
+
+  @override
+  void dispose() {
