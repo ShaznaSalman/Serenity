@@ -138,3 +138,23 @@ class _JournalEditorScreenState extends ConsumerState<JournalEditorScreen> {
 
   @override
   void dispose() {
+    _title.dispose();
+    _body.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    if (_body.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Write something first 🙂')),
+      );
+      return;
+    }
+    setState(() => _saving = true);
+    await ref.read(databaseProvider).insertJournalEntry(
+          JournalEntriesCompanion.insert(
+            createdAt: DateTime.now(),
+            body: _body.text.trim(),
+            title: Value(
+                _title.text.trim().isEmpty ? null : _title.text.trim()),
+          ),
