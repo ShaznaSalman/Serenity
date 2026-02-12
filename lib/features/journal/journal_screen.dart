@@ -178,3 +178,27 @@ class _JournalEditorScreenState extends ConsumerState<JournalEditorScreen> {
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TextField(
+              controller: _title,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: const InputDecoration(hintText: 'Title (optional)'),
+            ),
+            const SizedBox(height: 12),
+            Expanded(
+              child: TextField(
+                controller: _body,
+                textCapitalization: TextCapitalization.sentences,
+                maxLines: null,
+                expands: true,
+                textAlignVertical: TextAlignVertical.top,
+                decoration:
+                    const InputDecoration(hintText: 'What’s on your mind?'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
