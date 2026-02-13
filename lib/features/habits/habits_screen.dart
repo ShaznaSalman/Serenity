@@ -18,3 +18,23 @@ const _habitColors = [
 
 class HabitsScreen extends ConsumerWidget {
   const HabitsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final habits = ref.watch(activeHabitsProvider);
+    final completed = ref.watch(completedTodayProvider);
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Habits')),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => _showAddHabit(context, ref),
+        icon: const Icon(Icons.add),
+        label: const Text('New habit'),
+      ),
+      body: habits.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (e, _) => Center(child: Text('Something went wrong: $e')),
+        data: (list) {
+          if (list.isEmpty) return const _EmptyHabits();
+          final doneSet = completed.whenOrNull(data: (s) => s) ?? <int>{};
+          return ListView.separated(
