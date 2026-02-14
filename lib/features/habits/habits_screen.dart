@@ -38,3 +38,23 @@ class HabitsScreen extends ConsumerWidget {
           if (list.isEmpty) return const _EmptyHabits();
           final doneSet = completed.whenOrNull(data: (s) => s) ?? <int>{};
           return ListView.separated(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+            itemCount: list.length,
+            separatorBuilder: (_, _) => const SizedBox(height: 10),
+            itemBuilder: (context, i) {
+              final habit = list[i];
+              return _HabitTile(
+                habit: habit,
+                done: doneSet.contains(habit.id),
+                onToggle: () => ref
+                    .read(databaseProvider)
+                    .toggleHabitForDay(habit.id, DateTime.now()),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
