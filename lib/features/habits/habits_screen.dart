@@ -58,3 +58,23 @@ class HabitsScreen extends ConsumerWidget {
   }
 }
 
+class _HabitTile extends ConsumerWidget {
+  const _HabitTile({
+    required this.habit,
+    required this.done,
+    required this.onToggle,
+  });
+  final Habit habit;
+  final bool done;
+  final VoidCallback onToggle;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final color = Color(habit.colorValue);
+    return Card(
+      child: InkWell(
+        onTap: onToggle,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
