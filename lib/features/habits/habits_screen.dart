@@ -78,3 +78,23 @@ class _HabitTile extends ConsumerWidget {
           padding: const EdgeInsets.all(14),
           child: Row(
             children: [
+              CircleAvatar(
+                backgroundColor: color.withValues(alpha: 0.2),
+                child: Text(habit.emoji ?? '✅',
+                    style: const TextStyle(fontSize: 20)),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(habit.name,
+                        style: Theme.of(context).textTheme.titleMedium),
+                    FutureBuilder<int>(
+                      // Re-fetch whenever today's completion changes.
+                      key: ValueKey('${habit.id}-$done'),
+                      future:
+                          ref.read(databaseProvider).currentStreak(habit.id),
+                      builder: (context, snap) {
+                        final streak = snap.data ?? 0;
+                        return Text(
