@@ -98,3 +98,23 @@ class _HabitTile extends ConsumerWidget {
                       builder: (context, snap) {
                         final streak = snap.data ?? 0;
                         return Text(
+                          streak > 0
+                              ? '🔥 $streak day streak'
+                              : 'No streak yet',
+                          style: Theme.of(context).textTheme.labelSmall,
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                done
+                    ? Icons.check_circle
+                    : Icons.radio_button_unchecked,
+                color: done ? color : Theme.of(context).disabledColor,
+                size: 30,
+              ),
+            ],
+          ),
+        ),
