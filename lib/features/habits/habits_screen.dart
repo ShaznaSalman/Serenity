@@ -158,3 +158,23 @@ Future<void> _showAddHabit(BuildContext context, WidgetRef ref) {
     showDragHandle: true,
     builder: (_) => const _AddHabitSheet(),
   );
+}
+
+class _AddHabitSheet extends ConsumerStatefulWidget {
+  const _AddHabitSheet();
+
+  @override
+  ConsumerState<_AddHabitSheet> createState() => _AddHabitSheetState();
+}
+
+class _AddHabitSheetState extends ConsumerState<_AddHabitSheet> {
+  final _name = TextEditingController();
+  String _emoji = _habitEmojis.first;
+  int _colorIndex = 0;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
