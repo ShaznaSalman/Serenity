@@ -118,3 +118,23 @@ class _HabitTile extends ConsumerWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _EmptyHabits extends StatelessWidget {
+  const _EmptyHabits();
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.track_changes_outlined, size: 56),
+            const SizedBox(height: 16),
+            Text('No habits yet',
+                style: Theme.of(context).textTheme.titleMedium),
