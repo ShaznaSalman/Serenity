@@ -178,3 +178,23 @@ class _AddHabitSheetState extends ConsumerState<_AddHabitSheet> {
     super.dispose();
   }
 
+  Future<void> _save() async {
+    final name = _name.text.trim();
+    if (name.isEmpty) return;
+    await ref.read(databaseProvider).insertHabit(
+          HabitsCompanion.insert(
+            name: name,
+            colorValue: _habitColors[_colorIndex].toARGB32(),
+            createdAt: DateTime.now(),
+            emoji: Value(_emoji),
+          ),
+        );
+    if (mounted) Navigator.of(context).pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        20,
+        8,
