@@ -138,3 +138,23 @@ class _EmptyHabits extends StatelessWidget {
             const SizedBox(height: 16),
             Text('No habits yet',
                 style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 8),
+            Text(
+              'Add gentle daily habits like water, sleep, or a short walk.',
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+Future<void> _showAddHabit(BuildContext context, WidgetRef ref) {
+  return showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (_) => const _AddHabitSheet(),
+  );
