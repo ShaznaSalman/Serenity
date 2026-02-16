@@ -218,3 +218,23 @@ class _AddHabitSheetState extends ConsumerState<_AddHabitSheet> {
           Text('Icon', style: Theme.of(context).textTheme.labelLarge),
           const SizedBox(height: 8),
           Wrap(
+            spacing: 8,
+            children: _habitEmojis.map((e) {
+              final selected = e == _emoji;
+              return GestureDetector(
+                onTap: () => setState(() => _emoji = e),
+                child: CircleAvatar(
+                  backgroundColor: selected
+                      ? Theme.of(context).colorScheme.primaryContainer
+                      : Theme.of(context).colorScheme.surfaceContainerHighest,
+                  child: Text(e, style: const TextStyle(fontSize: 18)),
+                ),
+              );
+            }).toList(),
+          ),
+          const SizedBox(height: 20),
+          Text('Color', style: Theme.of(context).textTheme.labelLarge),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 10,
+            children: [
