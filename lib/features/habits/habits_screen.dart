@@ -198,3 +198,23 @@ class _AddHabitSheetState extends ConsumerState<_AddHabitSheet> {
       padding: EdgeInsets.fromLTRB(
         20,
         8,
+        20,
+        20 + MediaQuery.of(context).viewInsets.bottom,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('New habit', style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 16),
+          TextField(
+            controller: _name,
+            autofocus: true,
+            textCapitalization: TextCapitalization.sentences,
+            decoration:
+                const InputDecoration(hintText: 'e.g. Drink water'),
+          ),
+          const SizedBox(height: 20),
+          Text('Icon', style: Theme.of(context).textTheme.labelLarge),
+          const SizedBox(height: 8),
+          Wrap(
