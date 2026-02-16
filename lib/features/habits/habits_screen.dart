@@ -258,3 +258,16 @@ class _AddHabitSheetState extends ConsumerState<_AddHabitSheet> {
                 ),
             ],
           ),
+          const SizedBox(height: 24),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+              onPressed: _save,
+              child: const Text('Add habit'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
