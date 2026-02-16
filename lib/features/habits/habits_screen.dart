@@ -238,3 +238,23 @@ class _AddHabitSheetState extends ConsumerState<_AddHabitSheet> {
           Wrap(
             spacing: 10,
             children: [
+              for (var i = 0; i < _habitColors.length; i++)
+                GestureDetector(
+                  onTap: () => setState(() => _colorIndex = i),
+                  child: Container(
+                    width: 34,
+                    height: 34,
+                    decoration: BoxDecoration(
+                      color: _habitColors[i],
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        width: 3,
+                        color: _colorIndex == i
+                            ? Theme.of(context).colorScheme.onSurface
+                            : Colors.transparent,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
