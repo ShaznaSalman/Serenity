@@ -18,3 +18,23 @@ const _techniques = <BreathingTechnique, List<_BreathPhase>>{
   BreathingTechnique.box: [
     _BreathPhase('Breathe in', 4, 0.55, 1.0),
     _BreathPhase('Hold', 4, 1.0, 1.0),
+    _BreathPhase('Breathe out', 4, 1.0, 0.55),
+    _BreathPhase('Hold', 4, 0.55, 0.55),
+  ],
+  BreathingTechnique.relax478: [
+    _BreathPhase('Breathe in', 4, 0.55, 1.0),
+    _BreathPhase('Hold', 7, 1.0, 1.0),
+    _BreathPhase('Breathe out', 8, 1.0, 0.55),
+  ],
+};
+
+extension on BreathingTechnique {
+  String get label =>
+      this == BreathingTechnique.box ? 'Box · 4-4-4-4' : 'Relax · 4-7-8';
+  String get id => this == BreathingTechnique.box ? 'box' : '4-7-8';
+}
+
+class BreathingScreen extends ConsumerStatefulWidget {
+  const BreathingScreen({super.key});
+
+  @override
