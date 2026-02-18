@@ -38,3 +38,23 @@ class BreathingScreen extends ConsumerStatefulWidget {
   const BreathingScreen({super.key});
 
   @override
+  ConsumerState<BreathingScreen> createState() => _BreathingScreenState();
+}
+
+class _BreathingScreenState extends ConsumerState<BreathingScreen>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  BreathingTechnique _technique = BreathingTechnique.box;
+  int _phaseIndex = 0;
+  bool _running = false;
+  final _stopwatch = Stopwatch();
+
+  List<_BreathPhase> get _phases => _techniques[_technique]!;
+  _BreathPhase get _phase => _phases[_phaseIndex];
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(vsync: this)
+      ..addStatusListener(_onStatus);
+  }
