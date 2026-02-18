@@ -58,3 +58,23 @@ class _BreathingScreenState extends ConsumerState<BreathingScreen>
     _controller = AnimationController(vsync: this)
       ..addStatusListener(_onStatus);
   }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _onStatus(AnimationStatus status) {
+    if (status == AnimationStatus.completed && _running) {
+      setState(() => _phaseIndex = (_phaseIndex + 1) % _phases.length);
+      _runPhase();
+    }
+  }
+
+  void _runPhase() {
+    _controller
+      ..duration = Duration(seconds: _phase.seconds)
+      ..forward(from: 0);
+  }
+
