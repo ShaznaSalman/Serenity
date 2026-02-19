@@ -98,3 +98,23 @@ class _BreathingScreenState extends ConsumerState<BreathingScreen>
       await ref.read(databaseProvider).insertBreathingSession(
             BreathingSessionsCompanion.insert(
               createdAt: DateTime.now(),
+              technique: _technique.id,
+              durationSeconds: seconds,
+            ),
+          );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Nice work — ${seconds}s of calm 🌿')),
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Breathe')),
+      body: SafeArea(
+        child: Column(
+          children: [
