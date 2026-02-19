@@ -118,3 +118,23 @@ class _BreathingScreenState extends ConsumerState<BreathingScreen>
       body: SafeArea(
         child: Column(
           children: [
+            const SizedBox(height: 12),
+            SegmentedButton<BreathingTechnique>(
+              segments: BreathingTechnique.values
+                  .map((t) =>
+                      ButtonSegment(value: t, label: Text(t.label)))
+                  .toList(),
+              selected: {_technique},
+              onSelectionChanged: _running
+                  ? null
+                  : (s) => setState(() => _technique = s.first),
+            ),
+            Expanded(
+              child: Center(
+                child: AnimatedBuilder(
+                  animation: _controller,
+                  builder: (context, _) {
+                    final t = Curves.easeInOut.transform(
+                        _running ? _controller.value : 0);
+                    final scale =
+                        _phase.from + (_phase.to - _phase.from) * t;
