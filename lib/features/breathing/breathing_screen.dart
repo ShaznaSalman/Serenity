@@ -78,3 +78,23 @@ class _BreathingScreenState extends ConsumerState<BreathingScreen>
       ..forward(from: 0);
   }
 
+  void _start() {
+    setState(() {
+      _running = true;
+      _phaseIndex = 0;
+    });
+    _stopwatch
+      ..reset()
+      ..start();
+    _runPhase();
+  }
+
+  Future<void> _stop() async {
+    _controller.stop();
+    _stopwatch.stop();
+    final seconds = _stopwatch.elapsed.inSeconds;
+    setState(() => _running = false);
+    if (seconds >= 10) {
+      await ref.read(databaseProvider).insertBreathingSession(
+            BreathingSessionsCompanion.insert(
+              createdAt: DateTime.now(),
