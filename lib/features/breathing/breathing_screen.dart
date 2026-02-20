@@ -138,3 +138,23 @@ class _BreathingScreenState extends ConsumerState<BreathingScreen>
                         _running ? _controller.value : 0);
                     final scale =
                         _phase.from + (_phase.to - _phase.from) * t;
+                    return Container(
+                      width: 260 * (_running ? scale : 0.55),
+                      height: 260 * (_running ? scale : 0.55),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        gradient: RadialGradient(
+                          colors: [
+                            scheme.primary.withValues(alpha: 0.35),
+                            scheme.primary.withValues(alpha: 0.12),
+                          ],
+                        ),
+                      ),
+                      child: Text(
+                        _running ? _phase.label : 'Ready',
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineSmall
+                            ?.copyWith(fontWeight: FontWeight.w700),
+                      ),
