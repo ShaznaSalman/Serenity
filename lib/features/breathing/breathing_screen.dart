@@ -158,3 +158,25 @@ class _BreathingScreenState extends ConsumerState<BreathingScreen>
                             .headlineSmall
                             ?.copyWith(fontWeight: FontWeight.w700),
                       ),
+                    );
+                  },
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(24),
+              child: SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  onPressed: _running ? _stop : _start,
+                  icon: Icon(_running ? Icons.stop : Icons.play_arrow),
+                  label: Text(_running ? 'Finish' : 'Start'),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
