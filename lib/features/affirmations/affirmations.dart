@@ -18,3 +18,12 @@ const List<String> kAffirmations = [
 ];
 
 /// Deterministic "affirmation of the day" so it stays stable across rebuilds
+/// but changes each day.
+final dailyAffirmationProvider = Provider<String>((ref) {
+  final now = DateTime.now();
+  final dayIndex = DateTime(now.year, now.month, now.day)
+          .difference(DateTime(2024))
+          .inDays %
+      kAffirmations.length;
+  return kAffirmations[dayIndex.abs()];
+});
