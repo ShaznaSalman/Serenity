@@ -18,3 +18,23 @@ class SettingsScreen extends ConsumerWidget {
           Text('Voice', style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           Card(
+            child: SwitchListTile(
+              title: const Text('Spoken cues'),
+              subtitle: const Text(
+                  'Announce steps, timers and rest in workouts and routines. '
+                  'Uses your phone’s own voice, offline.'),
+              value: ref.watch(voiceEnabledProvider),
+              onChanged: (v) {
+                ref.read(voiceEnabledProvider.notifier).set(v);
+                if (v) ref.read(voiceCoachProvider).say('Voice cues on');
+              },
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text('Appearance', style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          Card(
+            child: RadioGroup<ThemeMode>(
+              groupValue: mode,
+              onChanged: (m) {
+                if (m != null) ref.read(themeModeProvider.notifier).set(m);
