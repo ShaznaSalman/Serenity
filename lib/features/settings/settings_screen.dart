@@ -58,3 +58,27 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 24),
+          Text('About', style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          const Card(
+            child: ListTile(
+              leading: Icon(Icons.lock_outline),
+              title: Text('Your data stays on this device'),
+              subtitle: Text(
+                'Serenity stores everything locally. Nothing is sent to a '
+                'server and no account is required.',
+              ),
+            ),
+          ),
+          const Card(
+            child: ListTile(
+              leading: Icon(Icons.favorite_outline),
+              title: Text('Serenity'),
+              subtitle: Text('Version 0.1.0 — a gentle self-care companion.'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
