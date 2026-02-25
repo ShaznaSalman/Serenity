@@ -38,3 +38,23 @@ class SettingsScreen extends ConsumerWidget {
               groupValue: mode,
               onChanged: (m) {
                 if (m != null) ref.read(themeModeProvider.notifier).set(m);
+              },
+              child: const Column(
+                children: [
+                  RadioListTile<ThemeMode>(
+                    value: ThemeMode.system,
+                    title: Text('System default'),
+                  ),
+                  RadioListTile<ThemeMode>(
+                    value: ThemeMode.light,
+                    title: Text('Light'),
+                  ),
+                  RadioListTile<ThemeMode>(
+                    value: ThemeMode.dark,
+                    title: Text('Dark'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 24),
