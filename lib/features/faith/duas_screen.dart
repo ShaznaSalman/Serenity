@@ -18,3 +18,23 @@ class _QuranDua {
 }
 
 const _quranDuas = <_QuranDua>[
+  _QuranDua('Good in this life and the next', 'Everyday', 2, 201),
+  _QuranDua('Do not burden us beyond our strength', 'Forgiveness', 2, 286),
+  _QuranDua('Patience and steadfastness', 'Hardship', 2, 250),
+  _QuranDua('Keep our hearts firm after guidance', 'Guidance', 3, 8),
+  _QuranDua('Forgive our sins and excesses', 'Forgiveness', 3, 147),
+  _QuranDua('The dua of Adam', 'Forgiveness', 7, 23),
+  _QuranDua('Make me steadfast in prayer', 'Family', 14, 40, 41),
+  _QuranDua('Mercy for my parents', 'Family', 17, 24),
+  _QuranDua('Mercy and right guidance', 'Guidance', 18, 10),
+  _QuranDua('Expand my chest, ease my task', 'Hardship', 20, 25, 28),
+  _QuranDua('Increase me in knowledge', 'Knowledge', 20, 114),
+  _QuranDua('The dua of Yunus', 'Hardship', 21, 87),
+  _QuranDua('The dua of Zakariya for a child', 'Family', 21, 89),
+  _QuranDua('Forgive and have mercy', 'Forgiveness', 23, 118),
+  _QuranDua('Comfort of our eyes in family', 'Family', 25, 74),
+  _QuranDua('In need of whatever good You send', 'Hardship', 28, 24),
+  _QuranDua('Gratitude for Your favours', 'Everyday', 46, 15),
+  _QuranDua('Perfect our light', 'Forgiveness', 66, 8),
+];
+
