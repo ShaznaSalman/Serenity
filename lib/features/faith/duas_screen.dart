@@ -58,3 +58,23 @@ class _DuasScreenState extends ConsumerState<DuasScreen> {
       if (custom.isNotEmpty) 'My duas',
     };
 
+    final quranList = _quranDuas.where(
+        (d) => _category == 'All' || d.category == _category);
+    final customList = custom.where((d) =>
+        _category == 'All' || _category == 'My duas' || d.category == _category);
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Duas')),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => _addDua(context),
+        icon: const Icon(Icons.add),
+        label: const Text('Add my own'),
+      ),
+      body: q == null
+          ? const Center(child: CircularProgressIndicator())
+          : ListView(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
+              children: [
+                SizedBox(
+                  height: 52,
+                  child: ListView(
