@@ -78,3 +78,23 @@ class _DuasScreenState extends ConsumerState<DuasScreen> {
                 SizedBox(
                   height: 52,
                   child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    children: [
+                      for (final c in categories)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: ChoiceChip(
+                            label: Text(c),
+                            selected: c == _category,
+                            onSelected: (_) => setState(() => _category = c),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+                for (final d in customList)
+                  _DuaCard(
+                    title: d.title,
+                    arabic: d.arabic,
+                    english: d.translation,
+                    source: 'Added by you',
