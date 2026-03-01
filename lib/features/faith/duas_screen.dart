@@ -98,3 +98,23 @@ class _DuasScreenState extends ConsumerState<DuasScreen> {
                     arabic: d.arabic,
                     english: d.translation,
                     source: 'Added by you',
+                    onDelete: () =>
+                        ref.read(databaseProvider).deleteCustomDua(d.id),
+                  ),
+                for (final d in quranList)
+                  _DuaCard(
+                    title: d.title,
+                    arabic: [
+                      for (var a = d.from; a <= d.to; a++)
+                        q.displayText(q.ayah(d.surah, a)).text,
+                    ].join(' ۝ '),
+                    english: [
+                      for (var a = d.from; a <= d.to; a++)
+                        q.ayah(d.surah, a).english,
+                    ].join(' '),
+                    source: 'Quran ${q.surah(d.surah).name} '
+                        '${d.surah}:${d.from}${d.to != d.from ? '–${d.to}' : ''}',
+                  ),
+              ],
+            ),
+    );
