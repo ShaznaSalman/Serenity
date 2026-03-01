@@ -38,3 +38,23 @@ const _quranDuas = <_QuranDua>[
   _QuranDua('Perfect our light', 'Forgiveness', 66, 8),
 ];
 
+class DuasScreen extends ConsumerStatefulWidget {
+  const DuasScreen({super.key});
+
+  @override
+  ConsumerState<DuasScreen> createState() => _DuasScreenState();
+}
+
+class _DuasScreenState extends ConsumerState<DuasScreen> {
+  String _category = 'All';
+
+  @override
+  Widget build(BuildContext context) {
+    final q = ref.watch(quranDataProvider).value;
+    final custom = ref.watch(customDuasProvider).value ?? const <CustomDua>[];
+    final categories = {
+      'All',
+      ..._quranDuas.map((d) => d.category),
+      if (custom.isNotEmpty) 'My duas',
+    };
+
