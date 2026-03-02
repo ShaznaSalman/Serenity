@@ -118,3 +118,23 @@ class _DuasScreenState extends ConsumerState<DuasScreen> {
               ],
             ),
     );
+  }
+
+  Future<void> _addDua(BuildContext context) async {
+    final title = TextEditingController();
+    final arabic = TextEditingController();
+    final meaning = TextEditingController();
+    final ok = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (ctx) => Padding(
+        padding: EdgeInsets.fromLTRB(
+            16, 0, 16, 16 + MediaQuery.of(ctx).viewInsets.bottom),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Text('Add a dua', style: Theme.of(ctx).textTheme.titleLarge),
+          const SizedBox(height: 16),
+          TextField(
+              controller: title,
+              decoration: const InputDecoration(labelText: 'Title')),
+          const SizedBox(height: 12),
