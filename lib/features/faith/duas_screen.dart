@@ -158,3 +158,23 @@ class _DuasScreenState extends ConsumerState<DuasScreen> {
                 onPressed: () => Navigator.pop(ctx, true),
                 child: const Text('Save')),
           ),
+        ]),
+      ),
+    );
+    if (ok != true ||
+        title.text.trim().isEmpty ||
+        meaning.text.trim().isEmpty) {
+      return;
+    }
+    await ref.read(databaseProvider).insertCustomDua(CustomDuasCompanion.insert(
+          createdAt: DateTime.now(),
+          title: title.text.trim(),
+          translation: meaning.text.trim(),
+          arabic: Value(
+              arabic.text.trim().isEmpty ? null : arabic.text.trim()),
+        ));
+  }
+}
+
+class _DuaCard extends StatelessWidget {
+  const _DuaCard({
