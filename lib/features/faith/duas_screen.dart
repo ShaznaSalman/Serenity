@@ -138,3 +138,23 @@ class _DuasScreenState extends ConsumerState<DuasScreen> {
               controller: title,
               decoration: const InputDecoration(labelText: 'Title')),
           const SizedBox(height: 12),
+          TextField(
+            controller: arabic,
+            textDirection: TextDirection.rtl,
+            decoration:
+                const InputDecoration(labelText: 'Arabic (optional)'),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: meaning,
+            maxLines: 3,
+            decoration:
+                const InputDecoration(labelText: 'Meaning / your words'),
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: const Text('Save')),
+          ),
