@@ -198,3 +198,33 @@ class _DuaCard extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(children: [
+              Expanded(child: Text(title, style: t.titleMedium)),
+              if (onDelete != null)
+                IconButton(
+                  icon: const Icon(Icons.delete_outline),
+                  onPressed: onDelete,
+                ),
+            ]),
+            if (arabic != null) ...[
+              const SizedBox(height: 8),
+              Text(arabic!,
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.right,
+                  style: const TextStyle(
+                      fontFamily: 'AmiriQuran', fontSize: 24, height: 2)),
+            ],
+            const SizedBox(height: 8),
+            Text(english, style: t.bodyLarge),
+            const SizedBox(height: 8),
+            Text(source,
+                style: t.labelMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.primary)),
+          ],
+        ),
+      ),
+    );
+  }
+}
