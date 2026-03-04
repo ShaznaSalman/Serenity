@@ -178,3 +178,23 @@ class _DuasScreenState extends ConsumerState<DuasScreen> {
 
 class _DuaCard extends StatelessWidget {
   const _DuaCard({
+    required this.title,
+    required this.arabic,
+    required this.english,
+    required this.source,
+    this.onDelete,
+  });
+  final String title;
+  final String? arabic;
+  final String english;
+  final String source;
+  final VoidCallback? onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return Card(
+      margin: const EdgeInsets.only(top: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
