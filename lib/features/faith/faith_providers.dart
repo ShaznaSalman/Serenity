@@ -38,3 +38,23 @@ LocalPrayerTimes? computePrayerTimes(FaithSettings s, DateTime day) {
     calculationParameters: s.calculationParameters,
   );
   return LocalPrayerTimes(
+    fajr: pt.fajr.toLocal(),
+    sunrise: pt.sunrise.toLocal(),
+    dhuhr: pt.dhuhr.toLocal(),
+    asr: pt.asr.toLocal(),
+    maghrib: pt.maghrib.toLocal(),
+    isha: pt.isha.toLocal(),
+  );
+}
+
+final prayerTimesForDayProvider =
+    Provider.family<LocalPrayerTimes?, DateTime>((ref, day) {
+  return computePrayerTimes(ref.watch(faithSettingsProvider), day);
+});
+
+final todayPrayerTimesProvider = Provider<LocalPrayerTimes?>((ref) {
+  return ref.watch(prayerTimesForDayProvider(ref.watch(todayProvider)));
+});
+
+class LocalPrayerTimes {
+  const LocalPrayerTimes({
