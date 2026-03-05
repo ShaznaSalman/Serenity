@@ -58,3 +58,23 @@ final todayPrayerTimesProvider = Provider<LocalPrayerTimes?>((ref) {
 
 class LocalPrayerTimes {
   const LocalPrayerTimes({
+    required this.fajr,
+    required this.sunrise,
+    required this.dhuhr,
+    required this.asr,
+    required this.maghrib,
+    required this.isha,
+  });
+  final DateTime fajr, sunrise, dhuhr, asr, maghrib, isha;
+
+  DateTime timeOf(String key) => switch (key) {
+        'fajr' => fajr,
+        'sunrise' => sunrise,
+        'dhuhr' => dhuhr,
+        'asr' => asr,
+        'maghrib' => maghrib,
+        _ => isha,
+      };
+}
+
+/// The next prayer from now (rolls over to tomorrow's Fajr after Isha).
