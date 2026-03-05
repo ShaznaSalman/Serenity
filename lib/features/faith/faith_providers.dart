@@ -18,3 +18,23 @@ const fardPrayers = <(String key, String label, Prayer prayer)>[
 
 /// Emits the current time once a second (drives countdowns).
 final clockProvider = StreamProvider<DateTime>((ref) {
+  return Stream.periodic(const Duration(seconds: 1), (_) => DateTime.now());
+});
+
+/// Today's calendar day; changes at midnight so day-scoped streams refresh.
+final todayProvider = Provider<DateTime>((ref) {
+  final now = ref.watch(clockProvider).value ?? DateTime.now();
+  return DateTime(now.year, now.month, now.day);
+});
+
+/// Prayer times for [day] at the saved location, or null without a location.
+/// Times are returned in the phone's local time zone.
+LocalPrayerTimes? computePrayerTimes(FaithSettings s, DateTime day) {
+  final coords = s.coordinates;
+  if (coords == null) return null;
+  final pt = PrayerTimes(
+    date: DateTime(day.year, day.month, day.day, 12),
+    coordinates: coords,
+    calculationParameters: s.calculationParameters,
+  );
+  return LocalPrayerTimes(
