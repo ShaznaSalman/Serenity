@@ -78,3 +78,23 @@ class LocalPrayerTimes {
 }
 
 /// The next prayer from now (rolls over to tomorrow's Fajr after Isha).
+final nextPrayerProvider =
+    Provider<({String label, DateTime time})?>((ref) {
+  final now = ref.watch(clockProvider).value ?? DateTime.now();
+  final today = ref.watch(todayPrayerTimesProvider);
+  if (today == null) return null;
+  for (final (key, label, _) in fardPrayers) {
+    final t = today.timeOf(key);
+    if (t.isAfter(now)) return (label: label, time: t);
+  }
+  final tomorrow = ref.watch(prayerTimesForDayProvider(
+      ref.watch(todayProvider).add(const Duration(days: 1))));
+  return tomorrow == null ? null : (label: 'Fajr', time: tomorrow.fajr);
+});
+
+/// Today's Hijri date, adjusted by the user's offset.
+final hijriTodayProvider = Provider<HijriCalendar>((ref) {
+  final offset = ref.watch(faithSettingsProvider).hijriOffset;
+  final day = ref.watch(todayProvider).add(Duration(days: offset));
+  return HijriCalendar.fromDate(day);
+});
