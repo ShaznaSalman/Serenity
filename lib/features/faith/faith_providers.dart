@@ -138,3 +138,23 @@ final customDuasProvider = StreamProvider<List<CustomDua>>((ref) {
 Future<Position> getApproximatePosition() async {
   if (!await Geolocator.isLocationServiceEnabled()) {
     throw const LocationException(
+        'Location is turned off. Turn it on, or enter coordinates manually.');
+  }
+  var perm = await Geolocator.checkPermission();
+  if (perm == LocationPermission.denied) {
+    perm = await Geolocator.requestPermission();
+  }
+  if (perm == LocationPermission.denied ||
+      perm == LocationPermission.deniedForever) {
+    throw const LocationException(
+        'Location permission was denied. You can enter coordinates manually.');
+  }
+  return Geolocator.getCurrentPosition(
+    locationSettings: const LocationSettings(
+      accuracy: LocationAccuracy.low,
+      timeLimit: Duration(seconds: 20),
+    ),
+  );
+}
+
+class LocationException implements Exception {
