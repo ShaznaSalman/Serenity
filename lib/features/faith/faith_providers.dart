@@ -98,3 +98,23 @@ final hijriTodayProvider = Provider<HijriCalendar>((ref) {
   final day = ref.watch(todayProvider).add(Duration(days: offset));
   return HijriCalendar.fromDate(day);
 });
+
+/// Salah marks for the 7 days ending today, keyed by (day, prayer).
+final salahWeekProvider =
+    StreamProvider<Map<(DateTime, String), String>>((ref) {
+  final today = ref.watch(todayProvider);
+  return ref
+      .watch(databaseProvider)
+      .watchSalahBetween(today.subtract(const Duration(days: 6)), today)
+      .map((rows) => {for (final r in rows) (r.day, r.prayer): r.status});
+});
+
+final quranSecondsTodayProvider = StreamProvider<int>((ref) {
+  return ref
+      .watch(databaseProvider)
+      .watchQuranSecondsOn(ref.watch(todayProvider));
+});
+
+final dhikrTodayProvider = StreamProvider<int>((ref) {
+  return ref
+      .watch(databaseProvider)
