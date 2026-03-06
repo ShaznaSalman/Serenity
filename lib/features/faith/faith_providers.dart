@@ -118,3 +118,23 @@ final quranSecondsTodayProvider = StreamProvider<int>((ref) {
 final dhikrTodayProvider = StreamProvider<int>((ref) {
   return ref
       .watch(databaseProvider)
+      .watchDhikrCountOn(ref.watch(todayProvider));
+});
+
+final fastsProvider = StreamProvider<List<FastLog>>((ref) {
+  return ref.watch(databaseProvider).watchFasts();
+});
+
+final bookmarksProvider = StreamProvider<List<QuranBookmark>>((ref) {
+  return ref.watch(databaseProvider).watchBookmarks();
+});
+
+final customDuasProvider = StreamProvider<List<CustomDua>>((ref) {
+  return ref.watch(databaseProvider).watchCustomDuas();
+});
+
+/// Asks for location permission and returns an approximate position.
+/// Throws a [LocationException] with a user-facing message on failure.
+Future<Position> getApproximatePosition() async {
+  if (!await Geolocator.isLocationServiceEnabled()) {
+    throw const LocationException(
