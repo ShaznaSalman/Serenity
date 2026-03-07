@@ -38,3 +38,23 @@ class FaithScreen extends ConsumerWidget {
                       style: t.bodyLarge?.copyWith(
                           color: Theme.of(context).colorScheme.onSurfaceVariant),
                     ),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: 'Faith settings',
+                icon: const Icon(Icons.tune),
+                onPressed: () => context.push('/faith/settings'),
+              ),
+            ]),
+            const SizedBox(height: 16),
+            if (!settings.hasLocation)
+              const SizedBox(height: 380, child: LocationSetupCard())
+            else ...[
+              const _NextPrayerCard()
+                  .animate()
+                  .fadeIn(duration: 400.ms)
+                  .slideY(begin: 0.1, end: 0),
+              const _RemindersPrompt(),
+              const SizedBox(height: 12),
+              const _TodayPrayers(),
