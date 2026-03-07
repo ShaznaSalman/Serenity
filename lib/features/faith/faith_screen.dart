@@ -18,3 +18,23 @@ class FaithScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(faithSettingsProvider);
+    final hijri = ref.watch(hijriTodayProvider);
+    final t = Theme.of(context).textTheme;
+
+    return Scaffold(
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+          children: [
+            Row(children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Faith', style: t.headlineMedium),
+                    Text(
+                      '${hijri.toFormat('dd MMMM yyyy')} AH · '
+                      '${DateFormat('EEE d MMM').format(DateTime.now())}',
+                      style: t.bodyLarge?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant),
+                    ),
