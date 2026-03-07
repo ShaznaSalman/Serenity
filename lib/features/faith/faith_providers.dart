@@ -158,3 +158,18 @@ Future<Position> getApproximatePosition() async {
 }
 
 class LocationException implements Exception {
+  const LocationException(this.message);
+  final String message;
+  @override
+  String toString() => message;
+}
+
+String formatCountdown(Duration d) {
+  if (d.isNegative) return '0m';
+  final h = d.inHours;
+  final m = d.inMinutes % 60;
+  final s = d.inSeconds % 60;
+  if (h > 0) return '${h}h ${m}m';
+  if (m > 0) return '${m}m ${s.toString().padLeft(2, '0')}s';
+  return '${s}s';
+}
