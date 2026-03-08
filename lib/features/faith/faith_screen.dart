@@ -58,3 +58,23 @@ class FaithScreen extends ConsumerWidget {
               const _RemindersPrompt(),
               const SizedBox(height: 12),
               const _TodayPrayers(),
+              const SizedBox(height: 12),
+              const _WeekGrid(),
+            ],
+            const SizedBox(height: 12),
+            const _QuranGoalCard(),
+            const SizedBox(height: 12),
+            const _ToolsGrid(),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _NextPrayerCard extends ConsumerWidget {
+  const _NextPrayerCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final next = ref.watch(nextPrayerProvider);
