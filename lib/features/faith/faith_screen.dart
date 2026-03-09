@@ -98,3 +98,23 @@ class _NextPrayerCard extends ConsumerWidget {
                         ?.copyWith(fontWeight: FontWeight.w800)),
                 Text('at ${DateFormat.jm().format(next.time)}'
                     '${place != null ? ' · $place' : ''}'),
+              ],
+            ),
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text('in', style: t.labelLarge),
+              Text(formatCountdown(next.time.difference(now)),
+                  style:
+                      t.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+            ],
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+/// Nudges the user toward prayer reminders until they turn any on.
+class _RemindersPrompt extends ConsumerWidget {
