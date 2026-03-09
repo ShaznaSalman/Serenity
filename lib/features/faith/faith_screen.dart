@@ -78,3 +78,23 @@ class _NextPrayerCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final next = ref.watch(nextPrayerProvider);
+    final now = ref.watch(clockProvider).value ?? DateTime.now();
+    final place = ref.watch(faithSettingsProvider).placeName;
+    final scheme = Theme.of(context).colorScheme;
+    final t = Theme.of(context).textTheme;
+    if (next == null) return const SizedBox.shrink();
+    return Card(
+      color: scheme.primaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Row(children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Next prayer', style: t.labelLarge),
+                Text(next.label,
+                    style: t.headlineMedium
+                        ?.copyWith(fontWeight: FontWeight.w800)),
+                Text('at ${DateFormat.jm().format(next.time)}'
+                    '${place != null ? ' · $place' : ''}'),
