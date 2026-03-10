@@ -118,3 +118,23 @@ class _NextPrayerCard extends ConsumerWidget {
 
 /// Nudges the user toward prayer reminders until they turn any on.
 class _RemindersPrompt extends ConsumerWidget {
+  const _RemindersPrompt();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (kIsWeb || ref.watch(prayerAlertSettingsProvider).anyEnabled) {
+      return const SizedBox.shrink();
+    }
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Card(
+        child: ListTile(
+          leading: const Icon(Icons.notifications_active_outlined),
+          title: const Text('Get prayer reminders'),
+          subtitle: const Text('Choose which prayers to be notified for'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push('/faith/settings'),
+        ),
+      ),
+    );
+  }
