@@ -138,3 +138,23 @@ class _RemindersPrompt extends ConsumerWidget {
       ),
     );
   }
+}
+
+class _TodayPrayers extends ConsumerWidget {
+  const _TodayPrayers();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final times = ref.watch(todayPrayerTimesProvider);
+    final today = ref.watch(todayProvider);
+    final marks = ref.watch(salahWeekProvider).value ?? const {};
+    final now = ref.watch(clockProvider).value ?? DateTime.now();
+    final scheme = Theme.of(context).colorScheme;
+    if (times == null) return const SizedBox.shrink();
+
+    final rows = <(String, String, DateTime)>[
+      ('fajr', 'Fajr', times.fajr),
+      ('sunrise', 'Sunrise', times.sunrise),
+      for (final (k, l, _) in fardPrayers.skip(1)) (k, l, times.timeOf(k)),
+    ];
+
