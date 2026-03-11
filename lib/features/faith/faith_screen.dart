@@ -178,3 +178,23 @@ class _TodayPrayers extends ConsumerWidget {
                           _ => Icons.radio_button_unchecked,
                         },
                   color: isSunrise
+                      ? scheme.outline
+                      : switch (status) {
+                          'prayed' => scheme.primary,
+                          'late' => scheme.tertiary,
+                          _ => started ? scheme.onSurface : scheme.outline,
+                        },
+                ),
+                title: Text(label,
+                    style: TextStyle(
+                        fontWeight:
+                            isSunrise ? FontWeight.w400 : FontWeight.w700,
+                        color: isSunrise ? scheme.onSurfaceVariant : null)),
+                subtitle: !isSunrise && status == 'late'
+                    ? const Text('Prayed late')
+                    : null,
+                trailing: Text(DateFormat.jm().format(time),
+                    style: Theme.of(context).textTheme.titleSmall),
+                onTap: isSunrise
+                    ? null
+                    : () => ref.read(databaseProvider).cycleSalah(today, key),
