@@ -198,3 +198,23 @@ class _TodayPrayers extends ConsumerWidget {
                 onTap: isSunrise
                     ? null
                     : () => ref.read(databaseProvider).cycleSalah(today, key),
+              );
+            }),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+            child: Text('Tap a prayer to mark it prayed, tap again for late.',
+                style: Theme.of(context).textTheme.bodySmall),
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+class _WeekGrid extends ConsumerWidget {
+  const _WeekGrid();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final today = ref.watch(todayProvider);
+    final marks = ref.watch(salahWeekProvider).value ?? const {};
