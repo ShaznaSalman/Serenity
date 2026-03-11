@@ -158,3 +158,23 @@ class _TodayPrayers extends ConsumerWidget {
       for (final (k, l, _) in fardPrayers.skip(1)) (k, l, times.timeOf(k)),
     ];
 
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Column(children: [
+          for (final (key, label, time) in rows)
+            Builder(builder: (context) {
+              final isSunrise = key == 'sunrise';
+              final status = marks[(today, key)];
+              final started = !time.isAfter(now);
+              return ListTile(
+                dense: true,
+                leading: Icon(
+                  isSunrise
+                      ? Icons.wb_twilight
+                      : switch (status) {
+                          'prayed' => Icons.check_circle,
+                          'late' => Icons.schedule,
+                          _ => Icons.radio_button_unchecked,
+                        },
+                  color: isSunrise
