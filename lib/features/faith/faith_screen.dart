@@ -278,3 +278,23 @@ class _QuranGoalCard extends ConsumerWidget {
         onTap: () => context.push('/faith/quran'),
         child: Padding(
           padding: const EdgeInsets.all(16),
+          child: Row(children: [
+            SizedBox(
+              width: 56,
+              height: 56,
+              child: Stack(fit: StackFit.expand, children: [
+                CircularProgressIndicator(
+                  value: (mins / goal).clamp(0, 1).toDouble(),
+                  strokeWidth: 6,
+                  backgroundColor: Theme.of(context)
+                      .colorScheme
+                      .surfaceContainerHighest,
+                ),
+                const Center(child: Icon(Icons.menu_book)),
+              ]),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
