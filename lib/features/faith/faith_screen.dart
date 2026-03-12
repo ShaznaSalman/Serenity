@@ -238,3 +238,23 @@ class _WeekGrid extends ConsumerWidget {
               children: [
                 for (final d in days)
                   Column(children: [
+                    Text(DateFormat('E').format(d).substring(0, 2),
+                        style: Theme.of(context).textTheme.labelSmall),
+                    const SizedBox(height: 4),
+                    for (final (k, _, _) in fardPrayers)
+                      Container(
+                        width: 22,
+                        height: 10,
+                        margin: const EdgeInsets.only(bottom: 3),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(4),
+                          color: switch (marks[(d, k)]) {
+                            'prayed' => scheme.primary,
+                            'late' => scheme.tertiary,
+                            _ => scheme.surfaceContainerHighest,
+                          },
+                        ),
+                      ),
+                  ]),
+              ],
+            ),
