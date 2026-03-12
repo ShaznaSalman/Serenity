@@ -258,3 +258,23 @@ class _WeekGrid extends ConsumerWidget {
                   ]),
               ],
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _QuranGoalCard extends ConsumerWidget {
+  const _QuranGoalCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final secs = ref.watch(quranSecondsTodayProvider).value ?? 0;
+    final goal = ref.watch(faithSettingsProvider).quranGoalMinutes;
+    final mins = secs ~/ 60;
+    return Card(
+      child: InkWell(
+        onTap: () => context.push('/faith/quran'),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
