@@ -318,3 +318,23 @@ class _ToolsGrid extends StatelessWidget {
   const _ToolsGrid();
 
   @override
+  Widget build(BuildContext context) {
+    const tools = [
+      (Icons.menu_book, 'Quran', '/faith/quran'),
+      (Icons.explore_outlined, 'Qibla', '/faith/qibla'),
+      (Icons.touch_app_outlined, 'Tasbih', '/faith/tasbih'),
+      (Icons.volunteer_activism_outlined, 'Duas', '/faith/duas'),
+      (Icons.nightlight_outlined, 'Fasting', '/faith/fasting'),
+      (Icons.tune, 'Settings', '/faith/settings'),
+    ];
+    return GridView.count(
+      crossAxisCount: 3,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      mainAxisSpacing: 8,
+      crossAxisSpacing: 8,
+      childAspectRatio: 1.1,
+      children: [
+        for (final (icon, label, path) in tools)
+          Card(
+            margin: EdgeInsets.zero,
