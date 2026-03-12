@@ -298,3 +298,23 @@ class _QuranGoalCard extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Text('Quran today',
+                      style: Theme.of(context).textTheme.titleMedium),
+                  Text(mins >= goal
+                      ? 'Goal reached: $mins min'
+                      : '$mins of $goal min'),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+class _ToolsGrid extends StatelessWidget {
+  const _ToolsGrid();
+
+  @override
