@@ -338,3 +338,19 @@ class _ToolsGrid extends StatelessWidget {
         for (final (icon, label, path) in tools)
           Card(
             margin: EdgeInsets.zero,
+            child: InkWell(
+              onTap: () => context.push(path),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(icon, size: 30),
+                  const SizedBox(height: 8),
+                  Text(label, style: Theme.of(context).textTheme.labelLarge),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
