@@ -38,3 +38,23 @@ class PrayerMethod {
 
   static PrayerMethod byKey(String? key) =>
       all.firstWhere((m) => m.key == key, orElse: () => all.first);
+}
+
+/// Everything the Faith module needs to remember between launches.
+class FaithSettings {
+  const FaithSettings({
+    this.latitude,
+    this.longitude,
+    this.placeName,
+    this.methodKey = 'mwl',
+    this.hanafiAsr = false,
+    this.hijriOffset = 0,
+    this.quranFontSize = 28,
+    this.showTranslation = true,
+    this.quranGoalMinutes = 10,
+    this.lastReadSurah,
+    this.lastReadAyah,
+  });
+
+  final double? latitude;
+  final double? longitude;
