@@ -58,3 +58,23 @@ class FaithSettings {
 
   final double? latitude;
   final double? longitude;
+  final String? placeName;
+  final String methodKey;
+  final bool hanafiAsr;
+
+  /// Days to add to the calculated Hijri date to match local moonsighting.
+  final int hijriOffset;
+  final double quranFontSize;
+  final bool showTranslation;
+  final int quranGoalMinutes;
+  final int? lastReadSurah;
+  final int? lastReadAyah;
+
+  bool get hasLocation => latitude != null && longitude != null;
+
+  Coordinates? get coordinates =>
+      hasLocation ? Coordinates(latitude!, longitude!) : null;
+
+  CalculationParameters get calculationParameters {
+    final params = PrayerMethod.byKey(methodKey).build();
+    params.madhab = hanafiAsr ? Madhab.hanafi : Madhab.shafi;
