@@ -98,3 +98,23 @@ class FaithSettings {
       latitude: latitude ?? this.latitude,
       longitude: longitude ?? this.longitude,
       placeName: placeName ?? this.placeName,
+      methodKey: methodKey ?? this.methodKey,
+      hanafiAsr: hanafiAsr ?? this.hanafiAsr,
+      hijriOffset: hijriOffset ?? this.hijriOffset,
+      quranFontSize: quranFontSize ?? this.quranFontSize,
+      showTranslation: showTranslation ?? this.showTranslation,
+      quranGoalMinutes: quranGoalMinutes ?? this.quranGoalMinutes,
+      lastReadSurah: lastReadSurah ?? this.lastReadSurah,
+      lastReadAyah: lastReadAyah ?? this.lastReadAyah,
+    );
+  }
+}
+
+class FaithSettingsNotifier extends Notifier<FaithSettings> {
+  static const _p = 'faith.';
+
+  @override
+  FaithSettings build() {
+    final prefs = ref.read(sharedPreferencesProvider);
+    return FaithSettings(
+      latitude: prefs.getDouble('${_p}lat'),
