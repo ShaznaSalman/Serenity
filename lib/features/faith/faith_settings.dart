@@ -78,3 +78,23 @@ class FaithSettings {
   CalculationParameters get calculationParameters {
     final params = PrayerMethod.byKey(methodKey).build();
     params.madhab = hanafiAsr ? Madhab.hanafi : Madhab.shafi;
+    return params;
+  }
+
+  FaithSettings copyWith({
+    double? latitude,
+    double? longitude,
+    String? placeName,
+    String? methodKey,
+    bool? hanafiAsr,
+    int? hijriOffset,
+    double? quranFontSize,
+    bool? showTranslation,
+    int? quranGoalMinutes,
+    int? lastReadSurah,
+    int? lastReadAyah,
+  }) {
+    return FaithSettings(
+      latitude: latitude ?? this.latitude,
+      longitude: longitude ?? this.longitude,
+      placeName: placeName ?? this.placeName,
