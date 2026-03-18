@@ -118,3 +118,23 @@ class FaithSettingsNotifier extends Notifier<FaithSettings> {
     final prefs = ref.read(sharedPreferencesProvider);
     return FaithSettings(
       latitude: prefs.getDouble('${_p}lat'),
+      longitude: prefs.getDouble('${_p}lng'),
+      placeName: prefs.getString('${_p}place'),
+      methodKey: prefs.getString('${_p}method') ?? 'mwl',
+      hanafiAsr: prefs.getBool('${_p}hanafi') ?? false,
+      hijriOffset: prefs.getInt('${_p}hijriOffset') ?? 0,
+      quranFontSize: prefs.getDouble('${_p}fontSize') ?? 28,
+      showTranslation: prefs.getBool('${_p}translation') ?? true,
+      quranGoalMinutes: prefs.getInt('${_p}goal') ?? 10,
+      lastReadSurah: prefs.getInt('${_p}lastSurah'),
+      lastReadAyah: prefs.getInt('${_p}lastAyah'),
+    );
+  }
+
+  Future<void> _save(FaithSettings s) async {
+    state = s;
+    final prefs = ref.read(sharedPreferencesProvider);
+    if (s.latitude != null) await prefs.setDouble('${_p}lat', s.latitude!);
+    if (s.longitude != null) await prefs.setDouble('${_p}lng', s.longitude!);
+    if (s.placeName != null) await prefs.setString('${_p}place', s.placeName!);
+    await prefs.setString('${_p}method', s.methodKey);
