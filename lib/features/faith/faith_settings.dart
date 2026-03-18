@@ -138,3 +138,23 @@ class FaithSettingsNotifier extends Notifier<FaithSettings> {
     if (s.longitude != null) await prefs.setDouble('${_p}lng', s.longitude!);
     if (s.placeName != null) await prefs.setString('${_p}place', s.placeName!);
     await prefs.setString('${_p}method', s.methodKey);
+    await prefs.setBool('${_p}hanafi', s.hanafiAsr);
+    await prefs.setInt('${_p}hijriOffset', s.hijriOffset);
+    await prefs.setDouble('${_p}fontSize', s.quranFontSize);
+    await prefs.setBool('${_p}translation', s.showTranslation);
+    await prefs.setInt('${_p}goal', s.quranGoalMinutes);
+    if (s.lastReadSurah != null) {
+      await prefs.setInt('${_p}lastSurah', s.lastReadSurah!);
+      await prefs.setInt('${_p}lastAyah', s.lastReadAyah ?? 1);
+    }
+  }
+
+  Future<void> setLocation(double lat, double lng, {String? place}) =>
+      _save(state.copyWith(latitude: lat, longitude: lng, placeName: place));
+  Future<void> setMethod(String key) => _save(state.copyWith(methodKey: key));
+  Future<void> setHanafiAsr(bool v) => _save(state.copyWith(hanafiAsr: v));
+  Future<void> setHijriOffset(int v) =>
+      _save(state.copyWith(hijriOffset: v.clamp(-2, 2)));
+  Future<void> setQuranFontSize(double v) =>
+      _save(state.copyWith(quranFontSize: v.clamp(18, 48)));
+  Future<void> setShowTranslation(bool v) =>
