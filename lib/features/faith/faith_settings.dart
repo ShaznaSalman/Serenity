@@ -158,3 +158,13 @@ class FaithSettingsNotifier extends Notifier<FaithSettings> {
   Future<void> setQuranFontSize(double v) =>
       _save(state.copyWith(quranFontSize: v.clamp(18, 48)));
   Future<void> setShowTranslation(bool v) =>
+      _save(state.copyWith(showTranslation: v));
+  Future<void> setQuranGoal(int v) =>
+      _save(state.copyWith(quranGoalMinutes: v.clamp(1, 240)));
+  Future<void> setLastRead(int surah, int ayah) =>
+      _save(state.copyWith(lastReadSurah: surah, lastReadAyah: ayah));
+}
+
+final faithSettingsProvider =
+    NotifierProvider<FaithSettingsNotifier, FaithSettings>(
+        FaithSettingsNotifier.new);
