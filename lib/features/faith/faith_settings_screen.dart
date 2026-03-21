@@ -38,3 +38,23 @@ class FaithSettingsScreen extends ConsumerWidget {
             initialValue: s.methodKey,
             isExpanded: true,
             decoration: const InputDecoration(labelText: 'Calculation method'),
+            items: [
+              for (final m in PrayerMethod.all)
+                DropdownMenuItem(value: m.key, child: Text(m.label)),
+            ],
+            onChanged: (v) => v == null ? null : n.setMethod(v),
+          ),
+          const SizedBox(height: 16),
+          Text('Asr time', style: t.labelLarge),
+          const SizedBox(height: 8),
+          SegmentedButton<bool>(
+            segments: const [
+              ButtonSegment(value: false, label: Text("Shafi'i / standard")),
+              ButtonSegment(value: true, label: Text('Hanafi')),
+            ],
+            selected: {s.hanafiAsr},
+            onSelectionChanged: (v) => n.setHanafiAsr(v.first),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Times are calculated on your phone. If your local mosque differs '
