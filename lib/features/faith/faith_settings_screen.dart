@@ -18,3 +18,23 @@ class FaithSettingsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Faith settings')),
       body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        children: [
+          Text('Location', style: t.titleMedium),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.place_outlined),
+            title: Text(s.hasLocation ? (s.placeName ?? 'Saved location') : 'Not set'),
+            subtitle: s.hasLocation
+                ? Text('${s.latitude!.toStringAsFixed(4)}, '
+                    '${s.longitude!.toStringAsFixed(4)}')
+                : null,
+          ),
+          const Align(alignment: Alignment.centerLeft, child: LocationButtons()),
+          const Divider(height: 32),
+          Text('Prayer times', style: t.titleMedium),
+          const SizedBox(height: 8),
+          DropdownButtonFormField<String>(
+            initialValue: s.methodKey,
+            isExpanded: true,
+            decoration: const InputDecoration(labelText: 'Calculation method'),
