@@ -58,3 +58,23 @@ class FaithSettingsScreen extends ConsumerWidget {
           const SizedBox(height: 8),
           Text(
             'Times are calculated on your phone. If your local mosque differs '
+            'by a few minutes, try another method.',
+            style: t.bodySmall,
+          ),
+          const Divider(height: 32),
+          const PrayerAlertsSection(),
+          const Divider(height: 32),
+          Text('Hijri date', style: t.titleMedium),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Adjust by days'),
+            subtitle: const Text('Match your local moonsighting'),
+            trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+              IconButton(
+                  onPressed: () => n.setHijriOffset(s.hijriOffset - 1),
+                  icon: const Icon(Icons.remove)),
+              Text(s.hijriOffset > 0 ? '+${s.hijriOffset}' : '${s.hijriOffset}',
+                  style: t.titleMedium),
+              IconButton(
+                  onPressed: () => n.setHijriOffset(s.hijriOffset + 1),
+                  icon: const Icon(Icons.add)),
