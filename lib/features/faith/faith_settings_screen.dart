@@ -78,3 +78,23 @@ class FaithSettingsScreen extends ConsumerWidget {
               IconButton(
                   onPressed: () => n.setHijriOffset(s.hijriOffset + 1),
                   icon: const Icon(Icons.add)),
+            ]),
+          ),
+          const Divider(height: 32),
+          Text('Quran', style: t.titleMedium),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Daily reading goal'),
+            subtitle: Text('${s.quranGoalMinutes} minutes'),
+            trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+              IconButton(
+                  onPressed: () => n.setQuranGoal(s.quranGoalMinutes - 5),
+                  icon: const Icon(Icons.remove)),
+              IconButton(
+                  onPressed: () => n.setQuranGoal(s.quranGoalMinutes + 5),
+                  icon: const Icon(Icons.add)),
+            ]),
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Show English translation'),
