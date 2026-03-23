@@ -98,3 +98,17 @@ class FaithSettingsScreen extends ConsumerWidget {
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: const Text('Show English translation'),
+            value: s.showTranslation,
+            onChanged: n.setShowTranslation,
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.info_outline),
+            title: const Text('About the Quran text'),
+            onTap: () => showQuranCredit(context),
+          ),
+        ],
+      ),
+    );
+  }
+}
