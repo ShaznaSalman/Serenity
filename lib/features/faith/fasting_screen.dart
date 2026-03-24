@@ -78,3 +78,23 @@ class FastingScreen extends ConsumerWidget {
         children: [
           Card(
             color: scheme.primaryContainer,
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Today', style: t.labelLarge),
+                  Text(hijri.toFormat('dd MMMM yyyy'), style: t.titleLarge),
+                  if (note != null) ...[
+                    const SizedBox(height: 4),
+                    Text(note.text,
+                        style: t.bodyLarge?.copyWith(
+                            color: note.forbidden ? scheme.error : null,
+                            fontWeight: FontWeight.w700)),
+                  ],
+                  const SizedBox(height: 16),
+                  if (note?.forbidden != true)
+                    Wrap(spacing: 8, runSpacing: 8, children: [
+                      for (final e in fastKinds.entries)
+                        ChoiceChip(
+                          label: Text(e.value),
