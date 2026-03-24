@@ -98,3 +98,23 @@ class FastingScreen extends ConsumerWidget {
                       for (final e in fastKinds.entries)
                         ChoiceChip(
                           label: Text(e.value),
+                          selected: todayFast == e.key,
+                          onSelected: (sel) => ref
+                              .read(databaseProvider)
+                              .setFast(today, sel ? e.key : null),
+                        ),
+                    ]),
+                ],
+              ),
+            ),
+          ),
+          if (ramadanDone != null) ...[
+            const SizedBox(height: 12),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Ramadan', style: t.titleMedium),
+                    const SizedBox(height: 8),
