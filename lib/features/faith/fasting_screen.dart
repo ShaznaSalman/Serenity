@@ -58,3 +58,23 @@ class FastingScreen extends ConsumerWidget {
       ramadanDone = fasts
           .where((f) => f.kind == 'ramadan' && !f.day.isBefore(start))
           .length;
+    }
+
+    // The next 14 days that carry a sunnah note.
+    final upcoming = [
+      for (var i = 1; i <= 14; i++)
+        () {
+          final d = today.add(Duration(days: i));
+          final n = fastingNote(
+              d, HijriCalendar.fromDate(d.add(Duration(days: offset))));
+          return n == null ? null : (day: d, note: n);
+        }(),
+    ].whereType<({DateTime day, ({String text, bool forbidden}) note})>();
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Fasting')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        children: [
+          Card(
+            color: scheme.primaryContainer,
