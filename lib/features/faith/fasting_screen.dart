@@ -38,3 +38,23 @@ const fastKinds = {
 class FastingScreen extends ConsumerWidget {
   const FastingScreen({super.key});
 
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final today = ref.watch(todayProvider);
+    final hijri = ref.watch(hijriTodayProvider);
+    final offset = ref.watch(faithSettingsProvider).hijriOffset;
+    final fasts = ref.watch(fastsProvider).value ?? const [];
+    final todayFast =
+        fasts.where((f) => f.day == today).map((f) => f.kind).firstOrNull;
+    final note = fastingNote(today, hijri);
+    final yearCount = fasts.where((f) => f.day.year == today.year).length;
+    final t = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+
+    // Ramadan progress: Ramadan fasts logged within this Hijri month.
+    int? ramadanDone;
+    if (hijri.hMonth == 9) {
+      final start = today.subtract(Duration(days: hijri.hDay - 1));
+      ramadanDone = fasts
+          .where((f) => f.kind == 'ramadan' && !f.day.isBefore(start))
+          .length;
