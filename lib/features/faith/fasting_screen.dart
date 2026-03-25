@@ -138,3 +138,23 @@ class FastingScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 20),
+          Text('Coming up', style: t.titleMedium),
+          for (final u in upcoming)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(u.note.forbidden
+                  ? Icons.block
+                  : Icons.nightlight_outlined),
+              title: Text(u.note.text),
+              subtitle: Text(DateFormat('EEEE d MMM').format(u.day)),
+            ),
+          const SizedBox(height: 12),
+          Text(
+            'Hijri dates are calculated and can differ from your local '
+            'moonsighting by a day. Adjust in Faith settings.',
+            style: t.bodySmall,
+          ),
+          if (fasts.isNotEmpty) ...[
+            const SizedBox(height: 20),
+            Text('History', style: t.titleMedium),
+            for (final f in fasts.take(60))
