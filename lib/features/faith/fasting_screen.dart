@@ -118,3 +118,23 @@ class FastingScreen extends ConsumerWidget {
                   children: [
                     Text('Ramadan', style: t.titleMedium),
                     const SizedBox(height: 8),
+                    LinearProgressIndicator(
+                      value: ramadanDone / 30,
+                      minHeight: 10,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    const SizedBox(height: 8),
+                    Text('$ramadanDone fasts logged this Ramadan'),
+                  ],
+                ),
+              ),
+            ),
+          ],
+          const SizedBox(height: 12),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.event_available),
+              title: Text('$yearCount fasts in ${today.year}'),
+            ),
+          ),
+          const SizedBox(height: 20),
