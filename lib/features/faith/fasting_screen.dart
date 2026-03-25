@@ -158,3 +158,20 @@ class FastingScreen extends ConsumerWidget {
             const SizedBox(height: 20),
             Text('History', style: t.titleMedium),
             for (final f in fasts.take(60))
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(DateFormat('EEE d MMM yyyy').format(f.day)),
+                subtitle: Text(fastKinds[f.kind] ?? f.kind),
+                trailing: IconButton(
+                  icon: const Icon(Icons.close),
+                  tooltip: 'Remove',
+                  onPressed: () =>
+                      ref.read(databaseProvider).setFast(f.day, null),
+                ),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+}
