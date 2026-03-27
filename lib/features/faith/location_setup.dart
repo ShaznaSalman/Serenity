@@ -38,3 +38,23 @@ class LocationSetupCard extends ConsumerWidget {
 }
 
 class LocationButtons extends ConsumerStatefulWidget {
+  const LocationButtons({super.key});
+
+  @override
+  ConsumerState<LocationButtons> createState() => _LocationButtonsState();
+}
+
+class _LocationButtonsState extends ConsumerState<LocationButtons> {
+  bool _busy = false;
+
+  Future<void> _useGps() async {
+    setState(() => _busy = true);
+    try {
+      final pos = await getApproximatePosition();
+      await ref
+          .read(faithSettingsProvider.notifier)
+          .setLocation(pos.latitude, pos.longitude, place: 'Current location');
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('$e')));
