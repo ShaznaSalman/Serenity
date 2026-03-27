@@ -58,3 +58,23 @@ class _LocationButtonsState extends ConsumerState<LocationButtons> {
       if (mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text('$e')));
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _manual() async {
+    final s = ref.read(faithSettingsProvider);
+    final lat = TextEditingController(text: s.latitude?.toString() ?? '');
+    final lng = TextEditingController(text: s.longitude?.toString() ?? '');
+    final place = TextEditingController(text: s.placeName ?? '');
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Enter location'),
+        content: Column(mainAxisSize: MainAxisSize.min, children: [
+          TextField(
+            controller: place,
+            decoration: const InputDecoration(labelText: 'Place name'),
+          ),
