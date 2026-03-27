@@ -78,3 +78,23 @@ class _LocationButtonsState extends ConsumerState<LocationButtons> {
             controller: place,
             decoration: const InputDecoration(labelText: 'Place name'),
           ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: lat,
+            keyboardType: const TextInputType.numberWithOptions(
+                decimal: true, signed: true),
+            decoration:
+                const InputDecoration(labelText: 'Latitude (e.g. 6.9271)'),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: lng,
+            keyboardType: const TextInputType.numberWithOptions(
+                decimal: true, signed: true),
+            decoration:
+                const InputDecoration(labelText: 'Longitude (e.g. 79.8612)'),
+          ),
+        ]),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
