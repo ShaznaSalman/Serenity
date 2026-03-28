@@ -98,3 +98,46 @@ class _LocationButtonsState extends ConsumerState<LocationButtons> {
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancel')),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Save')),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    final la = double.tryParse(lat.text.trim());
+    final lo = double.tryParse(lng.text.trim());
+    if (la == null || lo == null || la.abs() > 90 || lo.abs() > 180) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('Those coordinates are not valid.')));
+      }
+      return;
+    }
+    await ref.read(faithSettingsProvider.notifier).setLocation(la, lo,
+        place: place.text.trim().isEmpty ? null : place.text.trim());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: 12,
+      runSpacing: 8,
+      alignment: WrapAlignment.center,
+      children: [
+        FilledButton.icon(
+          onPressed: _busy ? null : _useGps,
+          icon: _busy
+              ? const SizedBox(
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2))
+              : const Icon(Icons.my_location),
+          label: const Text('Use my location'),
+        ),
+        OutlinedButton(onPressed: _manual, child: const Text('Enter manually')),
+      ],
+    );
+  }
+}
