@@ -18,3 +18,23 @@ const alertDays = 14;
 const _idBase = 10000;
 
 const _channelId = 'prayer_times';
+const _channelName = 'Prayer times';
+
+/// Which prayers to be reminded of, and how early.
+class PrayerAlertSettings {
+  const PrayerAlertSettings({
+    this.enabled = const {},
+    this.minutesBefore = 0,
+  });
+
+  /// Keys from [fardPrayers] (`fajr`, `dhuhr`, ...).
+  final Set<String> enabled;
+  final int minutesBefore;
+
+  bool get anyEnabled => enabled.isNotEmpty;
+}
+
+class PrayerAlertSettingsNotifier extends Notifier<PrayerAlertSettings> {
+  static const _kEnabled = 'faith.alerts.enabled';
+  static const _kBefore = 'faith.alerts.minutesBefore';
+
