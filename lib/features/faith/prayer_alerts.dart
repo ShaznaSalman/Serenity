@@ -1,0 +1,20 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import 'package:timezone/data/latest.dart' as tzdata;
+import 'package:timezone/timezone.dart' as tz;
+
+import '../../core/app_providers.dart';
+import '../../core/database/app_database.dart' show dayOf;
+import 'faith_providers.dart';
+import 'faith_settings.dart';
+
+/// How far ahead reminders are scheduled. They are re-planned every time the
+/// app opens, so this only matters if the app goes unopened for a while.
+const alertDays = 14;
+
+/// Notification ids for prayer reminders live in [_idBase, _idBase + 1000).
+const _idBase = 10000;
+
+const _channelId = 'prayer_times';
