@@ -38,3 +38,23 @@ class PrayerAlertSettingsNotifier extends Notifier<PrayerAlertSettings> {
   static const _kEnabled = 'faith.alerts.enabled';
   static const _kBefore = 'faith.alerts.minutesBefore';
 
+  @override
+  PrayerAlertSettings build() {
+    final prefs = ref.read(sharedPreferencesProvider);
+    return PrayerAlertSettings(
+      enabled: (prefs.getStringList(_kEnabled) ?? const []).toSet(),
+      minutesBefore: prefs.getInt(_kBefore) ?? 0,
+    );
+  }
+
+  Future<void> setEnabled(Set<String> keys) async {
+    state = PrayerAlertSettings(
+        enabled: keys, minutesBefore: state.minutesBefore);
+    await ref
+        .read(sharedPreferencesProvider)
+        .setStringList(_kEnabled, keys.toList());
+  }
+
+  Future<void> setMinutesBefore(int m) async {
+    state = PrayerAlertSettings(enabled: state.enabled, minutesBefore: m);
+    await ref.read(sharedPreferencesProvider).setInt(_kBefore, m);
