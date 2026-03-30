@@ -118,3 +118,23 @@ class PrayerAlertService {
           AndroidFlutterLocalNotificationsPlugin>();
 
   Future<void> init() async {
+    if (_ready || kIsWeb) return;
+    tzdata.initializeTimeZones();
+    await _plugin.initialize(
+      settings: const InitializationSettings(
+        android: AndroidInitializationSettings('ic_stat_serenity'),
+      ),
+      onDidReceiveNotificationResponse: (r) => onOpen?.call(r.payload),
+    );
+    await _android?.createNotificationChannel(const AndroidNotificationChannel(
+      _channelId,
+      _channelName,
+      description: 'A reminder when each prayer time begins',
+      importance: Importance.high,
+    ));
+    _ready = true;
+    final launch = await _plugin.getNotificationAppLaunchDetails();
+    if (launch?.didNotificationLaunchApp ?? false) {
+      final route = launch!.notificationResponse?.payload;
+      // Let the router finish building before navigating.
+      Future.delayed(
