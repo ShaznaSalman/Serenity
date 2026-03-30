@@ -78,3 +78,23 @@ class PlannedAlert {
 /// Kept separate from the plugin so it can be unit tested.
 List<PlannedAlert> planPrayerAlerts({
   required FaithSettings faith,
+  required PrayerAlertSettings alerts,
+  required DateTime now,
+  int days = alertDays,
+}) {
+  if (!faith.hasLocation || !alerts.anyEnabled) return const [];
+  final out = <PlannedAlert>[];
+  final start = dayOf(now);
+  for (var d = 0; d < days; d++) {
+    final day = start.add(Duration(days: d));
+    final times = computePrayerTimes(faith, day);
+    if (times == null) continue;
+    for (var i = 0; i < fardPrayers.length; i++) {
+      final (key, label, _) = fardPrayers[i];
+      if (!alerts.enabled.contains(key)) continue;
+      final prayerTime = times.timeOf(key);
+      final at = prayerTime.subtract(Duration(minutes: alerts.minutesBefore));
+      if (!at.isAfter(now)) continue;
+      out.add(PlannedAlert(_idBase + d * 10 + i, at, label, prayerTime));
+    }
+  }
