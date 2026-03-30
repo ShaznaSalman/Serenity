@@ -58,3 +58,23 @@ class PrayerAlertSettingsNotifier extends Notifier<PrayerAlertSettings> {
   Future<void> setMinutesBefore(int m) async {
     state = PrayerAlertSettings(enabled: state.enabled, minutesBefore: m);
     await ref.read(sharedPreferencesProvider).setInt(_kBefore, m);
+  }
+}
+
+final prayerAlertSettingsProvider =
+    NotifierProvider<PrayerAlertSettingsNotifier, PrayerAlertSettings>(
+        PrayerAlertSettingsNotifier.new);
+
+/// One reminder to schedule.
+class PlannedAlert {
+  const PlannedAlert(this.id, this.at, this.prayerLabel, this.prayerTime);
+  final int id;
+  final DateTime at;
+  final String prayerLabel;
+  final DateTime prayerTime;
+}
+
+/// Pure planning step: which reminders should exist from [now] onward.
+/// Kept separate from the plugin so it can be unit tested.
+List<PlannedAlert> planPrayerAlerts({
+  required FaithSettings faith,
