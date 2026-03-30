@@ -98,3 +98,23 @@ List<PlannedAlert> planPrayerAlerts({
       out.add(PlannedAlert(_idBase + d * 10 + i, at, label, prayerTime));
     }
   }
+  return out;
+}
+
+/// Wraps the notifications plugin for prayer reminders.
+class PrayerAlertService {
+  PrayerAlertService._();
+  static final instance = PrayerAlertService._();
+
+  final _plugin = FlutterLocalNotificationsPlugin();
+  bool _ready = false;
+
+  /// Called with the notification's payload (an in-app route) when the user
+  /// taps a reminder. Set by the app to navigate.
+  void Function(String? route)? onOpen;
+
+  AndroidFlutterLocalNotificationsPlugin? get _android =>
+      _plugin.resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>();
+
+  Future<void> init() async {
