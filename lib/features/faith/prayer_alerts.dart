@@ -138,3 +138,23 @@ class PrayerAlertService {
       final route = launch!.notificationResponse?.payload;
       // Let the router finish building before navigating.
       Future.delayed(
+          const Duration(milliseconds: 300), () => onOpen?.call(route));
+    }
+  }
+
+  /// Asks for notification permission (Android 13+). Returns whether granted.
+  Future<bool> requestPermission() async {
+    if (kIsWeb) return false;
+    await init();
+    return await _android?.requestNotificationsPermission() ?? true;
+  }
+
+  Future<bool> canScheduleExact() async =>
+      kIsWeb || (await _android?.canScheduleExactNotifications() ?? true);
+
+  /// Opens the system screen where the user can allow exact alarms.
+  Future<void> requestExact() async {
+    await _android?.requestExactAlarmsPermission();
+  }
+
+  /// Replaces all scheduled prayer reminders with [planned].
