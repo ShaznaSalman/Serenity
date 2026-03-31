@@ -158,3 +158,23 @@ class PrayerAlertService {
   }
 
   /// Replaces all scheduled prayer reminders with [planned].
+  Future<void> apply(List<PlannedAlert> planned) async {
+    if (kIsWeb) return; // browsers can't schedule while closed
+    await init();
+    final pending = await _plugin.pendingNotificationRequests();
+    for (final p in pending) {
+      if (p.id >= _idBase && p.id < _idBase + 1000) {
+        await _plugin.cancel(id: p.id);
+      }
+    }
+    if (planned.isEmpty) return;
+    final mode = await canScheduleExact()
+        ? AndroidScheduleMode.exactAllowWhileIdle
+        : AndroidScheduleMode.inexactAllowWhileIdle;
+    const details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        _channelId,
+        _channelName,
+        importance: Importance.high,
+        priority: Priority.high,
+        category: AndroidNotificationCategory.reminder,
