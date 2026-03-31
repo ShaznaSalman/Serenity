@@ -178,3 +178,23 @@ class PrayerAlertService {
         importance: Importance.high,
         priority: Priority.high,
         category: AndroidNotificationCategory.reminder,
+      ),
+    );
+    for (final a in planned) {
+      final early = a.at.isBefore(a.prayerTime);
+      await _plugin.zonedSchedule(
+        id: a.id,
+        // Absolute instant; UTC avoids needing the device's zone name.
+        scheduledDate: tz.TZDateTime.from(a.at.toUtc(), tz.UTC),
+        notificationDetails: details,
+        androidScheduleMode: mode,
+        title: early
+            ? '${a.prayerLabel} at ${DateFormat.jm().format(a.prayerTime)}'
+            : 'Time for ${a.prayerLabel}',
+        body: early
+            ? '${a.prayerTime.difference(a.at).inMinutes} minutes to go'
+            : '${a.prayerLabel} has begun · ${DateFormat.jm().format(a.prayerTime)}',
+        payload: '/faith',
+      );
+    }
+  }
