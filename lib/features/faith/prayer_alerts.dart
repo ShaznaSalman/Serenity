@@ -198,3 +198,23 @@ class PrayerAlertService {
       );
     }
   }
+
+  /// Replaces every scheduled notification with an id in
+  /// [base, base + size) by [items]. Used for routine reminders.
+  Future<void> replaceRange({
+    required int base,
+    required int size,
+    required String channelId,
+    required String channelName,
+    required List<ScheduledNote> items,
+  }) async {
+    if (kIsWeb) return;
+    await init();
+    final pending = await _plugin.pendingNotificationRequests();
+    for (final p in pending) {
+      if (p.id >= base && p.id < base + size) {
+        await _plugin.cancel(id: p.id);
+      }
+    }
+    if (items.isEmpty) return;
+    await _android?.createNotificationChannel(AndroidNotificationChannel(
