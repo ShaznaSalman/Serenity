@@ -218,3 +218,23 @@ class PrayerAlertService {
     }
     if (items.isEmpty) return;
     await _android?.createNotificationChannel(AndroidNotificationChannel(
+      channelId,
+      channelName,
+      importance: Importance.high,
+    ));
+    final mode = await canScheduleExact()
+        ? AndroidScheduleMode.exactAllowWhileIdle
+        : AndroidScheduleMode.inexactAllowWhileIdle;
+    final details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        channelId,
+        channelName,
+        importance: Importance.high,
+        priority: Priority.high,
+        category: AndroidNotificationCategory.reminder,
+      ),
+    );
+    for (final n in items) {
+      await _plugin.zonedSchedule(
+        id: n.id,
+        scheduledDate: tz.TZDateTime.from(n.at.toUtc(), tz.UTC),
