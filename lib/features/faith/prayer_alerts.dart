@@ -258,3 +258,26 @@ class ScheduledNote {
   final String? route;
 }
 
+/// Keeps scheduled reminders in sync with location, method and alert
+/// settings. Watched once from the app root.
+final prayerAlertSyncProvider = Provider<void>((ref) {
+  // Only the fields that change prayer times trigger a re-plan
+  // (not e.g. Quran font size or last-read position).
+  ref.watch(faithSettingsProvider.select(
+      (s) => (s.latitude, s.longitude, s.methodKey, s.hanafiAsr)));
+  final alerts = ref.watch(prayerAlertSettingsProvider);
+  // Re-plan when the calendar day changes too.
+  ref.watch(todayProvider);
+  final planned = planPrayerAlerts(
+      faith: ref.read(faithSettingsProvider),
+      alerts: alerts,
+      now: DateTime.now());
+  // Serialize: a quick run of setting changes must not interleave.
+  _pending = _pending
+      .then((_) => PrayerAlertService.instance.apply(planned))
+      .catchError((Object e) {
+    debugPrint('Prayer reminder scheduling failed: $e');
+  });
+});
+
+Future<void> _pending = Future.value();
