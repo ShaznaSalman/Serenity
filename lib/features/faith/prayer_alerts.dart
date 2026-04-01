@@ -238,3 +238,23 @@ class PrayerAlertService {
       await _plugin.zonedSchedule(
         id: n.id,
         scheduledDate: tz.TZDateTime.from(n.at.toUtc(), tz.UTC),
+        notificationDetails: details,
+        androidScheduleMode: mode,
+        title: n.title,
+        body: n.body,
+        payload: n.route,
+      );
+    }
+  }
+}
+
+/// A generic one-off reminder.
+class ScheduledNote {
+  const ScheduledNote(this.id, this.at, this.title, this.body, this.route);
+  final int id;
+  final DateTime at;
+  final String title;
+  final String? body;
+  final String? route;
+}
+
