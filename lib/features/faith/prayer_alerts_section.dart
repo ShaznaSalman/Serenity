@@ -38,3 +38,23 @@ class _PrayerAlertsSectionState extends ConsumerState<PrayerAlertsSection>
     if (state == AppLifecycleState.resumed) _checkExact(resync: true);
   }
 
+  Future<void> _checkExact({bool resync = false}) async {
+    final exact = await PrayerAlertService.instance.canScheduleExact();
+    if (!mounted) return;
+    if (resync && exact != _exact) {
+      // Switch existing reminders between exact and approximate timing.
+      ref.invalidate(prayerAlertSyncProvider);
+    }
+    setState(() => _exact = exact);
+  }
+
+  Future<void> _toggle(String key, bool on) async {
+    final alerts = ref.read(prayerAlertSettingsProvider);
+    final next = {...alerts.enabled};
+    if (on) {
+      if (!alerts.anyEnabled) {
+        final granted = await PrayerAlertService.instance.requestPermission();
+        if (!granted) {
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                content: Text('Notifications are blocked for Serenity. '
