@@ -18,3 +18,23 @@ class PrayerAlertsSection extends ConsumerStatefulWidget {
 class _PrayerAlertsSectionState extends ConsumerState<PrayerAlertsSection>
     with WidgetsBindingObserver {
   bool? _exact;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _checkExact();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  // Re-check after the user returns from the system "Alarms" screen.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _checkExact(resync: true);
+  }
+
