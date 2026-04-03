@@ -58,3 +58,23 @@ class _PrayerAlertsSectionState extends ConsumerState<PrayerAlertsSection>
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
                 content: Text('Notifications are blocked for Serenity. '
+                    'Allow them in Android settings to get reminders.')));
+          }
+          return;
+        }
+      }
+      next.add(key);
+    } else {
+      next.remove(key);
+    }
+    await ref.read(prayerAlertSettingsProvider.notifier).setEnabled(next);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final alerts = ref.watch(prayerAlertSettingsProvider);
+    final hasLocation = ref.watch(faithSettingsProvider).hasLocation;
+    final t = Theme.of(context).textTheme;
+
+    if (kIsWeb) {
+      return const ListTile(
