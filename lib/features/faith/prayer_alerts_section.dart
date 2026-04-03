@@ -78,3 +78,23 @@ class _PrayerAlertsSectionState extends ConsumerState<PrayerAlertsSection>
 
     if (kIsWeb) {
       return const ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: Icon(Icons.notifications_off_outlined),
+        title: Text('Prayer reminders'),
+        subtitle: Text('Reminders work in the phone app. A browser can’t '
+            'notify you while the page is closed.'),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Prayer reminders', style: t.titleMedium),
+        const SizedBox(height: 4),
+        Text(
+          hasLocation
+              ? 'Get a notification for the prayers you choose.'
+              : 'Set your location first to get reminders.',
+          style: t.bodySmall,
+        ),
+        const SizedBox(height: 8),
