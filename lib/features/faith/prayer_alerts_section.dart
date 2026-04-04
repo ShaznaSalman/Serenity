@@ -118,3 +118,23 @@ class _PrayerAlertsSectionState extends ConsumerState<PrayerAlertsSection>
               DropdownMenuItem(value: 15, child: Text('15 minutes before')),
               DropdownMenuItem(value: 30, child: Text('30 minutes before')),
             ],
+            onChanged: (v) => v == null
+                ? null
+                : ref
+                    .read(prayerAlertSettingsProvider.notifier)
+                    .setMinutesBefore(v),
+          ),
+          if (_exact == false) ...[
+            const SizedBox(height: 12),
+            Card(
+              color: Theme.of(context).colorScheme.tertiaryContainer,
+              child: ListTile(
+                leading: const Icon(Icons.alarm),
+                title: const Text('Reminders may arrive a few minutes late'),
+                subtitle: const Text(
+                    'Allow "Alarms & reminders" so they fire on time.'),
+                trailing: TextButton(
+                  onPressed: PrayerAlertService.instance.requestExact,
+                  child: const Text('Allow'),
+                ),
+              ),
