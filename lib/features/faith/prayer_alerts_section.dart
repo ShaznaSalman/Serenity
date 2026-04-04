@@ -98,3 +98,23 @@ class _PrayerAlertsSectionState extends ConsumerState<PrayerAlertsSection>
           style: t.bodySmall,
         ),
         const SizedBox(height: 8),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          for (final (key, label, _) in fardPrayers)
+            FilterChip(
+              label: Text(label),
+              selected: alerts.enabled.contains(key),
+              onSelected: hasLocation ? (v) => _toggle(key, v) : null,
+            ),
+        ]),
+        if (alerts.anyEnabled) ...[
+          const SizedBox(height: 12),
+          DropdownButtonFormField<int>(
+            initialValue: alerts.minutesBefore,
+            decoration: const InputDecoration(labelText: 'Remind me'),
+            items: const [
+              DropdownMenuItem(value: 0, child: Text('When the prayer begins')),
+              DropdownMenuItem(value: 5, child: Text('5 minutes before')),
+              DropdownMenuItem(value: 10, child: Text('10 minutes before')),
+              DropdownMenuItem(value: 15, child: Text('15 minutes before')),
+              DropdownMenuItem(value: 30, child: Text('30 minutes before')),
+            ],
