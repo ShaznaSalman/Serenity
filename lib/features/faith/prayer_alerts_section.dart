@@ -138,3 +138,16 @@ class _PrayerAlertsSectionState extends ConsumerState<PrayerAlertsSection>
                   child: const Text('Allow'),
                 ),
               ),
+            ),
+          ],
+          const SizedBox(height: 8),
+          Text(
+            'Reminders are planned $alertDays days ahead and refreshed each '
+            'time you open the app.',
+            style: t.bodySmall,
+          ),
+        ],
+      ],
+    );
+  }
+}
