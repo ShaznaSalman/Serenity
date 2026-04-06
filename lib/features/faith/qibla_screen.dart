@@ -38,3 +38,23 @@ class QiblaScreen extends ConsumerWidget {
 class _Compass extends StatelessWidget {
   const _Compass({required this.qibla, required this.distanceKm});
 
+  /// Bearing to the Kaaba, degrees clockwise from true north.
+  final double qibla;
+  final double distanceKm;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    // The compass plugin has no browser support; show the bearing instead.
+    if (kIsWeb) return _NoSensor(qibla: qibla, distanceKm: distanceKm);
+    final events = FlutterCompass.events;
+    return StreamBuilder<CompassEvent>(
+      stream: events,
+      builder: (context, snap) {
+        final heading = snap.data?.heading;
+        if (events == null || (snap.hasData && heading == null)) {
+          return _NoSensor(qibla: qibla, distanceKm: distanceKm);
+        }
+        if (heading == null) {
+          return const Center(child: CircularProgressIndicator());
+        }
