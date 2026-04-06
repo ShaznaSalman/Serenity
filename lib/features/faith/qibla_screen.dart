@@ -18,3 +18,23 @@ class QiblaScreen extends ConsumerWidget {
     final s = ref.watch(faithSettingsProvider);
     final coords = s.coordinates;
     return Scaffold(
+      appBar: AppBar(title: const Text('Qibla')),
+      body: coords == null
+          ? const LocationSetupCard()
+          : _Compass(
+              qibla: Qibla.qibla(coords),
+              distanceKm: Geolocator.distanceBetween(
+                    coords.latitude,
+                    coords.longitude,
+                    Qibla.makkah.latitude,
+                    Qibla.makkah.longitude,
+                  ) /
+                  1000,
+            ),
+    );
+  }
+}
+
+class _Compass extends StatelessWidget {
+  const _Compass({required this.qibla, required this.distanceKm});
+
