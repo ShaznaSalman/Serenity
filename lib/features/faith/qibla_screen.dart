@@ -58,3 +58,23 @@ class _Compass extends StatelessWidget {
         if (heading == null) {
           return const Center(child: CircularProgressIndicator());
         }
+        // Angle of the qibla relative to where the top of the phone points.
+        final rel = ((qibla - heading) % 360 + 360) % 360;
+        final aligned = rel < 4 || rel > 356;
+        return Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                aligned ? 'Facing the Qibla' : 'Turn until the arrow points up',
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    color: aligned ? scheme.primary : null,
+                    fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 32),
+              AspectRatio(
+                aspectRatio: 1,
+                child: Stack(alignment: Alignment.center, children: [
+                  // Dial rotates so N stays pointing north.
+                  Transform.rotate(
