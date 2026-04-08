@@ -78,3 +78,23 @@ class _Compass extends StatelessWidget {
                 child: Stack(alignment: Alignment.center, children: [
                   // Dial rotates so N stays pointing north.
                   Transform.rotate(
+                    angle: -heading * math.pi / 180,
+                    child: CustomPaint(
+                      size: Size.infinite,
+                      painter: _DialPainter(scheme),
+                    ),
+                  ),
+                  Transform.rotate(
+                    angle: rel * math.pi / 180,
+                    child: Icon(Icons.navigation,
+                        size: 120,
+                        color: aligned ? scheme.primary : scheme.tertiary),
+                  ),
+                ]),
+              ),
+              const SizedBox(height: 32),
+              Text('Qibla ${qibla.toStringAsFixed(1)}° from north · '
+                  '${distanceKm.round()} km to Makkah'),
+              const SizedBox(height: 8),
+              Text(
+                'Keep the phone flat and away from metal and magnets. '
