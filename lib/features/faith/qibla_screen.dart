@@ -98,3 +98,43 @@ class _Compass extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 'Keep the phone flat and away from metal and magnets. '
+                'If it seems off, move the phone in a figure-8 to calibrate.',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _NoSensor extends StatelessWidget {
+  const _NoSensor({required this.qibla, required this.distanceKm});
+  final double qibla;
+  final double distanceKm;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Text(
+          '${kIsWeb ? 'The live compass works in the phone app.' : 'This phone has no compass sensor.'}\n\n'
+          'The Qibla is ${qibla.toStringAsFixed(1)}° clockwise from north '
+          '(${distanceKm.round()} km to Makkah).',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+      ),
+    );
+  }
+}
+
+class _DialPainter extends CustomPainter {
+  _DialPainter(this.scheme);
+  final ColorScheme scheme;
+
+  @override
+  void paint(Canvas canvas, Size size) {
