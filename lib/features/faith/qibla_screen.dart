@@ -138,3 +138,23 @@ class _DialPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final r = size.shortestSide / 2 - 4;
+    canvas.drawCircle(c, r, Paint()..color = scheme.surfaceContainerHigh);
+    canvas.drawCircle(
+        c,
+        r,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2
+          ..color = scheme.outlineVariant);
+    final tick = Paint()
+      ..color = scheme.outline
+      ..strokeWidth = 2;
+    for (var d = 0; d < 360; d += 15) {
+      final a = d * math.pi / 180;
+      final len = d % 90 == 0 ? 16.0 : 8.0;
+      final dir = Offset(math.sin(a), -math.cos(a));
+      canvas.drawLine(c + dir * r, c + dir * (r - len), tick);
+    }
+    const labels = {'N': 0, 'E': 90, 'S': 180, 'W': 270};
