@@ -158,3 +158,24 @@ class _DialPainter extends CustomPainter {
       canvas.drawLine(c + dir * r, c + dir * (r - len), tick);
     }
     const labels = {'N': 0, 'E': 90, 'S': 180, 'W': 270};
+    labels.forEach((label, d) {
+      final a = d * math.pi / 180;
+      final tp = TextPainter(
+        text: TextSpan(
+          text: label,
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w800,
+            color: label == 'N' ? scheme.error : scheme.onSurfaceVariant,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      final p = c + Offset(math.sin(a), -math.cos(a)) * (r - 34);
+      tp.paint(canvas, p - Offset(tp.width / 2, tp.height / 2));
+    });
+  }
+
+  @override
+  bool shouldRepaint(_DialPainter old) => old.scheme != scheme;
+}
