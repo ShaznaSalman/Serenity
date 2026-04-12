@@ -18,3 +18,23 @@ class Surah {
     required this.arabicName,
     required this.name,
     required this.englishName,
+    required this.revelation,
+  });
+  final int number;
+  final int ayahCount;
+  final String arabicName;
+  final String name; // transliterated, e.g. Al-Faatiha
+  final String englishName; // e.g. The Opening
+  final String revelation; // Meccan / Medinan
+}
+
+class Ayah {
+  const Ayah(this.surah, this.number, this.arabic, this.english);
+  final int surah;
+  final int number;
+  final String arabic;
+  final String english;
+}
+
+class QuranData {
+  QuranData(this.surahs, this._ayahs, this.juzStarts);
