@@ -38,3 +38,23 @@ class Ayah {
 
 class QuranData {
   QuranData(this.surahs, this._ayahs, this.juzStarts);
+
+  final List<Surah> surahs;
+
+  /// Ayahs per surah: `_ayahs[surah - 1][ayah - 1]`.
+  final List<List<Ayah>> _ayahs;
+
+  /// Start (surah, ayah) of each of the 30 juz.
+  final List<(int, int)> juzStarts;
+
+  List<Ayah> ayahsOf(int surah) => _ayahs[surah - 1];
+  Ayah ayah(int surah, int ayah) => _ayahs[surah - 1][ayah - 1];
+  Surah surah(int number) => surahs[number - 1];
+
+  /// The basmala exactly as it appears in Al-Fatiha 1:1.
+  String get basmala => ayah(1, 1).arabic;
+
+  /// Tanzil prefixes ayah 1 of most surahs with the basmala. Mushafs show it
+  /// as a header instead, so for display we split it off. The underlying text
+  /// is untouched.
+  ({bool hasBasmala, String text}) displayText(Ayah a) {
