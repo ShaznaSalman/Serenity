@@ -58,3 +58,23 @@ class QuranData {
   /// as a header instead, so for display we split it off. The underlying text
   /// is untouched.
   ({bool hasBasmala, String text}) displayText(Ayah a) {
+    if (a.number == 1 && a.surah != 1 && a.surah != 9) {
+      final prefix = '$basmala ';
+      if (a.arabic.startsWith(prefix)) {
+        return (hasBasmala: true, text: a.arabic.substring(prefix.length));
+      }
+    }
+    return (hasBasmala: false, text: a.arabic);
+  }
+
+  int juzOf(int surah, int ayah) {
+    var juz = 1;
+    for (var i = 0; i < juzStarts.length; i++) {
+      final (s, a) = juzStarts[i];
+      if (surah > s || (surah == s && ayah >= a)) juz = i + 1;
+    }
+    return juz;
+  }
+}
+
+final quranDataProvider = FutureProvider<QuranData>((ref) async {
