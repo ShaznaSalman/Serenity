@@ -78,3 +78,23 @@ class QuranData {
 }
 
 final quranDataProvider = FutureProvider<QuranData>((ref) async {
+  final results = await Future.wait([
+    rootBundle.loadString('assets/quran/quran-uthmani.txt'),
+    rootBundle.loadString('assets/quran/en.pickthall.txt'),
+    rootBundle.loadString('assets/quran/quran-data.xml'),
+  ]);
+  return compute(_parse, results);
+});
+
+QuranData _parse(List<String> files) {
+  final meta = files[2];
+  final surahRe = RegExp(
+      r'<sura index="(\d+)" ayas="(\d+)" start="\d+" name="([^"]+)" '
+      r'tname="([^"]+)" ename="([^"]+)" type="(\w+)"');
+  final surahs = [
+    for (final m in surahRe.allMatches(meta))
+      Surah(
+        number: int.parse(m[1]!),
+        ayahCount: int.parse(m[2]!),
+        arabicName: m[3]!,
+        name: m[4]!,
