@@ -98,3 +98,23 @@ QuranData _parse(List<String> files) {
         ayahCount: int.parse(m[2]!),
         arabicName: m[3]!,
         name: m[4]!,
+        englishName: m[5]!,
+        revelation: m[6]!,
+      ),
+  ];
+  final juzRe = RegExp(r'<juz index="\d+" sura="(\d+)" aya="(\d+)"');
+  final juz = [
+    for (final m in juzRe.allMatches(meta)) (int.parse(m[1]!), int.parse(m[2]!)),
+  ];
+
+  Map<(int, int), String> lines(String file) {
+    final out = <(int, int), String>{};
+    for (final line in file.split('\n')) {
+      if (line.isEmpty || line.startsWith('#')) continue;
+      final a = line.indexOf('|');
+      final b = line.indexOf('|', a + 1);
+      if (a < 0 || b < 0) continue;
+      out[(int.parse(line.substring(0, a)), int.parse(line.substring(a + 1, b)))] =
+          line.substring(b + 1).trimRight();
+    }
+    return out;
