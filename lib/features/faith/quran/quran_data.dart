@@ -118,3 +118,16 @@ QuranData _parse(List<String> files) {
           line.substring(b + 1).trimRight();
     }
     return out;
+  }
+
+  final ar = lines(files[0]);
+  final en = lines(files[1]);
+  final ayahs = [
+    for (final s in surahs)
+      [
+        for (var i = 1; i <= s.ayahCount; i++)
+          Ayah(s.number, i, ar[(s.number, i)] ?? '', en[(s.number, i)] ?? ''),
+      ],
+  ];
+  return QuranData(surahs, ayahs, juz);
+}
