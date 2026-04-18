@@ -18,3 +18,23 @@ class QuranHomeScreen extends ConsumerStatefulWidget {
   const QuranHomeScreen({super.key});
 
   @override
+  ConsumerState<QuranHomeScreen> createState() => _QuranHomeScreenState();
+}
+
+class _QuranHomeScreenState extends ConsumerState<QuranHomeScreen> {
+  String _query = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final data = ref.watch(quranDataProvider);
+    final settings = ref.watch(faithSettingsProvider);
+
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Quran'),
+          actions: [
+            IconButton(
+              tooltip: 'About the text',
+              icon: const Icon(Icons.info_outline),
