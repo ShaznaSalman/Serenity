@@ -78,3 +78,23 @@ class _QuranHomeScreenState extends ConsumerState<QuranHomeScreen> {
                         ),
                       ),
                     ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+                    child: TextField(
+                      decoration: const InputDecoration(
+                        prefixIcon: Icon(Icons.search),
+                        hintText: 'Search surah name or number',
+                      ),
+                      onChanged: (v) => setState(() => _query = v.trim()),
+                    ),
+                  ),
+                  for (final s in surahs)
+                    ListTile(
+                      leading: CircleAvatar(child: Text('${s.number}')),
+                      title: Text(s.name),
+                      subtitle: Text(
+                          '${s.englishName} · ${s.revelation} · ${s.ayahCount} ayahs'),
+                      trailing: Text(s.arabicName,
+                          style: const TextStyle(
+                              fontFamily: arabicFont, fontSize: 22)),
+                      onTap: () => context.push('/faith/quran/${s.number}'),
