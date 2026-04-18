@@ -38,3 +38,23 @@ class _QuranHomeScreenState extends ConsumerState<QuranHomeScreen> {
             IconButton(
               tooltip: 'About the text',
               icon: const Icon(Icons.info_outline),
+              onPressed: () => showQuranCredit(context),
+            ),
+          ],
+          bottom: const TabBar(tabs: [
+            Tab(text: 'Surahs'),
+            Tab(text: 'Bookmarks'),
+          ]),
+        ),
+        body: data.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => Center(child: Text('Could not load the Quran: $e')),
+          data: (q) {
+            final needle = _query.toLowerCase();
+            final surahs = q.surahs.where((s) =>
+                needle.isEmpty ||
+                s.name.toLowerCase().contains(needle) ||
+                s.englishName.toLowerCase().contains(needle) ||
+                s.arabicName.contains(_query) ||
+                '${s.number}' == needle);
+            return TabBarView(children: [
