@@ -58,3 +58,23 @@ class _QuranHomeScreenState extends ConsumerState<QuranHomeScreen> {
                 s.arabicName.contains(_query) ||
                 '${s.number}' == needle);
             return TabBarView(children: [
+              ListView(
+                padding: const EdgeInsets.only(bottom: 32),
+                children: [
+                  if (settings.lastReadSurah != null && _query.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                      child: Card(
+                        color: Theme.of(context).colorScheme.primaryContainer,
+                        child: ListTile(
+                          leading: const Icon(Icons.play_circle_outline),
+                          title: const Text('Continue reading'),
+                          subtitle: Text(
+                              '${q.surah(settings.lastReadSurah!).name} · '
+                              'Ayah ${settings.lastReadAyah ?? 1}'),
+                          onTap: () => context.push(
+                              '/faith/quran/${settings.lastReadSurah}'
+                              '?ayah=${settings.lastReadAyah ?? 1}'),
+                        ),
+                      ),
+                    ),
