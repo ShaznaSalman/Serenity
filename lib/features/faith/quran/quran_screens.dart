@@ -118,3 +118,23 @@ class _BookmarksTab extends ConsumerWidget {
     final q = ref.watch(quranDataProvider).value;
     final marks = ref.watch(bookmarksProvider).value ?? const [];
     if (q == null) return const SizedBox.shrink();
+    if (marks.isEmpty) {
+      return const Center(
+        child: Padding(
+          padding: EdgeInsets.all(32),
+          child: Text('Tap an ayah while reading to bookmark it.',
+              textAlign: TextAlign.center),
+        ),
+      );
+    }
+    return ListView(
+      children: [
+        for (final b in marks)
+          ListTile(
+            leading: const Icon(Icons.bookmark),
+            title: Text('${q.surah(b.surah).name} ${b.surah}:${b.ayah}'),
+            subtitle: Text(
+              q.ayah(b.surah, b.ayah).english,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
