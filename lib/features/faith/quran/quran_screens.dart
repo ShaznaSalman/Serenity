@@ -138,3 +138,23 @@ class _BookmarksTab extends ConsumerWidget {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
+            onTap: () =>
+                context.push('/faith/quran/${b.surah}?ayah=${b.ayah}'),
+          ),
+      ],
+    );
+  }
+}
+
+/// Reads one surah. Logs reading time toward the daily goal when closed.
+class SurahReaderScreen extends ConsumerStatefulWidget {
+  const SurahReaderScreen({super.key, required this.surah, this.initialAyah});
+  final int surah;
+  final int? initialAyah;
+
+  @override
+  ConsumerState<SurahReaderScreen> createState() => _SurahReaderScreenState();
+}
+
+class _SurahReaderScreenState extends ConsumerState<SurahReaderScreen> {
+  final _items = ItemScrollController();
