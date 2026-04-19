@@ -98,3 +98,23 @@ class _QuranHomeScreenState extends ConsumerState<QuranHomeScreen> {
                           style: const TextStyle(
                               fontFamily: arabicFont, fontSize: 22)),
                       onTap: () => context.push('/faith/quran/${s.number}'),
+                    ),
+                ],
+              ),
+              const _BookmarksTab(),
+            ]);
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _BookmarksTab extends ConsumerWidget {
+  const _BookmarksTab();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final q = ref.watch(quranDataProvider).value;
+    final marks = ref.watch(bookmarksProvider).value ?? const [];
+    if (q == null) return const SizedBox.shrink();
