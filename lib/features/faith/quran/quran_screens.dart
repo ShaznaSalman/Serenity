@@ -158,3 +158,23 @@ class SurahReaderScreen extends ConsumerStatefulWidget {
 
 class _SurahReaderScreenState extends ConsumerState<SurahReaderScreen> {
   final _items = ItemScrollController();
+  final _positions = ItemPositionsListener.create();
+  final _opened = DateTime.now();
+  // Captured up front: `ref` can't be used in dispose().
+  late final AppDatabase _db;
+  late final FaithSettingsNotifier _settings;
+  int _topAyah = 1;
+
+  @override
+  void initState() {
+    super.initState();
+    _db = ref.read(databaseProvider);
+    _settings = ref.read(faithSettingsProvider.notifier);
+    _topAyah = widget.initialAyah ?? 1;
+    _positions.itemPositions.addListener(_trackTop);
+  }
+
+  void _trackTop() {
+    final visible = _positions.itemPositions.value
+        .where((p) => p.itemTrailingEdge > 0.15);
+    if (visible.isEmpty) return;
