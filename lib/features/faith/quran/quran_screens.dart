@@ -178,3 +178,23 @@ class _SurahReaderScreenState extends ConsumerState<SurahReaderScreen> {
     final visible = _positions.itemPositions.value
         .where((p) => p.itemTrailingEdge > 0.15);
     if (visible.isEmpty) return;
+    final first =
+        visible.reduce((a, b) => a.index < b.index ? a : b).index;
+    _topAyah = first < 1 ? 1 : first; // index 0 is the header
+  }
+
+  @override
+  void dispose() {
+    _positions.itemPositions.removeListener(_trackTop);
+    final secs = DateTime.now().difference(_opened).inSeconds;
+    // Ignore accidental opens; cap a single session at 3 hours.
+    if (secs >= 20) _db.addQuranSession(secs.clamp(0, 3 * 3600), widget.surah);
+    // Defer: changing provider state while the tree is tearing down asserts.
+    final surah = widget.surah, ayah = _topAyah, settings = _settings;
+    Future(() => settings.setLastRead(surah, ayah));
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final data = ref.watch(quranDataProvider);
