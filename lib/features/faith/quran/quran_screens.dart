@@ -198,3 +198,23 @@ class _SurahReaderScreenState extends ConsumerState<SurahReaderScreen> {
   @override
   Widget build(BuildContext context) {
     final data = ref.watch(quranDataProvider);
+    final settings = ref.watch(faithSettingsProvider);
+    final marks = {
+      for (final b in ref.watch(bookmarksProvider).value ?? const [])
+        if (b.surah == widget.surah) b.ayah,
+    };
+
+    return data.when(
+      loading: () =>
+          const Scaffold(body: Center(child: CircularProgressIndicator())),
+      error: (e, _) => Scaffold(body: Center(child: Text('$e'))),
+      data: (q) {
+        final s = q.surah(widget.surah);
+        final ayahs = q.ayahsOf(widget.surah);
+        final scheme = Theme.of(context).colorScheme;
+        return Scaffold(
+          appBar: AppBar(
+            title: Text(s.name),
+            actions: [
+              IconButton(
+                tooltip: 'Go to ayah',
