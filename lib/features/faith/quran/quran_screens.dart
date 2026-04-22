@@ -218,3 +218,23 @@ class _SurahReaderScreenState extends ConsumerState<SurahReaderScreen> {
             actions: [
               IconButton(
                 tooltip: 'Go to ayah',
+                icon: const Icon(Icons.format_list_numbered),
+                onPressed: () => _goToAyah(s.ayahCount),
+              ),
+              IconButton(
+                tooltip: 'Reading settings',
+                icon: const Icon(Icons.text_fields),
+                onPressed: () => _readingSettings(context),
+              ),
+            ],
+          ),
+          body: ScrollablePositionedList.builder(
+            itemScrollController: _items,
+            itemPositionsListener: _positions,
+            initialScrollIndex: (widget.initialAyah ?? 0).clamp(0, s.ayahCount),
+            padding: const EdgeInsets.only(bottom: 48),
+            itemCount: ayahs.length + 1,
+            itemBuilder: (context, i) {
+              if (i == 0) return _SurahHeader(surah: s, data: q);
+              final a = ayahs[i - 1];
+              final text = q.displayText(a).text;
