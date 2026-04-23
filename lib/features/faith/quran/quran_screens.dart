@@ -238,3 +238,23 @@ class _SurahReaderScreenState extends ConsumerState<SurahReaderScreen> {
               if (i == 0) return _SurahHeader(surah: s, data: q);
               final a = ayahs[i - 1];
               final text = q.displayText(a).text;
+              final marked = marks.contains(a.number);
+              return InkWell(
+                onTap: () => _ayahActions(context, q, a, marked),
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+                  decoration: BoxDecoration(
+                    border: Border(
+                        bottom: BorderSide(color: scheme.outlineVariant)),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(children: [
+                        CircleAvatar(
+                          radius: 14,
+                          backgroundColor: scheme.secondaryContainer,
+                          child: Text('${a.number}',
+                              style: Theme.of(context).textTheme.labelSmall),
+                        ),
+                        if (marked) ...[
