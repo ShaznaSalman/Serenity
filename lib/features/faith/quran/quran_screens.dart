@@ -258,3 +258,23 @@ class _SurahReaderScreenState extends ConsumerState<SurahReaderScreen> {
                               style: Theme.of(context).textTheme.labelSmall),
                         ),
                         if (marked) ...[
+                          const SizedBox(width: 8),
+                          Icon(Icons.bookmark, size: 18, color: scheme.primary),
+                        ],
+                      ]),
+                      const SizedBox(height: 8),
+                      Text(
+                        text,
+                        textDirection: TextDirection.rtl,
+                        textAlign: TextAlign.right,
+                        style: TextStyle(
+                          fontFamily: arabicFont,
+                          fontSize: settings.quranFontSize,
+                          height: 2.1,
+                        ),
+                      ),
+                      if (settings.showTranslation) ...[
+                        const SizedBox(height: 8),
+                        Text(a.english,
+                            style: Theme.of(context)
+                                .textTheme
