@@ -278,3 +278,23 @@ class _SurahReaderScreenState extends ConsumerState<SurahReaderScreen> {
                         Text(a.english,
                             style: Theme.of(context)
                                 .textTheme
+                                .bodyLarge
+                                ?.copyWith(color: scheme.onSurfaceVariant)),
+                      ],
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _goToAyah(int count) async {
+    final controller = TextEditingController();
+    final n = await showDialog<int>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('Go to ayah (1–$count)'),
