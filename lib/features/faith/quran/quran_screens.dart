@@ -298,3 +298,23 @@ class _SurahReaderScreenState extends ConsumerState<SurahReaderScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text('Go to ayah (1–$count)'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          keyboardType: TextInputType.number,
+          onSubmitted: (v) => Navigator.pop(ctx, int.tryParse(v)),
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          FilledButton(
+              onPressed: () =>
+                  Navigator.pop(ctx, int.tryParse(controller.text)),
+              child: const Text('Go')),
+        ],
+      ),
+    );
+    if (n != null && n >= 1 && n <= count) {
+      _items.scrollTo(
+          index: n, duration: const Duration(milliseconds: 400));
+    }
