@@ -358,3 +358,23 @@ class _SurahReaderScreenState extends ConsumerState<SurahReaderScreen> {
         ]),
       ),
     );
+  }
+
+  void _readingSettings(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => Consumer(builder: (ctx, ref, _) {
+        final s = ref.watch(faithSettingsProvider);
+        final n = ref.read(faithSettingsProvider.notifier);
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Row(children: [
+                const Text('Arabic size'),
+                Expanded(
+                  child: Slider(
+                    value: s.quranFontSize,
+                    min: 18,
+                    max: 48,
