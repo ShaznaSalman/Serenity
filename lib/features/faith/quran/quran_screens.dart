@@ -318,3 +318,23 @@ class _SurahReaderScreenState extends ConsumerState<SurahReaderScreen> {
       _items.scrollTo(
           index: n, duration: const Duration(milliseconds: 400));
     }
+  }
+
+  void _ayahActions(BuildContext context, QuranData q, Ayah a, bool marked) {
+    showModalBottomSheet(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          ListTile(
+            leading: Icon(marked ? Icons.bookmark_remove : Icons.bookmark_add),
+            title: Text(marked ? 'Remove bookmark' : 'Bookmark this ayah'),
+            onTap: () {
+              _db.toggleBookmark(a.surah, a.number);
+              Navigator.pop(ctx);
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.flag_outlined),
+            title: const Text('Mark as where I stopped'),
+            onTap: () {
