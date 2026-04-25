@@ -338,3 +338,23 @@ class _SurahReaderScreenState extends ConsumerState<SurahReaderScreen> {
             leading: const Icon(Icons.flag_outlined),
             title: const Text('Mark as where I stopped'),
             onTap: () {
+              _topAyah = a.number;
+              _settings.setLastRead(a.surah, a.number);
+              Navigator.pop(ctx);
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.copy),
+            title: const Text('Copy ayah'),
+            onTap: () {
+              Clipboard.setData(ClipboardData(
+                  text: '${a.arabic}\n\n${a.english}\n'
+                      '— Quran ${a.surah}:${a.number}'));
+              Navigator.pop(ctx);
+              ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Copied')));
+            },
+          ),
+        ]),
+      ),
+    );
