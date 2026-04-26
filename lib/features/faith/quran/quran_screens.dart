@@ -418,3 +418,23 @@ class _SurahHeader extends StatelessWidget {
         Text(surah.arabicName,
             style: const TextStyle(fontFamily: arabicFont, fontSize: 34)),
         Text('${surah.englishName} · ${surah.revelation} · '
+            '${surah.ayahCount} ayahs · Juz ${data.juzOf(surah.number, 1)}'),
+        if (showBasmala) ...[
+          const SizedBox(height: 12),
+          Text(data.basmala,
+              textDirection: TextDirection.rtl,
+              style: const TextStyle(fontFamily: arabicFont, fontSize: 26)),
+        ],
+      ]),
+    );
+  }
+}
+
+void showQuranCredit(BuildContext context) {
+  showDialog(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: const Text('About the Quran text'),
+      content: const Text('$quranCredit\n\n'
+          'The text is shipped exactly as published by Tanzil. '
+          'Check tanzil.net for updates.\n\n'
