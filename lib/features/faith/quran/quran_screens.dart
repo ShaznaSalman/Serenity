@@ -438,3 +438,16 @@ void showQuranCredit(BuildContext context) {
       content: const Text('$quranCredit\n\n'
           'The text is shipped exactly as published by Tanzil. '
           'Check tanzil.net for updates.\n\n'
+          'Arabic font: Amiri Quran, SIL Open Font License 1.1.'),
+      actions: [
+        TextButton(
+          onPressed: () => launchUrl(Uri.parse(tanzilUrl),
+              mode: LaunchMode.externalApplication),
+          child: const Text('Open tanzil.net'),
+        ),
+        TextButton(
+            onPressed: () => Navigator.pop(ctx), child: const Text('Close')),
+      ],
+    ),
+  );
+}
