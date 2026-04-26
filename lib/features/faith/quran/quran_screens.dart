@@ -378,3 +378,43 @@ class _SurahReaderScreenState extends ConsumerState<SurahReaderScreen> {
                     value: s.quranFontSize,
                     min: 18,
                     max: 48,
+                    divisions: 15,
+                    label: s.quranFontSize.round().toString(),
+                    onChanged: n.setQuranFontSize,
+                  ),
+                ),
+              ]),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Show English translation'),
+                value: s.showTranslation,
+                onChanged: n.setShowTranslation,
+              ),
+            ]),
+          ),
+        );
+      }),
+    );
+  }
+}
+
+class _SurahHeader extends StatelessWidget {
+  const _SurahHeader({required this.surah, required this.data});
+  final Surah surah;
+  final QuranData data;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final showBasmala = surah.number != 1 && surah.number != 9;
+    return Container(
+      margin: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+      decoration: BoxDecoration(
+        color: scheme.primaryContainer,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Column(children: [
+        Text(surah.arabicName,
+            style: const TextStyle(fontFamily: arabicFont, fontSize: 34)),
+        Text('${surah.englishName} · ${surah.revelation} · '
