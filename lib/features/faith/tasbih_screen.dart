@@ -18,3 +18,23 @@ const _presets = <_Dhikr>[
   _Dhikr('Alhamdulillah', 'ٱلْحَمْدُ لِلَّٰهِ', 'All praise is for Allah', 33),
   _Dhikr('Allahu Akbar', 'ٱللَّٰهُ أَكْبَرُ', 'Allah is the Greatest', 34),
   _Dhikr('La ilaha illallah', 'لَا إِلَٰهَ إِلَّا ٱللَّٰهُ',
+      'There is no god but Allah', 100),
+  _Dhikr('Astaghfirullah', 'أَسْتَغْفِرُ ٱللَّٰهَ', 'I seek Allah’s forgiveness',
+      100),
+  _Dhikr('Salawat', 'ٱللَّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ',
+      'O Allah, send blessings upon Muhammad', 100),
+];
+
+class TasbihScreen extends ConsumerStatefulWidget {
+  const TasbihScreen({super.key});
+
+  @override
+  ConsumerState<TasbihScreen> createState() => _TasbihScreenState();
+}
+
+class _TasbihScreenState extends ConsumerState<TasbihScreen> {
+  int _selected = 0;
+  int _count = 0;
+  int _rounds = 0;
+
+  _Dhikr get _dhikr => _presets[_selected];
