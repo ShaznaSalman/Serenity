@@ -58,3 +58,23 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
     if (reset) setState(() => _count = _rounds = 0);
   }
 
+  Future<void> _switchTo(int i) async {
+    if (i == _selected) return;
+    await _save();
+    setState(() {
+      _selected = i;
+      _count = _rounds = 0;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final today = ref.watch(dhikrTodayProvider).value ?? 0;
+    final inRound = _count % _dhikr.target;
+    final progress =
+        _count > 0 && inRound == 0 ? 1.0 : inRound / _dhikr.target;
+
+    return PopScope(
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop && _count > 0) {
