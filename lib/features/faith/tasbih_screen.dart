@@ -38,3 +38,23 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
   int _rounds = 0;
 
   _Dhikr get _dhikr => _presets[_selected];
+
+  void _tap() {
+    setState(() => _count++);
+    if (_count % _dhikr.target == 0) {
+      _rounds++;
+      HapticFeedback.heavyImpact();
+    } else {
+      HapticFeedback.selectionClick();
+    }
+  }
+
+  Future<void> _save({bool reset = true}) async {
+    if (_count == 0) return;
+    await ref.read(databaseProvider).addDhikr(_dhikr.name, _count);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Saved $_count × ${_dhikr.name}')));
+    if (reset) setState(() => _count = _rounds = 0);
+  }
+
