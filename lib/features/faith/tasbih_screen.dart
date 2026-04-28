@@ -78,3 +78,23 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
     return PopScope(
       onPopInvokedWithResult: (didPop, _) {
         if (didPop && _count > 0) {
+          ref.read(databaseProvider).addDhikr(_dhikr.name, _count);
+        }
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Tasbih'),
+          actions: [
+            TextButton(
+              onPressed: _count == 0 ? null : _save,
+              child: const Text('Save'),
+            ),
+          ],
+        ),
+        body: Column(children: [
+          SizedBox(
+            height: 56,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              itemCount: _presets.length,
