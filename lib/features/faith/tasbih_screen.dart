@@ -98,3 +98,23 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               itemCount: _presets.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 8),
+              itemBuilder: (_, i) => ChoiceChip(
+                label: Text(_presets[i].name),
+                selected: i == _selected,
+                onSelected: (_) => _switchTo(i),
+              ),
+            ),
+          ),
+          Expanded(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: _tap,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(_dhikr.arabic,
+                      textDirection: TextDirection.rtl,
+                      style: const TextStyle(
+                          fontFamily: 'AmiriQuran', fontSize: 34)),
+                  Text(_dhikr.meaning,
