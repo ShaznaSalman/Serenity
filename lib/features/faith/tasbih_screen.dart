@@ -118,3 +118,23 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
                       style: const TextStyle(
                           fontFamily: 'AmiriQuran', fontSize: 34)),
                   Text(_dhikr.meaning,
+                      style: Theme.of(context).textTheme.bodyLarge),
+                  const SizedBox(height: 32),
+                  SizedBox(
+                    width: 240,
+                    height: 240,
+                    child: Stack(fit: StackFit.expand, children: [
+                      CircularProgressIndicator(
+                        value: progress,
+                        strokeWidth: 12,
+                        backgroundColor: scheme.surfaceContainerHighest,
+                        strokeCap: StrokeCap.round,
+                      ),
+                      Center(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text('$_count',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displayLarge
