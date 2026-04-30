@@ -138,3 +138,23 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
                                 style: Theme.of(context)
                                     .textTheme
                                     .displayLarge
+                                    ?.copyWith(fontWeight: FontWeight.w800)),
+                            Text('target ${_dhikr.target}'
+                                '${_rounds > 0 ? ' · $_rounds rounds' : ''}'),
+                          ],
+                        ),
+                      ),
+                    ]),
+                  ),
+                  const SizedBox(height: 24),
+                  Text('Tap anywhere to count',
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: scheme.onSurfaceVariant)),
+                ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+            child: Row(children: [
+              Expanded(
