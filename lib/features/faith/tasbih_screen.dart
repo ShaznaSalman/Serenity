@@ -158,3 +158,20 @@ class _TasbihScreenState extends ConsumerState<TasbihScreen> {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
             child: Row(children: [
               Expanded(
+                child: Text('Today: $today',
+                    style: Theme.of(context).textTheme.titleMedium),
+              ),
+              OutlinedButton.icon(
+                onPressed: _count == 0
+                    ? null
+                    : () => setState(() => _count = _rounds = 0),
+                icon: const Icon(Icons.restart_alt),
+                label: const Text('Reset'),
+              ),
+            ]),
+          ),
+        ]),
+      ),
+    );
+  }
+}
