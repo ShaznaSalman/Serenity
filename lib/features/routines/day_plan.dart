@@ -18,3 +18,23 @@ class TimelineTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final done = ref.watch(doneTodayProvider).value ?? const <int>{};
     final today = ref.watch(todayProvider);
+    final scheme = Theme.of(context).colorScheme;
+    final color = Color(item.routine.colorValue);
+
+    final step = item.step;
+    final Widget leading;
+    final String? subtitle;
+    VoidCallback? onTap;
+
+    if (step != null) {
+      final isDone = done.contains(step.id);
+      leading = Checkbox(
+        value: isDone,
+        activeColor: color,
+        onChanged: (v) =>
+            ref.read(databaseProvider).setStepDone(step.id, today, v ?? false),
+      );
+      subtitle = step.note;
+      onTap = step.link != null
+          ? () => context.push(step.link!)
+          : () =>
