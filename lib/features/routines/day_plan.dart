@@ -78,3 +78,23 @@ class TimelineTile extends ConsumerWidget {
           leading: leading,
           title: Text(
             item.title,
+            style: TextStyle(
+              fontWeight: isNow ? FontWeight.w800 : FontWeight.w600,
+              decoration: step != null && done.contains(step.id)
+                  ? TextDecoration.lineThrough
+                  : null,
+            ),
+          ),
+          subtitle: subtitle == null
+              ? null
+              : Text(subtitle, maxLines: 2, overflow: TextOverflow.ellipsis),
+          trailing: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                formatMinutes(item.minutes),
+                style: Theme.of(context).textTheme.labelLarge,
+              ),
+              if (isNow)
+                Text(
