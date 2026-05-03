@@ -98,3 +98,23 @@ class TimelineTile extends ConsumerWidget {
               ),
               if (isNow)
                 Text(
+                  'Now',
+                  style: Theme.of(context).textTheme.labelSmall
+                      ?.copyWith(color: color, fontWeight: FontWeight.w800),
+                ),
+            ],
+          ),
+          onTap: onTap,
+        ),
+      ),
+    );
+  }
+}
+
+/// Full-day timeline, opened scrolled to "now".
+class DayPlanScreen extends ConsumerWidget {
+  const DayPlanScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final items = ref.watch(todayTimelineProvider);
