@@ -58,3 +58,23 @@ class TimelineTile extends ConsumerWidget {
           ],
         ),
       );
+      subtitle = '$n of $total steps';
+      onTap = () => context.push('/routines/${item.routine.id}/play');
+    }
+
+    // The tint goes on a Material so ListTile's ink ripple stays visible.
+    return Material(
+      color: isNow ? color.withValues(alpha: 0.12) : Colors.transparent,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          border: Border(
+            left: BorderSide(
+              color: isNow ? color : Colors.transparent,
+              width: 4,
+            ),
+          ),
+        ),
+        child: ListTile(
+          leading: leading,
+          title: Text(
+            item.title,
