@@ -38,3 +38,23 @@ class TimelineTile extends ConsumerWidget {
       onTap = step.link != null
           ? () => context.push(step.link!)
           : () =>
+                ref.read(databaseProvider).setStepDone(step.id, today, !isDone);
+    } else {
+      final n = item.routineSteps.where((s) => done.contains(s.id)).length;
+      final total = item.routineSteps.length;
+      leading = SizedBox(
+        width: 40,
+        height: 40,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            CircularProgressIndicator(
+              value: total == 0 ? 0 : n / total,
+              color: color,
+              strokeWidth: 4,
+              backgroundColor: scheme.surfaceContainerHighest,
+            ),
+            Center(child: Text(item.routine.emoji ?? '✨')),
+          ],
+        ),
+      );
