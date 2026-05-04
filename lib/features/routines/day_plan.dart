@@ -118,3 +118,23 @@ class DayPlanScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final items = ref.watch(todayTimelineProvider);
+    final now = ref.watch(clockProvider).value ?? DateTime.now();
+    final current = currentIndex(items, now);
+    final done = ref.watch(doneTodayProvider).value ?? const <int>{};
+    final stepItems = items.where((i) => i.step != null);
+    final doneCount = stepItems.where((i) => done.contains(i.step!.id)).length;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Today’s plan'),
+        actions: [
+          IconButton(
+            tooltip: 'Routines',
+            icon: const Icon(Icons.list_alt),
+            onPressed: () => context.push('/routines'),
+          ),
+        ],
+      ),
+      body: items.isEmpty
+          ? const _NoPlan()
+          : Column(
