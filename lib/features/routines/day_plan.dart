@@ -138,3 +138,23 @@ class DayPlanScreen extends ConsumerWidget {
       body: items.isEmpty
           ? const _NoPlan()
           : Column(
+              children: [
+                if (stepItems.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                    child: Row(
+                      children: [
+                        Text('$doneCount of ${stepItems.length} done'),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: LinearProgressIndicator(
+                            value: doneCount / stepItems.length,
+                            minHeight: 8,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                Expanded(
+                  child: ScrollablePositionedList.builder(
