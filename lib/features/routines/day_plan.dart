@@ -198,3 +198,23 @@ class _NoPlan extends StatelessWidget {
               child: const Text('Go to routines'),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Compact "now and next" card for the Home screen.
+class DayPlanCard extends ConsumerWidget {
+  const DayPlanCard({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final items = ref.watch(todayTimelineProvider);
+    final now = ref.watch(clockProvider).value ?? DateTime.now();
+    final t = Theme.of(context).textTheme;
+
+    if (items.isEmpty) {
+      return Card(
+        child: ListTile(
+          leading: const Icon(Icons.view_timeline_outlined),
