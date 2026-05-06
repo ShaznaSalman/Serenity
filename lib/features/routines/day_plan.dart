@@ -178,3 +178,23 @@ class _NoPlan extends StatelessWidget {
   const _NoPlan();
 
   @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text('🗓️', style: TextStyle(fontSize: 48)),
+            const SizedBox(height: 12),
+            const Text(
+              'Nothing is scheduled today. Add a routine with times, like '
+              '“Early riser day”, to see your day here.',
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: () => context.push('/routines'),
+              child: const Text('Go to routines'),
+            ),
+          ],
