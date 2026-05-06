@@ -218,3 +218,23 @@ class DayPlanCard extends ConsumerWidget {
       return Card(
         child: ListTile(
           leading: const Icon(Icons.view_timeline_outlined),
+          title: const Text('Plan your day'),
+          subtitle: const Text('Add routines and see your day at a glance'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push('/routines'),
+        ),
+      );
+    }
+    final current = currentIndex(items, now);
+    final start = current < 0 ? 0 : current;
+    final shown = items.skip(start).take(4).toList();
+
+    return Card(
+      child: Column(
+        children: [
+          ListTile(
+            title: Text('Today’s plan', style: t.titleMedium),
+            trailing: TextButton(
+              onPressed: () => context.push('/plan'),
+              child: const Text('Full day'),
+            ),
