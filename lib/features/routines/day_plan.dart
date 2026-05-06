@@ -238,3 +238,17 @@ class DayPlanCard extends ConsumerWidget {
               onPressed: () => context.push('/plan'),
               child: const Text('Full day'),
             ),
+          ),
+          if (shown.isEmpty)
+            const Padding(
+              padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: Text('That’s everything for today.'),
+            ),
+          for (var k = 0; k < shown.length; k++)
+            TimelineTile(item: shown[k], isNow: start + k == current),
+          const SizedBox(height: 8),
+        ],
+      ),
+    );
+  }
+}
