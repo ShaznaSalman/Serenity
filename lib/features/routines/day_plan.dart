@@ -158,3 +158,23 @@ class DayPlanScreen extends ConsumerWidget {
                   ),
                 Expanded(
                   child: ScrollablePositionedList.builder(
+                    initialScrollIndex: (current - 1).clamp(
+                      0,
+                      items.length - 1,
+                    ),
+                    itemCount: items.length,
+                    padding: const EdgeInsets.only(bottom: 32),
+                    itemBuilder: (_, i) =>
+                        TimelineTile(item: items[i], isNow: i == current),
+                  ),
+                ),
+              ],
+            ),
+    );
+  }
+}
+
+class _NoPlan extends StatelessWidget {
+  const _NoPlan();
+
+  @override
