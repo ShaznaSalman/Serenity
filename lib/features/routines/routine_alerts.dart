@@ -18,3 +18,23 @@ const _perDay = 300;
 /// use up to 70 of those).
 const routineAlertDays = 3;
 
+/// Pure planning step for routine/step reminders from [now] onward.
+List<ScheduledNote> planRoutineAlerts({
+  required List<Routine> routines,
+  required List<RoutineStep> steps,
+  required FaithSettings faith,
+  required DateTime now,
+  int days = routineAlertDays,
+}) {
+  final out = <ScheduledNote>[];
+  final start = dayOf(now);
+  for (var d = 0; d < days; d++) {
+    final day = start.add(Duration(days: d));
+    final items = buildTimeline(
+      routines: routines,
+      steps: steps,
+      day: day,
+      prayers: computePrayerTimes(faith, day),
+    );
+    var k = 0;
+    for (final item in items) {
