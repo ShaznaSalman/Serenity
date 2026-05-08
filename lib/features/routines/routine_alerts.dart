@@ -38,3 +38,23 @@ List<ScheduledNote> planRoutineAlerts({
     );
     var k = 0;
     for (final item in items) {
+      final remind = item.step?.remind ?? item.routine.remind;
+      if (!remind) continue;
+      final at = day.add(Duration(minutes: item.minutes));
+      if (!at.isAfter(now) || k >= _perDay) continue;
+      out.add(ScheduledNote(
+        _base + d * _perDay + k++,
+        at,
+        item.isRoutine
+            ? 'Time for ${item.routine.name}'
+            : item.title,
+        item.isRoutine
+            ? '${item.routineSteps.length} steps · tap to start'
+            : item.step!.note ?? item.routine.name,
+        item.isRoutine
+            ? '/routines/${item.routine.id}/play'
+            : item.step!.link ?? '/plan',
+      ));
+    }
+  }
+  return out;
