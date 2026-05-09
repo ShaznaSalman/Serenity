@@ -1,0 +1,20 @@
+import 'package:drift/drift.dart' show Value;
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+
+import '../../core/database/app_database.dart';
+import 'routine_logic.dart';
+
+/// When something happens: not scheduled, at a fixed time, or relative to a
+/// prayer (with the fixed time kept as a fallback when there's no location).
+class TimeSpec {
+  const TimeSpec({this.minutes, this.anchor, this.offset = 0});
+  final int? minutes;
+  final String? anchor;
+  final int offset;
+
+  bool get isNone => minutes == null && anchor == null;
+}
+
+/// Picker for a [TimeSpec]. Used by both editors.
+class TimeSpecField extends StatelessWidget {
