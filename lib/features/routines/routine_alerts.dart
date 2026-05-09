@@ -58,3 +58,37 @@ List<ScheduledNote> planRoutineAlerts({
     }
   }
   return out;
+}
+
+/// Asks for notification permission the first time a reminder is turned on.
+Future<void> ensureReminderPermission() =>
+    PrayerAlertService.instance.requestPermission();
+
+/// Keeps routine reminders scheduled. Watched once from the app root.
+final routineAlertSyncProvider = Provider<void>((ref) {
+  final routines = ref.watch(routinesProvider).value;
+  final steps = ref.watch(activeStepsProvider).value;
+  if (routines == null || steps == null) return; // still loading
+  ref.watch(faithSettingsProvider.select(
+      (s) => (s.latitude, s.longitude, s.methodKey, s.hanafiAsr)));
+  ref.watch(todayProvider);
+  final items = planRoutineAlerts(
+    routines: routines,
+    steps: steps,
+    faith: ref.read(faithSettingsProvider),
+    now: DateTime.now(),
+  );
+  _pending = _pending
+      .then((_) => PrayerAlertService.instance.replaceRange(
+            base: _base,
+            size: _size,
+            channelId: 'routines',
+            channelName: 'Routines',
+            items: items,
+          ))
+      .catchError((Object e) {
+    debugPrint('Routine reminder scheduling failed: $e');
+  });
+});
+
+Future<void> _pending = Future.value();
