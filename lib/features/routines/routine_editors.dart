@@ -18,3 +18,23 @@ class TimeSpec {
 
 /// Picker for a [TimeSpec]. Used by both editors.
 class TimeSpecField extends StatelessWidget {
+  const TimeSpecField({
+    super.key,
+    required this.value,
+    required this.onChanged,
+    this.noneLabel = 'No set time',
+  });
+  final TimeSpec value;
+  final ValueChanged<TimeSpec> onChanged;
+  final String noneLabel;
+
+  String get _mode =>
+      value.anchor != null ? 'prayer' : (value.minutes != null ? 'fixed' : 'none');
+
+  Future<void> _pickTime(BuildContext context) async {
+    final m = value.minutes ?? 8 * 60;
+    final t = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: m ~/ 60, minute: m % 60),
+    );
+    if (t != null) {
