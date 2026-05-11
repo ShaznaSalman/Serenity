@@ -38,3 +38,23 @@ class TimeSpecField extends StatelessWidget {
       initialTime: TimeOfDay(hour: m ~/ 60, minute: m % 60),
     );
     if (t != null) {
+      onChanged(TimeSpec(
+          minutes: t.hour * 60 + t.minute,
+          anchor: value.anchor,
+          offset: value.offset));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SegmentedButton<String>(
+          segments: [
+            ButtonSegment(value: 'none', label: Text(noneLabel)),
+            const ButtonSegment(value: 'fixed', label: Text('Clock time')),
+            const ButtonSegment(value: 'prayer', label: Text('Prayer')),
+          ],
+          selected: {_mode},
+          onSelectionChanged: (s) {
