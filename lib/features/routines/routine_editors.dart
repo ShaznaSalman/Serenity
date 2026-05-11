@@ -58,3 +58,23 @@ class TimeSpecField extends StatelessWidget {
           ],
           selected: {_mode},
           onSelectionChanged: (s) {
+            switch (s.first) {
+              case 'none':
+                onChanged(const TimeSpec());
+              case 'fixed':
+                onChanged(TimeSpec(minutes: value.minutes ?? 8 * 60));
+              case 'prayer':
+                onChanged(TimeSpec(
+                    minutes: value.minutes,
+                    anchor: value.anchor ?? 'fajr',
+                    offset: value.offset));
+            }
+          },
+        ),
+        const SizedBox(height: 12),
+        if (_mode == 'fixed')
+          OutlinedButton.icon(
+            onPressed: () => _pickTime(context),
+            icon: const Icon(Icons.schedule),
+            label: Text(formatMinutes(value.minutes!)),
+          ),
