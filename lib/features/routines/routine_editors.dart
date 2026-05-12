@@ -78,3 +78,23 @@ class TimeSpecField extends StatelessWidget {
             icon: const Icon(Icons.schedule),
             label: Text(formatMinutes(value.minutes!)),
           ),
+        if (_mode == 'prayer')
+          Row(children: [
+            Expanded(
+              child: DropdownButtonFormField<String>(
+                initialValue: value.anchor,
+                decoration: const InputDecoration(labelText: 'Prayer'),
+                items: [
+                  for (final e in anchorLabels.entries)
+                    DropdownMenuItem(value: e.key, child: Text(e.value)),
+                ],
+                onChanged: (a) => onChanged(TimeSpec(
+                    minutes: value.minutes, anchor: a, offset: value.offset)),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: DropdownButtonFormField<int>(
+                initialValue: _offsets.contains(value.offset) ? value.offset : 0,
+                decoration: const InputDecoration(labelText: 'When'),
+                items: [
