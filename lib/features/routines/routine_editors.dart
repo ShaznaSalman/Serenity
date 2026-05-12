@@ -138,3 +138,23 @@ class _DurationField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final choices = _choices.contains(seconds) ? _choices : [..._choices, seconds];
+    return DropdownButtonFormField<int?>(
+      initialValue: seconds,
+      decoration: const InputDecoration(labelText: 'Timer'),
+      items: [
+        for (final c in choices) DropdownMenuItem(value: c, child: Text(label(c))),
+      ],
+      onChanged: onChanged,
+    );
+  }
+}
+
+/// Add or edit a step. Returns the companion to save, or null if cancelled.
+/// Pass [existing] to edit; the result then has no routineId/position.
+Future<RoutineStepsCompanion?> showStepEditor(BuildContext context,
+    {RoutineStep? existing}) {
+  return showModalBottomSheet<RoutineStepsCompanion>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
