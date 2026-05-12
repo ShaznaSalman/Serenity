@@ -158,3 +158,23 @@ Future<RoutineStepsCompanion?> showStepEditor(BuildContext context,
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
+    builder: (_) => _StepEditor(existing: existing),
+  );
+}
+
+class _StepEditor extends StatefulWidget {
+  const _StepEditor({this.existing});
+  final RoutineStep? existing;
+
+  @override
+  State<_StepEditor> createState() => _StepEditorState();
+}
+
+class _StepEditorState extends State<_StepEditor> {
+  late final _title = TextEditingController(text: widget.existing?.title);
+  late final _note = TextEditingController(text: widget.existing?.note);
+  late int? _seconds = widget.existing?.durationSeconds;
+  late TimeSpec _time = TimeSpec(
+    minutes: widget.existing?.timeOfDay,
+    anchor: widget.existing?.anchor,
+    offset: widget.existing?.offsetMinutes ?? 0,
