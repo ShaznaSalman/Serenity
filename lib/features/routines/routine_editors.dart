@@ -98,3 +98,23 @@ class TimeSpecField extends StatelessWidget {
                 initialValue: _offsets.contains(value.offset) ? value.offset : 0,
                 decoration: const InputDecoration(labelText: 'When'),
                 items: [
+                  for (final o in _offsets)
+                    DropdownMenuItem(
+                      value: o,
+                      child: Text(o == 0
+                          ? 'At the time'
+                          : '${o.abs()} min ${o < 0 ? 'before' : 'after'}'),
+                    ),
+                ],
+                onChanged: (o) => onChanged(TimeSpec(
+                    minutes: value.minutes,
+                    anchor: value.anchor,
+                    offset: o ?? 0)),
+              ),
+            ),
+          ]),
+      ],
+    );
+  }
+
+  static const _offsets = [-30, -20, -15, -10, -5, 0, 5, 10, 15, 20, 30, 45, 60];
