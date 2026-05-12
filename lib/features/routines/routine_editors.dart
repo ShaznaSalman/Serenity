@@ -118,3 +118,23 @@ class TimeSpecField extends StatelessWidget {
   }
 
   static const _offsets = [-30, -20, -15, -10, -5, 0, 5, 10, 15, 20, 30, 45, 60];
+}
+
+class _DurationField extends StatelessWidget {
+  const _DurationField({required this.seconds, required this.onChanged});
+  final int? seconds;
+  final ValueChanged<int?> onChanged;
+
+  static const _choices = [
+    null, 15, 30, 45, 60, 90, 120, 180, 300, 600, 900, 1200, 1800, 2700, 3600
+  ];
+
+  static String label(int? s) {
+    if (s == null) return 'No timer';
+    if (s < 60) return '$s sec';
+    if (s % 60 == 0) return '${s ~/ 60} min';
+    return '${s ~/ 60} min ${s % 60} sec';
+  }
+
+  @override
+  Widget build(BuildContext context) {
