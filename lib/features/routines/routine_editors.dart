@@ -238,3 +238,23 @@ class _StepEditorState extends State<_StepEditor> {
               noneLabel: 'None',
               onChanged: (t) => setState(() => _time = t),
             ),
+            if (!_time.isNone && !kIsWeb) // reminders are phone-only
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Remind me'),
+                value: _remind,
+                onChanged: (v) => setState(() => _remind = v),
+              ),
+            const SizedBox(height: 16),
+            FilledButton(onPressed: _save, child: const Text('Save')),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+const routineColors = [
+  0xFF4E9B8F, 0xFFE9A23B, 0xFF6C63B5, 0xFFD0646B,
+  0xFF3E8ED0, 0xFF8BAA4B, 0xFFB5679E, 0xFF7A7A7A,
+];
