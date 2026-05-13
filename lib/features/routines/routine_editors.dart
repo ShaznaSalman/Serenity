@@ -178,3 +178,23 @@ class _StepEditorState extends State<_StepEditor> {
     minutes: widget.existing?.timeOfDay,
     anchor: widget.existing?.anchor,
     offset: widget.existing?.offsetMinutes ?? 0,
+  );
+  late bool _remind = widget.existing?.remind ?? false;
+
+  void _save() {
+    final title = _title.text.trim();
+    if (title.isEmpty) return;
+    final note = _note.text.trim();
+    Navigator.pop(
+      context,
+      RoutineStepsCompanion(
+        title: Value(title),
+        note: Value(note.isEmpty ? null : note),
+        durationSeconds: Value(_seconds),
+        timeOfDay: Value(_time.minutes),
+        anchor: Value(_time.anchor),
+        offsetMinutes: Value(_time.offset),
+        remind: Value(_remind && !_time.isNone),
+      ),
+    );
+  }
