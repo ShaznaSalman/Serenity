@@ -218,3 +218,23 @@ class _StepEditorState extends State<_StepEditor> {
               textCapitalization: TextCapitalization.sentences,
               decoration: const InputDecoration(labelText: 'Step'),
             ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _note,
+              maxLines: 2,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: const InputDecoration(
+                  labelText: 'Note (optional)', hintText: 'e.g. 3 × 15 reps'),
+            ),
+            const SizedBox(height: 12),
+            _DurationField(
+                seconds: _seconds, onChanged: (s) => setState(() => _seconds = s)),
+            const SizedBox(height: 16),
+            Text('Time on Today’s plan',
+                style: Theme.of(context).textTheme.labelLarge),
+            const SizedBox(height: 8),
+            TimeSpecField(
+              value: _time,
+              noneLabel: 'None',
+              onChanged: (t) => setState(() => _time = t),
+            ),
