@@ -258,3 +258,23 @@ const routineColors = [
   0xFF4E9B8F, 0xFFE9A23B, 0xFF6C63B5, 0xFFD0646B,
   0xFF3E8ED0, 0xFF8BAA4B, 0xFFB5679E, 0xFF7A7A7A,
 ];
+
+/// Create or edit a routine's own settings. Returns a companion or null.
+Future<RoutinesCompanion?> showRoutineEditor(BuildContext context,
+    {Routine? existing}) {
+  return showModalBottomSheet<RoutinesCompanion>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (_) => _RoutineEditor(existing: existing),
+  );
+}
+
+class _RoutineEditor extends StatefulWidget {
+  const _RoutineEditor({this.existing});
+  final Routine? existing;
+
+  @override
+  State<_RoutineEditor> createState() => _RoutineEditorState();
+}
+
