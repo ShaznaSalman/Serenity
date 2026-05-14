@@ -278,3 +278,23 @@ class _RoutineEditor extends StatefulWidget {
   State<_RoutineEditor> createState() => _RoutineEditorState();
 }
 
+class _RoutineEditorState extends State<_RoutineEditor> {
+  late final _name = TextEditingController(text: widget.existing?.name);
+  late final _emoji = TextEditingController(text: widget.existing?.emoji ?? '✨');
+  late int _color = widget.existing?.colorValue ?? routineColors.first;
+  late int _days = widget.existing?.days ?? 127;
+  late TimeSpec _time = TimeSpec(
+    minutes: widget.existing?.timeOfDay,
+    anchor: widget.existing?.anchor,
+    offset: widget.existing?.offsetMinutes ?? 0,
+  );
+  late bool _remind = widget.existing?.remind ?? false;
+
+  void _save() {
+    final name = _name.text.trim();
+    if (name.isEmpty || _days == 0) return;
+    final emoji = _emoji.text.trim();
+    Navigator.pop(
+      context,
+      RoutinesCompanion(
+        name: Value(name),
