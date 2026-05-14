@@ -298,3 +298,23 @@ class _RoutineEditorState extends State<_RoutineEditor> {
       context,
       RoutinesCompanion(
         name: Value(name),
+        emoji: Value(emoji.isEmpty ? null : emoji),
+        colorValue: Value(_color),
+        days: Value(_days),
+        timeOfDay: Value(_time.minutes),
+        anchor: Value(_time.anchor),
+        offsetMinutes: Value(_time.offset),
+        remind: Value(_remind && !_time.isNone),
+        createdAt: widget.existing == null
+            ? Value(DateTime.now())
+            : const Value.absent(),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+          16, 0, 16, 16 + MediaQuery.of(context).viewInsets.bottom),
+      child: SingleChildScrollView(
