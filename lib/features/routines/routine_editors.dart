@@ -318,3 +318,23 @@ class _RoutineEditorState extends State<_RoutineEditor> {
       padding: EdgeInsets.fromLTRB(
           16, 0, 16, 16 + MediaQuery.of(context).viewInsets.bottom),
       child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(widget.existing == null ? 'New routine' : 'Routine settings',
+                style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 16),
+            Row(children: [
+              SizedBox(
+                width: 72,
+                child: TextField(
+                  controller: _emoji,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 24),
+                  decoration: const InputDecoration(labelText: 'Icon'),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: TextField(
