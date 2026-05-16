@@ -358,3 +358,23 @@ class _RoutineEditorState extends State<_RoutineEditor> {
                         : null,
                   ),
                 ),
+            ]),
+            const SizedBox(height: 16),
+            Text('Days', style: Theme.of(context).textTheme.labelLarge),
+            const SizedBox(height: 8),
+            Wrap(spacing: 6, children: [
+              for (var i = 0; i < 7; i++)
+                FilterChip(
+                  label: Text(weekdayLetters[i]),
+                  showCheckmark: false,
+                  selected: _days & (1 << i) != 0,
+                  onSelected: (on) => setState(
+                      () => _days = on ? _days | (1 << i) : _days & ~(1 << i)),
+                ),
+            ]),
+            const SizedBox(height: 16),
+            Text('Start time', style: Theme.of(context).textTheme.labelLarge),
+            Text(
+              'With a start time the whole routine shows as one entry on '
+              'Today’s plan. Without one, its timed steps show individually.',
+              style: Theme.of(context).textTheme.bodySmall,
