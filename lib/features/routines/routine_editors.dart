@@ -338,3 +338,23 @@ class _RoutineEditorState extends State<_RoutineEditor> {
               const SizedBox(width: 12),
               Expanded(
                 child: TextField(
+                  controller: _name,
+                  autofocus: widget.existing == null,
+                  textCapitalization: TextCapitalization.sentences,
+                  decoration: const InputDecoration(labelText: 'Name'),
+                ),
+              ),
+            ]),
+            const SizedBox(height: 16),
+            Wrap(spacing: 10, children: [
+              for (final c in routineColors)
+                GestureDetector(
+                  onTap: () => setState(() => _color = c),
+                  child: CircleAvatar(
+                    radius: 16,
+                    backgroundColor: Color(c),
+                    child: c == _color
+                        ? const Icon(Icons.check, size: 18, color: Colors.white)
+                        : null,
+                  ),
+                ),
