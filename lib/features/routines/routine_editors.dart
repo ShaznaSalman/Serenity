@@ -378,3 +378,27 @@ class _RoutineEditorState extends State<_RoutineEditor> {
               'With a start time the whole routine shows as one entry on '
               'Today’s plan. Without one, its timed steps show individually.',
               style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: 8),
+            TimeSpecField(
+              value: _time,
+              noneLabel: 'None',
+              onChanged: (t) => setState(() => _time = t),
+            ),
+            if (!_time.isNone && !kIsWeb) // reminders are phone-only
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Remind me to start'),
+                value: _remind,
+                onChanged: (v) => setState(() => _remind = v),
+              ),
+            const SizedBox(height: 16),
+            FilledButton(onPressed: _save, child: const Text('Save')),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+String durationLabel(int? s) => _DurationField.label(s);
