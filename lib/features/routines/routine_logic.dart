@@ -1,0 +1,20 @@
+import '../../core/database/app_database.dart';
+import '../../core/database/streak.dart';
+import '../faith/faith_providers.dart' show LocalPrayerTimes;
+
+/// Prayer times a step or routine can be anchored to.
+const anchorLabels = <String, String>{
+  'fajr': 'Fajr',
+  'sunrise': 'Sunrise',
+  'dhuhr': 'Dhuhr',
+  'asr': 'Asr',
+  'maghrib': 'Maghrib',
+  'isha': 'Isha',
+};
+
+const weekdayLetters = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+
+/// Whether a routine with weekday bitmask [days] runs on [day].
+bool runsOn(int days, DateTime day) => days & (1 << (day.weekday - 1)) != 0;
+
+/// Minutes after midnight for something with a fixed [timeOfDay] and/or a
