@@ -38,3 +38,23 @@ String formatMinutes(int m) {
   final h12 = h % 12 == 0 ? 12 : h % 12;
   return '$h12:${min.toString().padLeft(2, '0')} ${h < 12 ? 'AM' : 'PM'}';
 }
+
+/// "Fajr − 5 min", "Asr", "Maghrib + 10 min".
+String anchorText(String anchor, int offset) {
+  final name = anchorLabels[anchor] ?? anchor;
+  if (offset == 0) return name;
+  return '$name ${offset < 0 ? '−' : '+'} ${offset.abs()} min';
+}
+
+/// One row on Today's timeline: either a single timed step, or a whole
+/// routine that has its own start time.
+class TimelineItem {
+  const TimelineItem({
+    required this.minutes,
+    required this.routine,
+    this.step,
+    this.routineSteps = const [],
+  });
+  final int minutes;
+  final Routine routine;
+  final RoutineStep? step;
