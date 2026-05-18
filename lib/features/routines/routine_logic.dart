@@ -18,3 +18,23 @@ const weekdayLetters = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 bool runsOn(int days, DateTime day) => days & (1 << (day.weekday - 1)) != 0;
 
 /// Minutes after midnight for something with a fixed [timeOfDay] and/or a
+/// prayer [anchor]. An anchor wins when prayer times are known; otherwise the
+/// fixed time is the fallback. Null means "untimed".
+int? effectiveMinutes({
+  int? timeOfDay,
+  String? anchor,
+  int offsetMinutes = 0,
+  LocalPrayerTimes? prayers,
+}) {
+  if (anchor != null && prayers != null && anchorLabels.containsKey(anchor)) {
+    final t = prayers.timeOf(anchor);
+    return (t.hour * 60 + t.minute + offsetMinutes).clamp(0, 24 * 60 - 1);
+  }
+  return timeOfDay;
+}
+
+String formatMinutes(int m) {
+  final h = m ~/ 60, min = m % 60;
+  final h12 = h % 12 == 0 ? 12 : h % 12;
+  return '$h12:${min.toString().padLeft(2, '0')} ${h < 12 ? 'AM' : 'PM'}';
+}
