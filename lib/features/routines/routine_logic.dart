@@ -78,3 +78,23 @@ List<TimelineItem> buildTimeline({
     (byRoutine[s.routineId] ??= []).add(s);
   }
   final items = <TimelineItem>[];
+  for (final r in routines) {
+    if (r.archived || !runsOn(r.days, day)) continue;
+    final rSteps = byRoutine[r.id] ?? const <RoutineStep>[];
+    final rMin = effectiveMinutes(
+        timeOfDay: r.timeOfDay,
+        anchor: r.anchor,
+        offsetMinutes: r.offsetMinutes,
+        prayers: prayers);
+    if (rMin != null) {
+      items.add(TimelineItem(minutes: rMin, routine: r, routineSteps: rSteps));
+      continue; // a scheduled routine shows as one entry
+    }
+    for (final s in rSteps) {
+      final m = effectiveMinutes(
+          timeOfDay: s.timeOfDay,
+          anchor: s.anchor,
+          offsetMinutes: s.offsetMinutes,
+          prayers: prayers);
+      if (m != null) items.add(TimelineItem(minutes: m, routine: r, step: s));
+    }
