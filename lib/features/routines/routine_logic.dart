@@ -58,3 +58,23 @@ class TimelineItem {
   final int minutes;
   final Routine routine;
   final RoutineStep? step;
+
+  /// For routine entries: the routine's steps (to show progress).
+  final List<RoutineStep> routineSteps;
+
+  bool get isRoutine => step == null;
+  String get title => step?.title ?? routine.name;
+}
+
+/// Builds the timeline for [day] from active routines and their steps.
+List<TimelineItem> buildTimeline({
+  required List<Routine> routines,
+  required List<RoutineStep> steps,
+  required DateTime day,
+  LocalPrayerTimes? prayers,
+}) {
+  final byRoutine = <int, List<RoutineStep>>{};
+  for (final s in steps) {
+    (byRoutine[s.routineId] ??= []).add(s);
+  }
+  final items = <TimelineItem>[];
