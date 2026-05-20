@@ -118,3 +118,27 @@ int currentIndex(List<TimelineItem> items, DateTime now) {
   }
   return idx;
 }
+
+/// Consecutive-day streak of fully completing [routine].
+/// A day counts when every current step was done that day.
+int routineStreak({
+  required Routine routine,
+  required List<RoutineStep> steps,
+  required List<StepCompletion> completions,
+  required DateTime now,
+}) {
+  final ids = {for (final s in steps) if (s.routineId == routine.id) s.id};
+  if (ids.isEmpty) return 0;
+  final perDay = <DateTime, int>{};
+  for (final c in completions) {
+    if (ids.contains(c.stepId)) {
+      final d = dayOf(c.day);
+      perDay[d] = (perDay[d] ?? 0) + 1;
+    }
+  }
+  final fullDays = {
+    for (final e in perDay.entries)
+      if (e.value >= ids.length) e.key,
+  };
+  return computeStreak(fullDays, now);
+}
