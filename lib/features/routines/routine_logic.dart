@@ -98,3 +98,23 @@ List<TimelineItem> buildTimeline({
           prayers: prayers);
       if (m != null) items.add(TimelineItem(minutes: m, routine: r, step: s));
     }
+  }
+  // Stable sort: ties keep routine/step order.
+  final indexed = items.indexed.toList()
+    ..sort((a, b) {
+      final c = a.$2.minutes.compareTo(b.$2.minutes);
+      return c != 0 ? c : a.$1.compareTo(b.$1);
+    });
+  return [for (final e in indexed) e.$2];
+}
+
+/// Index of the item happening "now": the last one that has started.
+/// -1 before the first item.
+int currentIndex(List<TimelineItem> items, DateTime now) {
+  final m = now.hour * 60 + now.minute;
+  var idx = -1;
+  for (var i = 0; i < items.length; i++) {
+    if (items[i].minutes <= m) idx = i;
+  }
+  return idx;
+}
