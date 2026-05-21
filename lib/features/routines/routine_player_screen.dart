@@ -38,3 +38,23 @@ class _RoutinePlayerScreenState extends ConsumerState<RoutinePlayerScreen> {
     super.dispose();
   }
 
+  List<RoutineStep> get _steps =>
+      ref.read(stepsOfProvider(widget.id)).value ?? const [];
+
+  /// Starts at the first step not yet done today.
+  void _init(List<RoutineStep> steps, Set<int> done) {
+    final first = steps.indexWhere((s) => !done.contains(s.id));
+    _goTo(first < 0 ? 0 : first, steps);
+  }
+
+  void _goTo(int i, [List<RoutineStep>? steps]) {
+    final list = steps ?? _steps;
+    _timer?.cancel();
+    setState(() {
+      _index = i;
+      _remaining = list[i].durationSeconds ?? 0;
+      _running = false;
+    });
+    final step = list[i];
+    ref.read(voiceCoachProvider).say(step.durationSeconds == null
+        ? step.title
