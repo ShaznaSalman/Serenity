@@ -58,3 +58,23 @@ class _RoutinePlayerScreenState extends ConsumerState<RoutinePlayerScreen> {
     final step = list[i];
     ref.read(voiceCoachProvider).say(step.durationSeconds == null
         ? step.title
+        : '${step.title}. ${spokenDuration(step.durationSeconds!)}');
+    if (_remaining > 0) _toggleTimer();
+  }
+
+  void _toggleTimer() {
+    if (_running) {
+      _timer?.cancel();
+      setState(() => _running = false);
+      return;
+    }
+    setState(() => _running = true);
+    _timer = Timer.periodic(const Duration(seconds: 1), (t) {
+      if (_remaining <= 1) {
+        t.cancel();
+        HapticFeedback.heavyImpact();
+        ref.read(voiceCoachProvider).say("Time's up");
+        setState(() {
+          _remaining = 0;
+          _running = false;
+        });
