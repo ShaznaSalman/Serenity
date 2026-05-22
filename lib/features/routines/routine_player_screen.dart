@@ -78,3 +78,23 @@ class _RoutinePlayerScreenState extends ConsumerState<RoutinePlayerScreen> {
           _remaining = 0;
           _running = false;
         });
+      } else {
+        setState(() => _remaining--);
+      }
+    });
+  }
+
+  Future<void> _complete({required bool done}) async {
+    final steps = _steps;
+    final step = steps[_index!];
+    if (done) {
+      HapticFeedback.mediumImpact();
+      await ref
+          .read(databaseProvider)
+          .setStepDone(step.id, ref.read(todayProvider), true);
+    }
+    if (_index! + 1 < steps.length) {
+      _goTo(_index! + 1);
+    } else {
+      _timer?.cancel();
+      ref.read(voiceCoachProvider).say('Well done. Routine complete.');
