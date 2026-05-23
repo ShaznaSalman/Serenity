@@ -118,3 +118,23 @@ class _RoutinePlayerScreenState extends ConsumerState<RoutinePlayerScreen> {
       return Scaffold(
           appBar: AppBar(), body: const Center(child: Text('No steps yet.')));
     }
+    if (_index == null) {
+      WidgetsBinding.instance
+          .addPostFrameCallback((_) => _init(steps, done.value!));
+      return const Scaffold(body: SizedBox.shrink());
+    }
+    final color = Color(routine.colorValue);
+
+    if (_finished) {
+      final streak = ref.watch(routineStreaksProvider)[widget.id] ?? 0;
+      final doneCount = steps.where((s) => done.value!.contains(s.id)).length;
+      return Scaffold(
+        backgroundColor: color.withValues(alpha: 0.12),
+        body: SafeArea(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(32),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                Text(routine.emoji ?? '✨', style: const TextStyle(fontSize: 72))
+                    .animate()
+                    .scale(duration: 500.ms, curve: Curves.elasticOut),
