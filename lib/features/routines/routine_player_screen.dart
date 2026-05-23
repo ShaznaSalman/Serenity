@@ -98,3 +98,23 @@ class _RoutinePlayerScreenState extends ConsumerState<RoutinePlayerScreen> {
     } else {
       _timer?.cancel();
       ref.read(voiceCoachProvider).say('Well done. Routine complete.');
+      setState(() => _finished = true);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final routine = ref.watch(routineProvider(widget.id)).value;
+    final stepsAsync = ref.watch(stepsOfProvider(widget.id));
+    final done = ref.watch(doneTodayProvider);
+    final scheme = Theme.of(context).colorScheme;
+    final t = Theme.of(context).textTheme;
+
+    final steps = stepsAsync.value;
+    if (routine == null || steps == null || done.value == null) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    if (steps.isEmpty) {
+      return Scaffold(
+          appBar: AppBar(), body: const Center(child: Text('No steps yet.')));
+    }
