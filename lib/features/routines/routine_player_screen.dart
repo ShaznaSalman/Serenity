@@ -158,3 +158,23 @@ class _RoutinePlayerScreenState extends ConsumerState<RoutinePlayerScreen> {
             ),
           ),
         ),
+      );
+    }
+
+    final i = _index!.clamp(0, steps.length - 1);
+    final step = steps[i];
+    final total = step.durationSeconds ?? 0;
+    final isDone = done.value!.contains(step.id);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(routine.name),
+        actions: const [VoiceToggleButton()],
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(6),
+          child: LinearProgressIndicator(
+            value: (i + 1) / steps.length,
+            color: color,
+          ),
+        ),
+      ),
