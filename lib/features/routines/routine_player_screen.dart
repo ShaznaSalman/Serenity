@@ -138,3 +138,23 @@ class _RoutinePlayerScreenState extends ConsumerState<RoutinePlayerScreen> {
                 Text(routine.emoji ?? '✨', style: const TextStyle(fontSize: 72))
                     .animate()
                     .scale(duration: 500.ms, curve: Curves.elasticOut),
+                const SizedBox(height: 16),
+                Text(
+                    doneCount == steps.length
+                        ? '${routine.name} complete'
+                        : 'End of ${routine.name}',
+                    textAlign: TextAlign.center,
+                    style: t.headlineSmall),
+                const SizedBox(height: 8),
+                Text('$doneCount of ${steps.length} steps done today'),
+                if (streak > 0) ...[
+                  const SizedBox(height: 8),
+                  Text('🔥 $streak-day streak', style: t.titleMedium),
+                ],
+                const SizedBox(height: 32),
+                FilledButton(
+                    onPressed: () => context.pop(), child: const Text('Close')),
+              ]),
+            ),
+          ),
+        ),
