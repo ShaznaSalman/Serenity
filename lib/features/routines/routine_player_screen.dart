@@ -258,3 +258,20 @@ class _RoutinePlayerScreenState extends ConsumerState<RoutinePlayerScreen> {
               Expanded(
                 child: FilledButton.icon(
                   style: FilledButton.styleFrom(backgroundColor: color),
+                  onPressed: () => _complete(done: true),
+                  icon: const Icon(Icons.check),
+                  label: const Text('Done'),
+                ),
+              ),
+              const SizedBox(width: 8),
+              TextButton(
+                onPressed: () => _complete(done: false),
+                child: const Text('Skip'),
+              ),
+            ]),
+          ]),
+        ),
+      ),
+    );
+  }
+}
