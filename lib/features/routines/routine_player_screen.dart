@@ -238,3 +238,23 @@ class _RoutinePlayerScreenState extends ConsumerState<RoutinePlayerScreen> {
             if (total > 0) ...[
               const SizedBox(height: 8),
               Text(durationLabel(total), style: t.bodySmall),
+            ],
+            if (step.link != null) ...[
+              const SizedBox(height: 16),
+              OutlinedButton.icon(
+                onPressed: () => context.push(step.link!),
+                icon: const Icon(Icons.open_in_new),
+                label: const Text('Open'),
+              ),
+            ],
+            const Spacer(),
+            Row(children: [
+              IconButton(
+                tooltip: 'Previous',
+                onPressed: i == 0 ? null : () => _goTo(i - 1),
+                icon: const Icon(Icons.skip_previous),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: FilledButton.icon(
+                  style: FilledButton.styleFrom(backgroundColor: color),
