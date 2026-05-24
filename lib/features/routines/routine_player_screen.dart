@@ -218,3 +218,23 @@ class _RoutinePlayerScreenState extends ConsumerState<RoutinePlayerScreen> {
                       strokeWidth: 10,
                       color: color,
                       backgroundColor: scheme.surfaceContainerHighest,
+                      strokeCap: StrokeCap.round,
+                    ),
+                    Center(
+                      child: Column(mainAxisSize: MainAxisSize.min, children: [
+                        Text(
+                          '${_remaining ~/ 60}:${(_remaining % 60).toString().padLeft(2, '0')}',
+                          style: t.displaySmall
+                              ?.copyWith(fontWeight: FontWeight.w700),
+                        ),
+                        Icon(_running ? Icons.pause : Icons.play_arrow),
+                      ]),
+                    ),
+                  ]),
+                ),
+              )
+            else if (isDone)
+              Icon(Icons.check_circle, size: 64, color: color),
+            if (total > 0) ...[
+              const SizedBox(height: 8),
+              Text(durationLabel(total), style: t.bodySmall),
