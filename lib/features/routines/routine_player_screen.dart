@@ -198,3 +198,23 @@ class _RoutinePlayerScreenState extends ConsumerState<RoutinePlayerScreen> {
                     style: t.headlineMedium
                         ?.copyWith(fontWeight: FontWeight.w800))
                 .animate(key: ValueKey(step.id))
+                .fadeIn(duration: 300.ms)
+                .slideX(begin: 0.1, end: 0),
+            if (step.note != null) ...[
+              const SizedBox(height: 12),
+              Text(step.note!,
+                  textAlign: TextAlign.center, style: t.bodyLarge),
+            ],
+            const SizedBox(height: 32),
+            if (total > 0)
+              GestureDetector(
+                onTap: _toggleTimer,
+                child: SizedBox(
+                  width: 200,
+                  height: 200,
+                  child: Stack(fit: StackFit.expand, children: [
+                    CircularProgressIndicator(
+                      value: total == 0 ? 0 : 1 - _remaining / total,
+                      strokeWidth: 10,
+                      color: color,
+                      backgroundColor: scheme.surfaceContainerHighest,
