@@ -178,3 +178,23 @@ class _RoutinePlayerScreenState extends ConsumerState<RoutinePlayerScreen> {
           ),
         ),
       ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(children: [
+            Text('Step ${i + 1} of ${steps.length}', style: t.labelLarge),
+            if (hasMotion(moveKeyForStep(step.title)))
+              Expanded(
+                flex: 4,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: MotionView(moveKeyForStep(step.title)),
+                ),
+              )
+            else
+              const Spacer(),
+            Text(step.title,
+                    textAlign: TextAlign.center,
+                    style: t.headlineMedium
+                        ?.copyWith(fontWeight: FontWeight.w800))
+                .animate(key: ValueKey(step.id))
