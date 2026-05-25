@@ -38,3 +38,26 @@ final recentCompletionsProvider = StreamProvider<List<StepCompletion>>((ref) {
 });
 
 /// Today's timeline across all active routines.
+final todayTimelineProvider = Provider<List<TimelineItem>>((ref) {
+  final routines = ref.watch(routinesProvider).value ?? const [];
+  final steps = ref.watch(activeStepsProvider).value ?? const [];
+  return buildTimeline(
+    routines: routines,
+    steps: steps,
+    day: ref.watch(todayProvider),
+    prayers: ref.watch(todayPrayerTimesProvider),
+  );
+});
+
+/// Current streak per routine id.
+final routineStreaksProvider = Provider<Map<int, int>>((ref) {
+  final routines = ref.watch(routinesProvider).value ?? const [];
+  final steps = ref.watch(activeStepsProvider).value ?? const [];
+  final completions = ref.watch(recentCompletionsProvider).value ?? const [];
+  final now = ref.watch(todayProvider);
+  return {
+    for (final r in routines)
+      r.id: routineStreak(
+          routine: r, steps: steps, completions: completions, now: now),
+  };
+});
