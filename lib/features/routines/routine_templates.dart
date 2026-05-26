@@ -38,3 +38,23 @@ class StepTemplate {
   final String? time;
   final String? anchor;
   final int offset;
+  final int? seconds;
+  final String? note;
+  final String? link;
+
+  int? get minutes {
+    if (time == null) return null;
+    final p = time!.split(':');
+    return int.parse(p[0]) * 60 + int.parse(p[1]);
+  }
+}
+
+/// Inserts [t] as a new routine. Returns the new routine id.
+Future<int> installTemplate(AppDatabase db, RoutineTemplate t) {
+  return db.createRoutine(
+    RoutinesCompanion.insert(
+      name: t.name,
+      emoji: Value(t.emoji),
+      colorValue: t.color,
+      createdAt: DateTime.now(),
+    ),
