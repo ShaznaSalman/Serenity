@@ -18,3 +18,23 @@ class RoutineTemplate {
   final int color;
   final String description;
   final List<StepTemplate> steps;
+
+  bool get isDayPlan => steps.any((s) => s.time != null || s.anchor != null);
+}
+
+class StepTemplate {
+  const StepTemplate(
+    this.title, {
+    this.time,
+    this.anchor,
+    this.offset = 0,
+    this.seconds,
+    this.note,
+    this.link,
+  });
+  final String title;
+
+  /// "HH:MM" fixed time (also the fallback for anchored steps).
+  final String? time;
+  final String? anchor;
+  final int offset;
