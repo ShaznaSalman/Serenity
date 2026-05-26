@@ -78,3 +78,23 @@ Future<int> installTemplate(AppDatabase db, RoutineTemplate t) {
 const routineTemplates = <RoutineTemplate>[
   RoutineTemplate(
     id: 'early_riser',
+    name: 'Early riser day',
+    emoji: '🌅',
+    color: 0xFF4E9B8F,
+    description: 'A full day from 4:15 am to 10 pm: worship, yoga, study, '
+        'meals and self-care. Prayer steps follow your real prayer times.',
+    steps: [
+      StepTemplate('Wake up', time: '04:15'),
+      StepTemplate('Herbal drink 1',
+          time: '04:20', note: 'Chew 7 black seeds, first thing'),
+      StepTemplate('Tahajjud', time: '04:20', note: '4 rakah'),
+      StepTemplate('Recite Quran',
+          time: '04:30', note: 'Half a juz', link: '/faith/quran'),
+      StepTemplate('Sunnah before Fajr',
+          time: '04:45', anchor: 'fajr', offset: -5, note: '2 rakah'),
+      StepTemplate('Fajr', time: '04:50', anchor: 'fajr', note: '2 rakah'),
+      StepTemplate('Herbal drink 2',
+          time: '05:00', note: 'Cinnamon powder + hot water, empty stomach'),
+      StepTemplate('Sun Salutation',
+          time: '05:00',
+          note: '5 rounds',
