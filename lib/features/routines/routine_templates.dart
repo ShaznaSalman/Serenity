@@ -58,3 +58,23 @@ Future<int> installTemplate(AppDatabase db, RoutineTemplate t) {
       colorValue: t.color,
       createdAt: DateTime.now(),
     ),
+    [
+      for (final s in t.steps)
+        RoutineStepsCompanion.insert(
+          routineId: 0, // replaced by createRoutine
+          position: 0, // replaced by createRoutine
+          title: s.title,
+          note: Value(s.note),
+          durationSeconds: Value(s.seconds),
+          timeOfDay: Value(s.minutes),
+          anchor: Value(s.anchor),
+          offsetMinutes: Value(s.offset),
+          link: Value(s.link),
+        ),
+    ],
+  );
+}
+
+const routineTemplates = <RoutineTemplate>[
+  RoutineTemplate(
+    id: 'early_riser',
