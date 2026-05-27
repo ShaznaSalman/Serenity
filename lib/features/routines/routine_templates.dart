@@ -158,3 +158,23 @@ const routineTemplates = <RoutineTemplate>[
       StepTemplate('Honey lemon tea',
           time: '20:45', note: '1 tsp lemon + ½ tsp honey + warm water'),
       StepTemplate('Study', time: '21:00'),
+      StepTemplate('Witr', time: '21:30', note: '3 rakah'),
+      StepTemplate('Relax', time: '21:40'),
+      StepTemplate('Self-care', time: '21:45'),
+      StepTemplate('Sleep', time: '22:00'),
+    ],
+  ),
+  RoutineTemplate(
+    id: 'morning',
+    name: 'Morning routine',
+    emoji: '☀️',
+    color: 0xFFE9A23B,
+    description: 'Wake the body up gently: warm drink, sun salutation, '
+        'face yoga, skipping and skincare.',
+    steps: [
+      StepTemplate('Warm drink',
+          seconds: 60, note: 'Cinnamon powder in hot water, empty stomach'),
+      StepTemplate('Sun Salutation',
+          seconds: 5 * 60,
+          note: '5 rounds of the 12-pose flow',
+          link: '/body/yoga/flows/sun_salutation'),
