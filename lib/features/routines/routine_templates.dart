@@ -218,3 +218,23 @@ const routineTemplates = <RoutineTemplate>[
           link: '/breathing'),
     ],
   ),
+  RoutineTemplate(
+    id: 'hourly',
+    name: 'Hourly movement break',
+    emoji: '⏱️',
+    color: 0xFFD0646B,
+    description: 'Five low-impact minutes, no equipment. Repeat every hour '
+        'or two while studying.',
+    steps: [
+      StepTemplate('Toe touches',
+          seconds: 40, note: '10 reps. Hinge at the hips, reach for your toes'),
+      StepTemplate('Standing knee raises',
+          seconds: 40, note: '10 each side, core tight'),
+      StepTemplate('Standing oblique crunch',
+          seconds: 40, note: '10 each side, elbow to same-side knee'),
+      StepTemplate('Wall push-ups',
+          seconds: 40, note: '10 reps, body straight'),
+      StepTemplate('Arm raises / shoulder circles',
+          seconds: 40, note: '10 each'),
+      StepTemplate('Glute squeeze + mini squat',
+          seconds: 40, note: '10 reps'),
