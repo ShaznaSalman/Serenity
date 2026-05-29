@@ -238,3 +238,12 @@ const routineTemplates = <RoutineTemplate>[
           seconds: 40, note: '10 each'),
       StepTemplate('Glute squeeze + mini squat',
           seconds: 40, note: '10 reps'),
+      StepTemplate('Standing glute kickbacks',
+          seconds: 40, note: '10 each leg'),
+      StepTemplate('Standing cat–cow',
+          seconds: 40, note: '10 slow rounds'),
+      StepTemplate('Forward fold',
+          seconds: 30, note: 'Relax your neck and lower back'),
+    ],
+  ),
+];
