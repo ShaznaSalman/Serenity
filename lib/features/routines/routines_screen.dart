@@ -38,3 +38,23 @@ class RoutinesScreen extends ConsumerWidget {
           }
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+            children: [
+              for (final r in list)
+                Builder(builder: (context) {
+                  final rSteps = steps.where((s) => s.routineId == r.id).toList();
+                  final n = rSteps.where((s) => done.contains(s.id)).length;
+                  return _RoutineCard(
+                    routine: r,
+                    stepCount: rSteps.length,
+                    doneCount: n,
+                    streak: streaks[r.id] ?? 0,
+                  );
+                }),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
