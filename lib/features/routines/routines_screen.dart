@@ -18,3 +18,23 @@ class RoutinesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final routines = ref.watch(routinesProvider);
+    final steps = ref.watch(activeStepsProvider).value ?? const [];
+    final done = ref.watch(doneTodayProvider).value ?? const <int>{};
+    final streaks = ref.watch(routineStreaksProvider);
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Routines')),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => showAddRoutineSheet(context, ref),
+        icon: const Icon(Icons.add),
+        label: const Text('Add routine'),
+      ),
+      body: routines.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (e, _) => Center(child: Text('$e')),
+        data: (list) {
+          if (list.isEmpty) {
+            return _EmptyRoutines(onAdd: () => showAddRoutineSheet(context, ref));
+          }
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
