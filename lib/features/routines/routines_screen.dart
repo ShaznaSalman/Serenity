@@ -58,3 +58,23 @@ class RoutinesScreen extends ConsumerWidget {
   }
 }
 
+class _EmptyRoutines extends StatelessWidget {
+  const _EmptyRoutines({required this.onAdd});
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          const Text('🌱', style: TextStyle(fontSize: 48)),
+          const SizedBox(height: 12),
+          Text('Build your day',
+              style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 8),
+          const Text(
+            'Start from a ready-made routine and make it your own, '
+            'or build one from scratch.',
+            textAlign: TextAlign.center,
+          ),
