@@ -78,3 +78,23 @@ class _EmptyRoutines extends StatelessWidget {
             'or build one from scratch.',
             textAlign: TextAlign.center,
           ),
+          const SizedBox(height: 20),
+          FilledButton(onPressed: onAdd, child: const Text('Add a routine')),
+        ]),
+      ),
+    );
+  }
+}
+
+class _RoutineCard extends StatelessWidget {
+  const _RoutineCard({
+    required this.routine,
+    required this.stepCount,
+    required this.doneCount,
+    required this.streak,
+  });
+  final Routine routine;
+  final int stepCount;
+  final int doneCount;
+  final int streak;
+
