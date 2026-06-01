@@ -98,3 +98,23 @@ class _RoutineCard extends StatelessWidget {
   final int doneCount;
   final int streak;
 
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final color = Color(routine.colorValue);
+    final when = routine.anchor != null
+        ? anchorText(routine.anchor!, routine.offsetMinutes)
+        : routine.timeOfDay != null
+            ? formatMinutes(routine.timeOfDay!)
+            : null;
+    final days = routine.days == 127
+        ? 'Every day'
+        : [
+            for (var i = 0; i < 7; i++)
+              if (routine.days & (1 << i) != 0) weekdayLetters[i],
+          ].join(' ');
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: InkWell(
+        onTap: () => context.push('/routines/${routine.id}'),
