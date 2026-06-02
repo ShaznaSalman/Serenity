@@ -118,3 +118,23 @@ class _RoutineCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       child: InkWell(
         onTap: () => context.push('/routines/${routine.id}'),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(children: [
+            CircleAvatar(
+              radius: 26,
+              backgroundColor: color.withValues(alpha: 0.18),
+              child: Text(routine.emoji ?? '✨',
+                  style: const TextStyle(fontSize: 24)),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(routine.name, style: t.titleMedium),
+                  Text([
+                    '$stepCount steps',
+                    days,
+                    ?when,
+                  ].join(' · '), style: t.bodySmall),
