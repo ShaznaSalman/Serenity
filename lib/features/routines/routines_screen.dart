@@ -138,3 +138,23 @@ class _RoutineCard extends StatelessWidget {
                     days,
                     ?when,
                   ].join(' · '), style: t.bodySmall),
+                  const SizedBox(height: 8),
+                  LinearProgressIndicator(
+                    value: stepCount == 0 ? 0 : doneCount / stepCount,
+                    color: color,
+                    minHeight: 6,
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            Column(children: [
+              IconButton.filledTonal(
+                tooltip: 'Start',
+                onPressed: stepCount == 0
+                    ? null
+                    : () => context.push('/routines/${routine.id}/play'),
+                icon: const Icon(Icons.play_arrow),
+              ),
+              if (streak > 0)
