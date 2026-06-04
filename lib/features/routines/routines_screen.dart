@@ -158,3 +158,23 @@ class _RoutineCard extends StatelessWidget {
                 icon: const Icon(Icons.play_arrow),
               ),
               if (streak > 0)
+                Text('🔥 $streak', style: t.labelMedium),
+            ]),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// Template picker + "start from scratch".
+Future<void> showAddRoutineSheet(BuildContext context, WidgetRef ref) async {
+  final choice = await showModalBottomSheet<Object>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (ctx) => DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: 0.75,
+      builder: (ctx, scroll) => ListView(
+        controller: scroll,
