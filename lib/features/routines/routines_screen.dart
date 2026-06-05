@@ -178,3 +178,23 @@ Future<void> showAddRoutineSheet(BuildContext context, WidgetRef ref) async {
       initialChildSize: 0.75,
       builder: (ctx, scroll) => ListView(
         controller: scroll,
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+        children: [
+          Text('Add a routine', style: Theme.of(ctx).textTheme.titleLarge),
+          const SizedBox(height: 12),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.edit_outlined),
+              title: const Text('Start from scratch'),
+              onTap: () => Navigator.pop(ctx, 'blank'),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text('Ready-made', style: Theme.of(ctx).textTheme.labelLarge),
+          for (final t in routineTemplates)
+            Card(
+              child: ListTile(
+                leading: Text(t.emoji, style: const TextStyle(fontSize: 28)),
+                title: Text(t.name),
+                subtitle: Text('${t.description}\n${t.steps.length} steps'),
+                isThreeLine: true,
