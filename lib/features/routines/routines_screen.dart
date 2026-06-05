@@ -198,3 +198,23 @@ Future<void> showAddRoutineSheet(BuildContext context, WidgetRef ref) async {
                 title: Text(t.name),
                 subtitle: Text('${t.description}\n${t.steps.length} steps'),
                 isThreeLine: true,
+                onTap: () => Navigator.pop(ctx, t),
+              ),
+            ),
+        ],
+      ),
+    ),
+  );
+  if (choice == null || !context.mounted) return;
+  final db = ref.read(databaseProvider);
+  int id;
+  if (choice is RoutineTemplate) {
+    id = await installTemplate(db, choice);
+  } else {
+    final data = await showRoutineEditor(context);
+    if (data == null) return;
+    id = await db.createRoutine(data, const []);
+  }
+  if (context.mounted) context.push('/routines/$id');
+}
+
