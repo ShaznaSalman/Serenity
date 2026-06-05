@@ -218,3 +218,23 @@ Future<void> showAddRoutineSheet(BuildContext context, WidgetRef ref) async {
   if (context.mounted) context.push('/routines/$id');
 }
 
+/// One routine: today's checklist, reorder, edit, play.
+class RoutineDetailScreen extends ConsumerWidget {
+  const RoutineDetailScreen({super.key, required this.id});
+  final int id;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final routine = ref.watch(routineProvider(id)).value;
+    final steps = ref.watch(stepsOfProvider(id)).value ?? const [];
+    final done = ref.watch(doneTodayProvider).value ?? const <int>{};
+    final prayers = ref.watch(todayPrayerTimesProvider);
+    final today = ref.watch(todayProvider);
+    final streak = ref.watch(routineStreaksProvider)[id] ?? 0;
+    final db = ref.read(databaseProvider);
+
+    if (routine == null) {
+      return Scaffold(appBar: AppBar(), body: const SizedBox.shrink());
+    }
+    final doneCount = steps.where((s) => done.contains(s.id)).length;
+
