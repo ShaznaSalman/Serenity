@@ -318,3 +318,23 @@ class RoutineDetailScreen extends ConsumerWidget {
                   }
                 },
                 icon: const Icon(Icons.add),
+                label: const Text('Step'),
+              ),
+            ]),
+          ),
+          if (steps.isEmpty)
+            const Padding(
+              padding: EdgeInsets.all(32),
+              child: Text('No steps yet. Add the first one.',
+                  textAlign: TextAlign.center),
+            ),
+          ReorderableListView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            buildDefaultDragHandles: false,
+            itemCount: steps.length,
+            // newIndex is already adjusted for the removed item.
+            onReorderItem: (from, to) {
+              final ids = [for (final s in steps) s.id];
+              ids.insert(to, ids.removeAt(from));
+              db.reorderSteps(ids);
