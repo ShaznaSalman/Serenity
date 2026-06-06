@@ -278,3 +278,23 @@ class RoutineDetailScreen extends ConsumerWidget {
                 );
                 if (ok == true) {
                   await db.deleteRoutine(id);
+                  if (context.mounted) context.pop();
+                }
+              }
+            },
+            itemBuilder: (_) => const [
+              PopupMenuItem(value: 'reset', child: Text('Untick today')),
+              PopupMenuItem(value: 'delete', child: Text('Delete routine')),
+            ],
+          ),
+        ],
+      ),
+      floatingActionButton: steps.isEmpty
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: () => context.push('/routines/$id/play'),
+              icon: const Icon(Icons.play_arrow),
+              label: Text(doneCount == 0 ? 'Start' : 'Continue'),
+            ),
+      body: ListView(
+        padding: const EdgeInsets.only(bottom: 96),
