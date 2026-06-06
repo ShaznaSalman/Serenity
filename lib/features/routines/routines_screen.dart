@@ -258,3 +258,23 @@ class RoutineDetailScreen extends ConsumerWidget {
               if (v == 'reset') {
                 for (final s in steps) {
                   await db.setStepDone(s.id, today, false);
+                }
+              } else if (v == 'delete') {
+                final ok = await showDialog<bool>(
+                  context: context,
+                  builder: (ctx) => AlertDialog(
+                    title: Text('Delete “${routine.name}”?'),
+                    content: const Text(
+                        'Its steps and history will be removed.'),
+                    actions: [
+                      TextButton(
+                          onPressed: () => Navigator.pop(ctx, false),
+                          child: const Text('Cancel')),
+                      FilledButton(
+                          onPressed: () => Navigator.pop(ctx, true),
+                          child: const Text('Delete')),
+                    ],
+                  ),
+                );
+                if (ok == true) {
+                  await db.deleteRoutine(id);
