@@ -298,3 +298,23 @@ class RoutineDetailScreen extends ConsumerWidget {
             ),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 96),
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            child: Row(children: [
+              Expanded(
+                child: Text(
+                  '$doneCount of ${steps.length} done today'
+                  '${streak > 0 ? ' · 🔥 $streak-day streak' : ''}',
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+              ),
+              TextButton.icon(
+                onPressed: () async {
+                  final s = await showStepEditor(context);
+                  if (s != null) {
+                    await db.addStep(id, s);
+                    if (s.remind.value) await ensureReminderPermission();
+                  }
+                },
+                icon: const Icon(Icons.add),
