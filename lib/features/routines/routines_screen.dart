@@ -238,3 +238,23 @@ class RoutineDetailScreen extends ConsumerWidget {
     }
     final doneCount = steps.where((s) => done.contains(s.id)).length;
 
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('${routine.emoji ?? ''} ${routine.name}'.trim()),
+        actions: [
+          IconButton(
+            tooltip: 'Routine settings',
+            icon: const Icon(Icons.tune),
+            onPressed: () async {
+              final data = await showRoutineEditor(context, existing: routine);
+              if (data != null) {
+                await db.updateRoutine(id, data);
+                if (data.remind.value) await ensureReminderPermission();
+              }
+            },
+          ),
+          PopupMenuButton<String>(
+            onSelected: (v) async {
+              if (v == 'reset') {
+                for (final s in steps) {
+                  await db.setStepDone(s.id, today, false);
