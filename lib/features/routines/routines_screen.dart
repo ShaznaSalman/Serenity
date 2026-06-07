@@ -358,3 +358,23 @@ class RoutineDetailScreen extends ConsumerWidget {
                 leading: Checkbox(
                   value: isDone,
                   onChanged: (v) => db.setStepDone(s.id, today, v ?? false),
+                ),
+                title: Text(s.title,
+                    style: TextStyle(
+                        decoration: isDone ? TextDecoration.lineThrough : null)),
+                subtitle: Text(
+                  [if (meta.isNotEmpty) meta, if (s.note != null) s.note!]
+                      .join('\n'),
+                ),
+                isThreeLine: meta.isNotEmpty && s.note != null,
+                trailing: ReorderableDragStartListener(
+                  index: i,
+                  child: const Icon(Icons.drag_handle),
+                ),
+                onTap: () => _editStep(context, db, s),
+              );
+            },
+          ),
+        ],
+      ),
+    );
