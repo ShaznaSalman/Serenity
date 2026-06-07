@@ -338,3 +338,23 @@ class RoutineDetailScreen extends ConsumerWidget {
               final ids = [for (final s in steps) s.id];
               ids.insert(to, ids.removeAt(from));
               db.reorderSteps(ids);
+            },
+            itemBuilder: (context, i) {
+              final s = steps[i];
+              final m = effectiveMinutes(
+                  timeOfDay: s.timeOfDay,
+                  anchor: s.anchor,
+                  offsetMinutes: s.offsetMinutes,
+                  prayers: prayers);
+              final meta = [
+                if (m != null) formatMinutes(m),
+                if (s.anchor != null) anchorText(s.anchor!, s.offsetMinutes),
+                if (s.durationSeconds != null) durationLabel(s.durationSeconds),
+                if (s.remind) '🔔',
+              ].join(' · ');
+              final isDone = done.contains(s.id);
+              return ListTile(
+                key: ValueKey(s.id),
+                leading: Checkbox(
+                  value: isDone,
+                  onChanged: (v) => db.setStepDone(s.id, today, v ?? false),
