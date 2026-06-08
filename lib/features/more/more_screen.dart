@@ -18,3 +18,23 @@ class MoreScreen extends StatelessWidget {
         (Icons.air, 'Breathing', 'Guided breathing exercises', '/breathing'),
       ]),
       ('App', [
+        (Icons.settings_outlined, 'Settings', 'Theme and preferences', '/settings'),
+      ]),
+    ];
+    return Scaffold(
+      appBar: AppBar(title: const Text('More')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
+        children: [
+          for (final (title, items) in sections) ...[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
+              child: Text(title, style: Theme.of(context).textTheme.titleSmall),
+            ),
+            Card(
+              child: Column(children: [
+                for (final (icon, label, sub, path) in items)
+                  ListTile(
+                    leading: Icon(icon),
+                    title: Text(label),
+                    subtitle: Text(sub),
