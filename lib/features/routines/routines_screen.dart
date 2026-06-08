@@ -378,3 +378,23 @@ class RoutineDetailScreen extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  Future<void> _editStep(
+      BuildContext context, AppDatabase db, RoutineStep s) async {
+    final action = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          ListTile(
+            leading: const Icon(Icons.edit_outlined),
+            title: const Text('Edit step'),
+            onTap: () => Navigator.pop(ctx, 'edit'),
+          ),
+          if (s.link != null)
+            ListTile(
+              leading: const Icon(Icons.open_in_new),
+              title: const Text('Open'),
+              onTap: () => Navigator.pop(ctx, 'open'),
+            ),
