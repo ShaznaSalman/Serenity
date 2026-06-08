@@ -398,3 +398,26 @@ class RoutineDetailScreen extends ConsumerWidget {
               title: const Text('Open'),
               onTap: () => Navigator.pop(ctx, 'open'),
             ),
+          ListTile(
+            leading: const Icon(Icons.delete_outline),
+            title: const Text('Delete step'),
+            onTap: () => Navigator.pop(ctx, 'delete'),
+          ),
+        ]),
+      ),
+    );
+    if (!context.mounted) return;
+    switch (action) {
+      case 'edit':
+        final data = await showStepEditor(context, existing: s);
+        if (data != null) {
+          await db.updateStep(s.id, data);
+          if (data.remind.value) await ensureReminderPermission();
+        }
+      case 'open':
+        context.push(s.link!);
+      case 'delete':
+        await db.deleteStep(s.id);
+    }
+  }
+}
