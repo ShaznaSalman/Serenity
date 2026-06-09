@@ -78,3 +78,43 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
   }
 
   void _adjustRest(int delta) {
+    if (_restLeft == 0) return;
+    setState(() {
+      _restLeft = (_restLeft + delta).clamp(1, 3600);
+      _restTotal = _restTotal + delta < _restLeft ? _restLeft : _restTotal + delta;
+    });
+  }
+
+  void _skipRest() {
+    _restTimer?.cancel();
+    setState(() => _restLeft = 0);
+  }
+
+  /// Called after a set is ticked: rest timer + record check.
+  Future<void> _onSetDone(WorkoutSet set, Exercise ex) async {
+    HapticFeedback.mediumImpact();
+    _startRest(set.restSeconds ?? 90);
+    final history = await ref
+        .read(databaseProvider)
+        .watchHistoryOf(ex.id)
+        .first;
+    final before = PersonalBests.of(history.map((h) => h.$1));
+    final updated = set.copyWith(done: true);
+    final beaten = recordsBeaten(updated, before, ex.kind);
+    if (beaten.isNotEmpty && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text('🏆 New record on ${ex.name}: '
+            '${beaten.map((k) => k.label.toLowerCase()).join(', ')}'),
+      ));
+    }
+  }
+
+  Future<void> _finish(List<WorkoutSet> sets) async {
+    final undone = sets.where((s) => !s.done).length;
+    if (undone > 0) {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Text('Finish workout?'),
+          content: Text('$undone unticked set${undone == 1 ? '' : 's'} '
+              'will be left out.'),
