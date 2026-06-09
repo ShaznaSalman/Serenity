@@ -58,3 +58,23 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
 
   void _startRest(int seconds) {
     _restTimer?.cancel();
+    if (seconds <= 0) return;
+    setState(() {
+      _restLeft = seconds;
+      _restTotal = seconds;
+    });
+    _restTimer = Timer.periodic(const Duration(seconds: 1), (t) {
+      if (!mounted) return t.cancel();
+      if (_restLeft <= 1) {
+        t.cancel();
+        HapticFeedback.heavyImpact();
+        ref.read(voiceCoachProvider).say('Rest over. Next set.');
+        setState(() => _restLeft = 0);
+      } else {
+        if (_restLeft == 11) ref.read(voiceCoachProvider).say('10 seconds');
+        setState(() => _restLeft--);
+      }
+    });
+  }
+
+  void _adjustRest(int delta) {
