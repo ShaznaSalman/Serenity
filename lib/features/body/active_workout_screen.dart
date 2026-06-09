@@ -18,3 +18,23 @@ import 'workout_logic.dart';
 final _previousSetsProvider =
     FutureProvider.autoDispose.family<List<WorkoutSet>, int>((ref, exId) {
   return ref.watch(databaseProvider).lastSetsFor(exId);
+});
+
+/// Live logging of an in-progress workout.
+class ActiveWorkoutScreen extends ConsumerStatefulWidget {
+  const ActiveWorkoutScreen({super.key, required this.id});
+  final int id;
+
+  @override
+  ConsumerState<ActiveWorkoutScreen> createState() =>
+      _ActiveWorkoutScreenState();
+}
+
+class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
+  Timer? _ticker;
+  Timer? _restTimer;
+  int _restLeft = 0;
+  int _restTotal = 0;
+
+  /// Set while this screen finishes/discards, so the "already finished"
+  /// redirect in build() doesn't navigate a second time.
