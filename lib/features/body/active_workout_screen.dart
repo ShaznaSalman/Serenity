@@ -38,3 +38,23 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
 
   /// Set while this screen finishes/discards, so the "already finished"
   /// redirect in build() doesn't navigate a second time.
+  bool _leaving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Repaint once a second for the elapsed clock.
+    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    _restTimer?.cancel();
+    super.dispose();
+  }
+
+  void _startRest(int seconds) {
+    _restTimer?.cancel();
