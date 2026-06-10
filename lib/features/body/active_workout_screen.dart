@@ -198,3 +198,23 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
       (groups[s.exerciseOrder] ??= []).add(s);
     }
     final elapsed = DateTime.now().difference(workout.startedAt);
+    final doneCount = sets.where((s) => s.done).length;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(workout.name, overflow: TextOverflow.ellipsis),
+            Text(
+              '${_clock(elapsed)} · $doneCount/${sets.length} sets · '
+              '${formatWeight(workoutVolume(sets))} kg',
+              style: t.labelMedium,
+            ),
+          ],
+        ),
+        actions: [
+          const VoiceToggleButton(),
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: FilledButton(
