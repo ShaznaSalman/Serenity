@@ -158,3 +158,23 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
         ],
       ),
     );
+    if (ok != true) return;
+    _leaving = true;
+    await ref.read(databaseProvider).discardWorkout(widget.id);
+    if (mounted) context.pop();
+  }
+
+  Future<void> _addExercise() async {
+    final ex = await pickExercise(context);
+    if (ex == null) return;
+    await ref
+        .read(databaseProvider)
+        .addExerciseToWorkout(widget.id, ex.id, sets: ex.kind == 'distance_time' ? 1 : 3);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final workout = ref.watch(workoutProvider(widget.id)).value;
+    final sets = ref.watch(workoutSetsProvider(widget.id)).value;
+    final exMap = ref.watch(exerciseMapProvider);
+    final t = Theme.of(context).textTheme;
