@@ -178,3 +178,23 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
     final sets = ref.watch(workoutSetsProvider(widget.id)).value;
     final exMap = ref.watch(exerciseMapProvider);
     final t = Theme.of(context).textTheme;
+
+    if (workout == null || sets == null) {
+      return Scaffold(
+        appBar: AppBar(),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
+    if (workout.endedAt != null && !_leaving) {
+      // Finished elsewhere: show the summary instead.
+      _leaving = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) context.pushReplacement('/body/workouts/${widget.id}');
+      });
+    }
+
+    final groups = <int, List<WorkoutSet>>{};
+    for (final s in sets) {
+      (groups[s.exerciseOrder] ??= []).add(s);
+    }
+    final elapsed = DateTime.now().difference(workout.startedAt);
