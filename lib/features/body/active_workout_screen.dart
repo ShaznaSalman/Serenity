@@ -138,3 +138,23 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
     } else {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
           content: Text('Nothing was ticked, so the workout was discarded.')));
+      context.pop();
+    }
+  }
+
+  Future<void> _discard() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Discard this workout?'),
+        content: const Text('Everything logged in it will be deleted.'),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancel')),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Discard')),
+        ],
+      ),
+    );
