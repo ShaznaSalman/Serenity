@@ -118,3 +118,23 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
           title: const Text('Finish workout?'),
           content: Text('$undone unticked set${undone == 1 ? '' : 's'} '
               'will be left out.'),
+          actions: [
+            TextButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: const Text('Keep going')),
+            FilledButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: const Text('Finish')),
+          ],
+        ),
+      );
+      if (ok != true) return;
+    }
+    _leaving = true;
+    final saved = await ref.read(databaseProvider).finishWorkout(widget.id);
+    if (!mounted) return;
+    if (saved) {
+      context.pushReplacement('/body/workouts/${widget.id}?done=1');
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Nothing was ticked, so the workout was discarded.')));
