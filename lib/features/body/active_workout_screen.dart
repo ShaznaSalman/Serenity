@@ -238,3 +238,23 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
                     exercise: ex,
                     sets: e.value,
                     onSetDone: (s) => _onSetDone(s, ex),
+                  ),
+              const SizedBox(height: 8),
+              FilledButton.tonalIcon(
+                onPressed: _addExercise,
+                icon: const Icon(Icons.add),
+                label: const Text('Add exercise'),
+              ),
+              const SizedBox(height: 8),
+              TextButton(
+                onPressed: _discard,
+                style: TextButton.styleFrom(
+                    foregroundColor: Theme.of(context).colorScheme.error),
+                child: const Text('Discard workout'),
+              ),
+            ],
+          ),
+        ),
+        if (_restLeft > 0)
+          _RestBar(
+            left: _restLeft,
