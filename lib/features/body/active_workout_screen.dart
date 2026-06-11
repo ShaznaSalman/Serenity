@@ -218,3 +218,23 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
           Padding(
             padding: const EdgeInsets.only(right: 8),
             child: FilledButton(
+              onPressed: () => _finish(sets),
+              child: const Text('Finish'),
+            ),
+          ),
+        ],
+      ),
+      body: Column(children: [
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 32),
+            children: [
+              for (final e in groups.entries)
+                if (exMap[e.value.first.exerciseId] case final ex?)
+                  _ExerciseBlock(
+                    key: ValueKey('ex-${e.key}'),
+                    workoutId: widget.id,
+                    order: e.key,
+                    exercise: ex,
+                    sets: e.value,
+                    onSetDone: (s) => _onSetDone(s, ex),
