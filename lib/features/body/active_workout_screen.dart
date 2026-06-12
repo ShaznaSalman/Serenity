@@ -258,3 +258,23 @@ class _ActiveWorkoutScreenState extends ConsumerState<ActiveWorkoutScreen> {
         if (_restLeft > 0)
           _RestBar(
             left: _restLeft,
+            total: _restTotal,
+            onAdjust: _adjustRest,
+            onSkip: _skipRest,
+          ),
+      ]),
+    );
+  }
+
+  static String _clock(Duration d) {
+    final h = d.inHours, m = d.inMinutes % 60, s = d.inSeconds % 60;
+    final mm = m.toString().padLeft(2, '0'), ss = s.toString().padLeft(2, '0');
+    return h > 0 ? '$h:$mm:$ss' : '$mm:$ss';
+  }
+}
+
+final _compact = ButtonStyle(
+  visualDensity: VisualDensity.compact,
+  padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 12)),
+  minimumSize: const WidgetStatePropertyAll(Size(44, 40)),
+);
