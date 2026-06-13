@@ -278,3 +278,23 @@ final _compact = ButtonStyle(
   padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 12)),
   minimumSize: const WidgetStatePropertyAll(Size(44, 40)),
 );
+
+class _RestBar extends StatelessWidget {
+  const _RestBar({
+    required this.left,
+    required this.total,
+    required this.onAdjust,
+    required this.onSkip,
+  });
+  final int left;
+  final int total;
+  final ValueChanged<int> onAdjust;
+  final VoidCallback onSkip;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Material(
+      color: scheme.primaryContainer,
+      child: SafeArea(
+        top: false,
