@@ -298,3 +298,23 @@ class _RestBar extends StatelessWidget {
       color: scheme.primaryContainer,
       child: SafeArea(
         top: false,
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          LinearProgressIndicator(value: total == 0 ? 0 : left / total),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: Row(children: [
+              const Icon(Icons.timer_outlined),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text('Rest ${formatSeconds(left)}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.titleMedium),
+              ),
+              TextButton(
+                  style: _compact,
+                  onPressed: () => onAdjust(-15),
+                  child: const Text('−15')),
+              TextButton(
+                  style: _compact,
+                  onPressed: () => onAdjust(15),
