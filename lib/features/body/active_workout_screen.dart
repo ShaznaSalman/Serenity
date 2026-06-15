@@ -318,3 +318,23 @@ class _RestBar extends StatelessWidget {
               TextButton(
                   style: _compact,
                   onPressed: () => onAdjust(15),
+                  child: const Text('+15')),
+              const SizedBox(width: 4),
+              FilledButton(
+                  style: _compact,
+                  onPressed: onSkip,
+                  child: const Text('Skip')),
+            ]),
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+class _ExerciseBlock extends ConsumerWidget {
+  const _ExerciseBlock({
+    super.key,
+    required this.workoutId,
+    required this.order,
+    required this.exercise,
