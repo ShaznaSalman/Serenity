@@ -338,3 +338,23 @@ class _ExerciseBlock extends ConsumerWidget {
     required this.workoutId,
     required this.order,
     required this.exercise,
+    required this.sets,
+    required this.onSetDone,
+  });
+  final int workoutId;
+  final int order;
+  final Exercise exercise;
+  final List<WorkoutSet> sets;
+  final ValueChanged<WorkoutSet> onSetDone;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final db = ref.read(databaseProvider);
+    final prev = ref.watch(_previousSetsProvider(exercise.id)).value ?? const [];
+    final kind = exercise.kind;
+    final t = Theme.of(context).textTheme;
+    final working = sets.where((s) => s.setType != 'warmup').toList();
+    final hasWarmups = sets.any((s) => s.setType == 'warmup');
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
