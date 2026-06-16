@@ -358,3 +358,23 @@ class _ExerciseBlock extends ConsumerWidget {
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 4, 4, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(children: [
+              if (hasMotion(exercise.key))
+                GestureDetector(
+                  onTap: () => context.push('/body/exercises/${exercise.id}'),
+                  child: Padding(
+                    padding: const EdgeInsets.only(right: 12, top: 4),
+                    child: MotionView(exercise.key,
+                        muscle: exercise.primaryMuscle, size: 84),
+                  ),
+                ),
+              Expanded(
+                child: InkWell(
+                  onTap: () => context.push('/body/exercises/${exercise.id}'),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
