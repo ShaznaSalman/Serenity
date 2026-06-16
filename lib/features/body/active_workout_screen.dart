@@ -378,3 +378,23 @@ class _ExerciseBlock extends ConsumerWidget {
                   onTap: () => context.push('/body/exercises/${exercise.id}'),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Text(exercise.name,
+                        style: t.titleMedium?.copyWith(
+                            color: Theme.of(context).colorScheme.primary)),
+                  ),
+                ),
+              ),
+              PopupMenuButton<String>(
+                onSelected: (v) async {
+                  switch (v) {
+                    case 'warmup':
+                      final w = working.first.weight ?? 0;
+                      final ramp = warmupSets(w);
+                      if (ramp.isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                            content: Text(
+                                'Enter a working weight above the empty bar first.')));
+                        return;
+                      }
+                      await db.addWarmupSets(workoutId, order, ramp);
+                    case 'plates':
