@@ -398,3 +398,23 @@ class _ExerciseBlock extends ConsumerWidget {
                       }
                       await db.addWarmupSets(workoutId, order, ramp);
                     case 'plates':
+                      context.push(
+                          '/body/plates?kg=${formatWeight(working.first.weight ?? 0)}');
+                    case 'remove':
+                      await db.removeExerciseFromWorkout(workoutId, order);
+                  }
+                },
+                itemBuilder: (_) => [
+                  if (kind == 'weight_reps' && !hasWarmups && working.isNotEmpty)
+                    const PopupMenuItem(
+                        value: 'warmup', child: Text('Add warm-up sets')),
+                  if (kind == 'weight_reps' && working.isNotEmpty)
+                    const PopupMenuItem(
+                        value: 'plates', child: Text('Plate calculator')),
+                  const PopupMenuItem(
+                      value: 'remove', child: Text('Remove exercise')),
+                ],
+              ),
+            ]),
+            _HeaderRow(kind: kind),
+            for (final s in sets)
