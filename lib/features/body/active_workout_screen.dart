@@ -438,3 +438,23 @@ class _ExerciseBlock extends ConsumerWidget {
                 label: const Text('Add set'),
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  static WorkoutSet? _prevFor(List<WorkoutSet> prev, int i) =>
+      i < 0 || prev.isEmpty ? null : (i < prev.length ? prev[i] : prev.last);
+}
+
+class _HeaderRow extends StatelessWidget {
+  const _HeaderRow({required this.kind});
+  final String kind;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = Theme.of(context).textTheme.labelSmall;
+    Widget cell(String s, int flex) =>
+        Expanded(flex: flex, child: Text(s, style: style, textAlign: TextAlign.center));
+    return Padding(
