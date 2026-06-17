@@ -458,3 +458,23 @@ class _HeaderRow extends StatelessWidget {
     Widget cell(String s, int flex) =>
         Expanded(flex: flex, child: Text(s, style: style, textAlign: TextAlign.center));
     return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: Row(children: [
+        cell('SET', 2),
+        cell('LAST TIME', 5),
+        ...switch (kind) {
+          'weight_reps' => [cell('KG', 4), cell('REPS', 3)],
+          'reps' => [cell('REPS', 7)],
+          'time' => [cell('SECONDS', 7)],
+          _ => [cell('KM', 4), cell('MIN', 3)],
+        },
+        const SizedBox(width: 48),
+      ]),
+    );
+  }
+}
+
+/// One editable set row. Writes every edit straight to the database.
+class _SetRow extends ConsumerStatefulWidget {
+  const _SetRow({
+    super.key,
