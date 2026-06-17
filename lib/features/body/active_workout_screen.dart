@@ -418,3 +418,23 @@ class _ExerciseBlock extends ConsumerWidget {
             ]),
             _HeaderRow(kind: kind),
             for (final s in sets)
+              _SetRow(
+                key: ValueKey(s.id),
+                set: s,
+                kind: kind,
+                label: s.setType == 'warmup'
+                    ? 'W'
+                    : '${working.indexOf(s) + 1}',
+                previous: s.setType == 'warmup'
+                    ? null
+                    : _prevFor(prev, working.indexOf(s)),
+                onDone: onSetDone,
+              ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => db.addSet(workoutId, order),
+                icon: const Icon(Icons.add),
+                label: const Text('Add set'),
+              ),
+            ),
