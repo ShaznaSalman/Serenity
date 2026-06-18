@@ -518,3 +518,23 @@ class _SetRowState extends ConsumerState<_SetRow> {
     _a.dispose();
     _b.dispose();
     super.dispose();
+  }
+
+  WorkoutSetsCompanion _values() {
+    double? d(String s) => double.tryParse(s.trim().replaceAll(',', '.'));
+    int? i(String s) => int.tryParse(s.trim());
+    return switch (widget.kind) {
+      'weight_reps' =>
+        WorkoutSetsCompanion(weight: Value(d(_a.text)), reps: Value(i(_b.text))),
+      'reps' => WorkoutSetsCompanion(reps: Value(i(_a.text))),
+      'time' => WorkoutSetsCompanion(seconds: Value(i(_a.text))),
+      _ => WorkoutSetsCompanion(
+          distanceKm: Value(d(_a.text)),
+          seconds: Value(d(_b.text) == null ? null : (d(_b.text)! * 60).round())),
+    };
+  }
+
+  void _save() =>
+      ref.read(databaseProvider).updateSet(widget.set.id, _values());
+
+  Future<void> _toggleDone() async {
