@@ -498,3 +498,23 @@ class _SetRowState extends ConsumerState<_SetRow> {
   late final _a = TextEditingController(text: _initialA());
   late final _b = TextEditingController(text: _initialB());
 
+  String _initialA() => switch (widget.kind) {
+        'weight_reps' => formatWeight(widget.set.weight),
+        'reps' => widget.set.reps?.toString() ?? '',
+        'time' => widget.set.seconds?.toString() ?? '',
+        _ => formatWeight(widget.set.distanceKm),
+      };
+
+  String _initialB() => switch (widget.kind) {
+        'weight_reps' => widget.set.reps?.toString() ?? '',
+        'distance_time' => widget.set.seconds == null
+            ? ''
+            : formatWeight(widget.set.seconds! / 60),
+        _ => '',
+      };
+
+  @override
+  void dispose() {
+    _a.dispose();
+    _b.dispose();
+    super.dispose();
