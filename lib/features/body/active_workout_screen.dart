@@ -538,3 +538,23 @@ class _SetRowState extends ConsumerState<_SetRow> {
       ref.read(databaseProvider).updateSet(widget.set.id, _values());
 
   Future<void> _toggleDone() async {
+    final done = !widget.set.done;
+    final values = _values();
+    await ref.read(databaseProvider).updateSet(
+        widget.set.id,
+        values.copyWith(
+          done: Value(done),
+          completedAt: Value(done ? DateTime.now() : null),
+        ));
+    if (done) {
+      widget.onDone(widget.set.copyWith(
+        weight: Value(
+            values.weight.present ? values.weight.value : widget.set.weight),
+        reps: Value(values.reps.present ? values.reps.value : widget.set.reps),
+        seconds: Value(values.seconds.present
+            ? values.seconds.value
+            : widget.set.seconds),
+      ));
+    }
+  }
+
