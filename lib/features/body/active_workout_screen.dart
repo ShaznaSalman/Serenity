@@ -478,3 +478,23 @@ class _HeaderRow extends StatelessWidget {
 class _SetRow extends ConsumerStatefulWidget {
   const _SetRow({
     super.key,
+    required this.set,
+    required this.kind,
+    required this.label,
+    required this.previous,
+    required this.onDone,
+  });
+  final WorkoutSet set;
+  final String kind;
+  final String label;
+  final WorkoutSet? previous;
+  final ValueChanged<WorkoutSet> onDone;
+
+  @override
+  ConsumerState<_SetRow> createState() => _SetRowState();
+}
+
+class _SetRowState extends ConsumerState<_SetRow> {
+  late final _a = TextEditingController(text: _initialA());
+  late final _b = TextEditingController(text: _initialB());
+
