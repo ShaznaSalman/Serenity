@@ -558,3 +558,23 @@ class _SetRowState extends ConsumerState<_SetRow> {
     }
   }
 
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final done = widget.set.done;
+    final prevText = widget.previous == null
+        ? '—'
+        : describeSet(widget.previous!, widget.kind);
+
+    Widget field(TextEditingController c, int flex, {bool decimal = false}) =>
+        Expanded(
+          flex: flex,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 3),
+            child: TextField(
+              controller: c,
+              textAlign: TextAlign.center,
+              keyboardType: TextInputType.numberWithOptions(decimal: decimal),
+              decoration: const InputDecoration(
+                isDense: true,
+                contentPadding: EdgeInsets.symmetric(vertical: 10),
