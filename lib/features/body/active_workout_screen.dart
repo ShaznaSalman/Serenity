@@ -578,3 +578,23 @@ class _SetRowState extends ConsumerState<_SetRow> {
               decoration: const InputDecoration(
                 isDense: true,
                 contentPadding: EdgeInsets.symmetric(vertical: 10),
+              ),
+              onChanged: (_) => _save(),
+            ),
+          ),
+        );
+
+    return Dismissible(
+      key: ValueKey('dismiss-${widget.set.id}'),
+      direction: DismissDirection.endToStart,
+      background: Container(
+        color: scheme.errorContainer,
+        alignment: Alignment.centerRight,
+        padding: const EdgeInsets.only(right: 16),
+        child: const Icon(Icons.delete_outline),
+      ),
+      onDismissed: (_) => ref.read(databaseProvider).deleteSet(widget.set.id),
+      child: Container(
+        color: done ? scheme.primaryContainer.withValues(alpha: 0.5) : null,
+        padding: const EdgeInsets.symmetric(vertical: 3),
+        child: Row(children: [
