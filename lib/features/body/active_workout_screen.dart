@@ -618,3 +618,16 @@ class _SetRowState extends ConsumerState<_SetRow> {
           ...switch (widget.kind) {
             'weight_reps' => [field(_a, 4, decimal: true), field(_b, 3)],
             'reps' || 'time' => [field(_a, 7)],
+            _ => [field(_a, 4, decimal: true), field(_b, 3, decimal: true)],
+          },
+          IconButton(
+            tooltip: done ? 'Untick' : 'Done',
+            onPressed: _toggleDone,
+            icon: Icon(done ? Icons.check_circle : Icons.check_circle_outline,
+                color: done ? scheme.primary : null),
+          ),
+        ]),
+      ),
+    );
+  }
+}
