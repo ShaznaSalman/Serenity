@@ -598,3 +598,23 @@ class _SetRowState extends ConsumerState<_SetRow> {
         color: done ? scheme.primaryContainer.withValues(alpha: 0.5) : null,
         padding: const EdgeInsets.symmetric(vertical: 3),
         child: Row(children: [
+          Expanded(
+            flex: 2,
+            child: Text(widget.label,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  color: widget.set.setType == 'warmup' ? scheme.tertiary : null,
+                )),
+          ),
+          Expanded(
+            flex: 5,
+            child: Text(prevText,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.bodySmall),
+          ),
+          ...switch (widget.kind) {
+            'weight_reps' => [field(_a, 4, decimal: true), field(_b, 3)],
+            'reps' || 'time' => [field(_a, 7)],
