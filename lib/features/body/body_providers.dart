@@ -38,3 +38,27 @@ final activeWorkoutProvider = StreamProvider<Workout?>((ref) {
 
 final workoutProvider = StreamProvider.family<Workout?, int>((ref, id) {
   return ref.watch(databaseProvider).watchWorkout(id);
+});
+
+final workoutSetsProvider =
+    StreamProvider.family<List<WorkoutSet>, int>((ref, workoutId) {
+  return ref.watch(databaseProvider).watchSetsOf(workoutId);
+});
+
+final finishedWorkoutsProvider = StreamProvider<List<Workout>>((ref) {
+  return ref.watch(databaseProvider).watchFinishedWorkouts();
+});
+
+/// Done sets of one exercise across finished workouts, oldest first.
+final exerciseHistoryProvider =
+    StreamProvider.family<List<(WorkoutSet, DateTime)>, int>((ref, id) {
+  return ref.watch(databaseProvider).watchHistoryOf(id);
+});
+
+/// Done sets over the last 7 days (for the weekly summary).
+final weekSetsProvider = StreamProvider<List<(WorkoutSet, DateTime)>>((ref) {
+  final today = ref.watch(todayProvider);
+  return ref
+      .watch(databaseProvider)
+      .watchDoneSetsSince(today.subtract(const Duration(days: 6)));
+});
