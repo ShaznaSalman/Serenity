@@ -18,3 +18,23 @@ class BodyScreen extends ConsumerWidget {
   const BodyScreen({super.key});
 
   @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final active = ref.watch(activeWorkoutProvider).value;
+    final plans = ref.watch(workoutTemplatesProvider);
+    final t = Theme.of(context).textTheme;
+
+    return Scaffold(
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+          children: [
+            Text('Body', style: t.headlineMedium),
+            const SizedBox(height: 12),
+            if (active != null) ...[
+              Card(
+                color: Theme.of(context).colorScheme.tertiaryContainer,
+                child: ListTile(
+                  leading: const Icon(Icons.play_circle_fill, size: 36),
+                  title: Text('Resume ${active.name}'),
+                  subtitle: Text(
+                      'Started ${DateFormat.jm().format(active.startedAt)}'),
