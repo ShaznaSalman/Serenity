@@ -18,3 +18,23 @@ final exerciseProvider = StreamProvider.family<Exercise?, int>((ref, id) {
   return ref.watch(databaseProvider).watchExercise(id);
 });
 
+final workoutTemplatesProvider = StreamProvider<List<WorkoutTemplate>>((ref) {
+  return ref.watch(databaseProvider).watchWorkoutTemplates();
+});
+
+final workoutTemplateProvider =
+    StreamProvider.family<WorkoutTemplate?, int>((ref, id) {
+  return ref.watch(databaseProvider).watchWorkoutTemplate(id);
+});
+
+final templateExercisesProvider =
+    StreamProvider.family<List<(TemplateExercise, Exercise)>, int>((ref, id) {
+  return ref.watch(databaseProvider).watchTemplateExercises(id);
+});
+
+final activeWorkoutProvider = StreamProvider<Workout?>((ref) {
+  return ref.watch(databaseProvider).watchActiveWorkout();
+});
+
+final workoutProvider = StreamProvider.family<Workout?, int>((ref, id) {
+  return ref.watch(databaseProvider).watchWorkout(id);
