@@ -38,3 +38,23 @@ class BodyScreen extends ConsumerWidget {
                   title: Text('Resume ${active.name}'),
                   subtitle: Text(
                       'Started ${DateFormat.jm().format(active.startedAt)}'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/body/workout/${active.id}'),
+                ),
+              ),
+              const SizedBox(height: 8),
+            ],
+            const _WeekCard(),
+            const SizedBox(height: 12),
+            const _ProgramCard(),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.self_improvement),
+                title: const Text('Yoga'),
+                subtitle: const Text('Your flows, a session builder, poses'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push('/body/yoga'),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Row(children: [
