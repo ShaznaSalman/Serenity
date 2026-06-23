@@ -78,3 +78,23 @@ class BodyScreen extends ConsumerWidget {
             const SizedBox(height: 20),
             Row(children: [
               Expanded(child: Text('My plans', style: t.titleMedium)),
+              TextButton.icon(
+                onPressed: () => _newPlan(context, ref),
+                icon: const Icon(Icons.add),
+                label: const Text('New plan'),
+              ),
+            ]),
+            ...plans.when(
+              loading: () => const [Center(child: CircularProgressIndicator())],
+              error: (e, _) => [Text('$e')],
+              data: (list) => list.isEmpty
+                  ? [const _StarterPlansCard()]
+                  : [for (final p in list) _PlanCard(plan: p)],
+            ),
+            const SizedBox(height: 20),
+            Text('Tools', style: t.titleMedium),
+            const SizedBox(height: 8),
+            Card(
+              child: Column(children: [
+                ListTile(
+                  leading: const Icon(Icons.flag_outlined),
