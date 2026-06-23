@@ -58,3 +58,23 @@ class BodyScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 12),
             Row(children: [
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: () => context.push('/body/generate'),
+                  icon: const Icon(Icons.auto_awesome),
+                  label: const Text('Quick workout'),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () =>
+                      startWorkoutFlow(context, ref, name: _defaultName()),
+                  icon: const Icon(Icons.add),
+                  label: const Text('Empty workout'),
+                ),
+              ),
+            ]),
+            const SizedBox(height: 20),
+            Row(children: [
+              Expanded(child: Text('My plans', style: t.titleMedium)),
