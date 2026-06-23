@@ -98,3 +98,23 @@ class BodyScreen extends ConsumerWidget {
               child: Column(children: [
                 ListTile(
                   leading: const Icon(Icons.flag_outlined),
+                  title: const Text('Programs'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/body/programs'),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.menu_book_outlined),
+                  title: const Text('Exercise library'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/body/exercises'),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.history),
+                  title: const Text('Workout history'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/body/workouts'),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.calculate_outlined),
+                  title: const Text('Plate calculator'),
+                  trailing: const Icon(Icons.chevron_right),
