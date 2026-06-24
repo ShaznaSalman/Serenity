@@ -138,3 +138,23 @@ class BodyScreen extends ConsumerWidget {
     final name = TextEditingController();
     final ok = await showDialog<bool>(
       context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('New plan'),
+        content: TextField(
+          controller: name,
+          autofocus: true,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: const InputDecoration(hintText: 'e.g. Push day'),
+          onSubmitted: (_) => Navigator.pop(ctx, true),
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancel')),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Create')),
+        ],
+      ),
+    );
+    if (ok != true || name.text.trim().isEmpty) return;
