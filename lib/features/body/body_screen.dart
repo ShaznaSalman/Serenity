@@ -118,3 +118,23 @@ class BodyScreen extends ConsumerWidget {
                   leading: const Icon(Icons.calculate_outlined),
                   title: const Text('Plate calculator'),
                   trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/body/plates'),
+                ),
+              ]),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  static String _defaultName() {
+    final h = DateTime.now().hour;
+    final part = h < 12 ? 'Morning' : (h < 17 ? 'Afternoon' : 'Evening');
+    return '$part workout';
+  }
+
+  Future<void> _newPlan(BuildContext context, WidgetRef ref) async {
+    final name = TextEditingController();
+    final ok = await showDialog<bool>(
+      context: context,
