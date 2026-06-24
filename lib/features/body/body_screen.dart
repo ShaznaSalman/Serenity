@@ -178,3 +178,23 @@ class _ProgramCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final e = ref.watch(activeEnrollmentProvider).value;
+    final p = e == null ? null : programByKey(e.programKey);
+    if (e == null || p == null) {
+      return Card(
+        child: ListTile(
+          leading: const Icon(Icons.flag_outlined),
+          title: const Text('Follow a program'),
+          subtitle: const Text('Multi-week plans that set your weights'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => context.push('/body/programs'),
+        ),
+      );
+    }
+    return Card(
+      child: ListTile(
+        leading: const Icon(Icons.flag),
+        title: Text(p.name),
+        subtitle: Text('Next: ${sessionLabel(p, e.week, e.day)}'),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.push('/body/programs/${p.key}'),
+      ),
