@@ -158,3 +158,23 @@ class BodyScreen extends ConsumerWidget {
       ),
     );
     if (ok != true || name.text.trim().isEmpty) return;
+    final count = ref.read(workoutTemplatesProvider).value?.length ?? 0;
+    final id = await ref.read(databaseProvider).createWorkoutTemplate(
+          WorkoutTemplatesCompanion.insert(
+            name: name.text.trim(),
+            colorValue: routineColors[count % routineColors.length],
+            createdAt: DateTime.now(),
+          ),
+          const [],
+        );
+    if (context.mounted) context.push('/body/plans/$id');
+  }
+}
+
+/// The followed program's next session, or a way into programs.
+class _ProgramCard extends ConsumerWidget {
+  const _ProgramCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final e = ref.watch(activeEnrollmentProvider).value;
