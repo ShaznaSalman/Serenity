@@ -198,3 +198,23 @@ class _ProgramCard extends ConsumerWidget {
         trailing: const Icon(Icons.chevron_right),
         onTap: () => context.push('/body/programs/${p.key}'),
       ),
+    );
+  }
+}
+
+class _StarterPlansCard extends ConsumerWidget {
+  const _StarterPlansCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Start with your workout plan',
+                style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 4),
+            Text(
+              '${starterPlans.length} ready plans: '
