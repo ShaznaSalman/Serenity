@@ -238,3 +238,23 @@ class _StarterPlansCard extends ConsumerWidget {
   }
 }
 
+class _PlanCard extends ConsumerWidget {
+  const _PlanCard({required this.plan});
+  final WorkoutTemplate plan;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final slots = ref.watch(templateExercisesProvider(plan.id)).value ?? const [];
+    final color = Color(plan.colorValue);
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      child: InkWell(
+        onTap: () => context.push('/body/plans/${plan.id}'),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+          child: Row(children: [
+            Container(
+              width: 6,
+              height: 44,
+              decoration: BoxDecoration(
+                  color: color, borderRadius: BorderRadius.circular(3)),
