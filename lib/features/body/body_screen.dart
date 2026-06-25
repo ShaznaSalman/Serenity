@@ -218,3 +218,23 @@ class _StarterPlansCard extends ConsumerWidget {
             const SizedBox(height: 4),
             Text(
               '${starterPlans.length} ready plans: '
+              '${starterPlans.map((p) => p.name).join(', ')}. '
+              'Edit them any time.',
+            ),
+            const SizedBox(height: 12),
+            FilledButton.tonal(
+              onPressed: () async {
+                final db = ref.read(databaseProvider);
+                for (final p in starterPlans) {
+                  await installPlan(db, p);
+                }
+              },
+              child: const Text('Add starter plans'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
