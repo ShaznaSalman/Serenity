@@ -258,3 +258,23 @@ class _PlanCard extends ConsumerWidget {
               height: 44,
               decoration: BoxDecoration(
                   color: color, borderRadius: BorderRadius.circular(3)),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(plan.name, style: Theme.of(context).textTheme.titleMedium),
+                  Text(
+                    slots.isEmpty
+                        ? 'No exercises yet'
+                        : slots.map((s) => s.$2.name).take(4).join(', ') +
+                            (slots.length > 4 ? ' +${slots.length - 4}' : ''),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+            IconButton.filledTonal(
