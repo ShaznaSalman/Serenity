@@ -278,3 +278,23 @@ class _PlanCard extends ConsumerWidget {
               ),
             ),
             IconButton.filledTonal(
+              tooltip: 'Start',
+              onPressed: slots.isEmpty
+                  ? null
+                  : () => startWorkoutFlow(context, ref,
+                      templateId: plan.id, name: plan.name),
+              icon: const Icon(Icons.play_arrow),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// Last 7 days at a glance.
+class _WeekCard extends ConsumerWidget {
+  const _WeekCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
