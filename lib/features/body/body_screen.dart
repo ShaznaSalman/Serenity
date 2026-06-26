@@ -298,3 +298,23 @@ class _WeekCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final sets = ref.watch(weekSetsProvider).value ?? const [];
+    final today = ref.watch(todayProvider);
+    final scheme = Theme.of(context).colorScheme;
+    final t = Theme.of(context).textTheme;
+
+    final days = [for (var i = 6; i >= 0; i--) today.subtract(Duration(days: i))];
+    final perDay = <DateTime, int>{};
+    final workoutIds = <int>{};
+    for (final (s, at) in sets) {
+      final d = DateTime(at.year, at.month, at.day);
+      perDay[d] = (perDay[d] ?? 0) + 1;
+      workoutIds.add(s.workoutId);
+    }
+    final volume = workoutVolume(sets.map((e) => e.$1));
+    final maxSets = perDay.values.fold(1, (a, b) => a > b ? a : b);
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
