@@ -338,3 +338,25 @@ class _WeekCard extends ConsumerWidget {
                           Container(
                             height: 6 + 30 * ((perDay[d] ?? 0) / maxSets),
                             margin: const EdgeInsets.symmetric(horizontal: 6),
+                            decoration: BoxDecoration(
+                              color: (perDay[d] ?? 0) > 0
+                                  ? scheme.primary
+                                  : scheme.surfaceContainerHighest,
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(DateFormat('E').format(d).substring(0, 1),
+                              style: t.labelSmall),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
