@@ -318,3 +318,23 @@ class _WeekCard extends ConsumerWidget {
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Last 7 days', style: t.titleMedium),
+            const SizedBox(height: 4),
+            Text('${workoutIds.length} workouts · ${sets.length} sets · '
+                '${formatWeight(volume)} kg'),
+            const SizedBox(height: 12),
+            SizedBox(
+              height: 56,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  for (final d in days)
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          Container(
+                            height: 6 + 30 * ((perDay[d] ?? 0) / maxSets),
+                            margin: const EdgeInsets.symmetric(horizontal: 6),
