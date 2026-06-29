@@ -18,3 +18,23 @@ const muscleLabels = <String, String>{
   'abs': 'Abs',
   'obliques': 'Obliques',
   'glutes': 'Glutes',
+  'quads': 'Quads',
+  'hamstrings': 'Hamstrings',
+  'adductors': 'Inner thighs',
+  'abductors': 'Outer thighs',
+  'calves': 'Calves',
+  'full_body': 'Full body',
+  'cardio': 'Cardio',
+  'mobility': 'Mobility',
+};
+
+const equipmentLabels = <String, String>{
+  'none': 'Bodyweight',
+  'dumbbell': 'Dumbbells',
+  'barbell': 'Barbell',
+  'kettlebell': 'Kettlebell',
+  'cable': 'Cable',
+  'machine': 'Machine',
+  'band': 'Resistance band',
+  'bench': 'Bench',
+  'pullup_bar': 'Pull-up bar',
