@@ -38,3 +38,23 @@ const equipmentLabels = <String, String>{
   'band': 'Resistance band',
   'bench': 'Bench',
   'pullup_bar': 'Pull-up bar',
+  'elliptical': 'Elliptical',
+  'treadmill': 'Treadmill',
+  'bike': 'Exercise bike',
+  'rope': 'Skipping rope',
+  'wall': 'Wall',
+  'block': 'Block / pillow',
+  'chair': 'Chair',
+  'step': 'Step',
+};
+
+/// What a set records.
+const kindLabels = <String, String>{
+  'weight_reps': 'Weight × reps',
+  'reps': 'Reps',
+  'time': 'Time',
+  'distance_time': 'Distance + time',
+};
+
+class ExerciseDef {
+  const ExerciseDef(
