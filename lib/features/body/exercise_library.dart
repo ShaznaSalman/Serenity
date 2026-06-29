@@ -58,3 +58,23 @@ const kindLabels = <String, String>{
 
 class ExerciseDef {
   const ExerciseDef(
+    this.key,
+    this.name,
+    this.primary,
+    this.equipment,
+    this.kind,
+    this.steps, {
+    this.secondary = const [],
+  });
+  final String key;
+  final String name;
+  final String primary;
+  final List<String> secondary;
+  final String equipment;
+  final String kind;
+  final List<String> steps;
+}
+
+const exerciseLibrary = <ExerciseDef>[
+  // ----------------------------------------------------------- Warm-up
+  ExerciseDef('march_in_place', 'March in Place', 'cardio', 'none', 'time', [
