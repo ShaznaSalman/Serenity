@@ -98,3 +98,23 @@ const exerciseLibrary = <ExerciseDef>[
     'Jump the feet wide while raising the arms overhead.',
     'Jump back to the start. For low impact, step out instead.',
   ], secondary: ['full_body']),
+  ExerciseDef('torso_twists', 'Torso Twists', 'obliques', 'none', 'reps', [
+    'Stand with feet shoulder-width apart, arms loosely bent.',
+    'Rotate your upper body to one side, then the other.',
+    'Let the hips stay mostly forward; move smoothly.',
+  ]),
+  ExerciseDef('lunge_with_reach', 'Lunge with Reach', 'quads', 'none', 'reps',
+      [
+    'Step forward into a lunge, lowering the back knee.',
+    'Reach both arms overhead as you lower.',
+    'Push back to standing and alternate legs.',
+  ], secondary: ['glutes', 'mobility']),
+
+  // ----------------------------------------------------------- Stretches
+  ExerciseDef('hamstring_stretch', 'Hamstring Stretch', 'hamstrings', 'none',
+      'time', [
+    'Extend one leg forward with the heel down and toes up.',
+    'Hinge at the hips with a flat back and reach toward the toes.',
+    'Hold, breathing slowly, then switch legs.',
+  ]),
+  ExerciseDef('quad_stretch', 'Standing Quad Stretch', 'quads', 'none', 'time',
