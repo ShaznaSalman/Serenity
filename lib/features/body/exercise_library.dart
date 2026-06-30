@@ -78,3 +78,23 @@ class ExerciseDef {
 const exerciseLibrary = <ExerciseDef>[
   // ----------------------------------------------------------- Warm-up
   ExerciseDef('march_in_place', 'March in Place', 'cardio', 'none', 'time', [
+    'Stand tall and lift one knee toward hip height.',
+    'Swing the opposite arm forward as the knee rises.',
+    'Alternate sides at a steady rhythm.',
+  ]),
+  ExerciseDef('arm_circles', 'Arm Circles', 'shoulders', 'none', 'reps', [
+    'Stretch your arms out to the sides at shoulder height.',
+    'Draw small circles, growing them gradually larger.',
+    'Reverse direction halfway through.',
+  ]),
+  ExerciseDef('leg_swings', 'Leg Swings (Front–Back)', 'mobility', 'wall',
+      'reps', [
+    'Hold a wall for balance and stand on one leg.',
+    'Swing the free leg forward and back in a controlled arc.',
+    'Keep your torso upright; switch legs after the set.',
+  ], secondary: ['hamstrings', 'glutes']),
+  ExerciseDef('jumping_jacks', 'Jumping Jacks', 'cardio', 'none', 'reps', [
+    'Start with feet together and arms by your sides.',
+    'Jump the feet wide while raising the arms overhead.',
+    'Jump back to the start. For low impact, step out instead.',
+  ], secondary: ['full_body']),
