@@ -118,3 +118,23 @@ const exerciseLibrary = <ExerciseDef>[
     'Hold, breathing slowly, then switch legs.',
   ]),
   ExerciseDef('quad_stretch', 'Standing Quad Stretch', 'quads', 'none', 'time',
+      [
+    'Stand on one leg, holding a wall if needed.',
+    'Bend the other knee and hold the ankle behind you.',
+    'Draw the heel toward your glutes with knees close together.',
+  ]),
+  ExerciseDef('calf_stretch', 'Calf Stretch', 'calves', 'wall', 'time', [
+    'Face a wall and step one foot back.',
+    'Keep the back leg straight and press the heel down.',
+    'Lean into the wall until you feel the calf stretch.',
+  ]),
+  ExerciseDef('chest_stretch', 'Doorway Chest Stretch', 'chest', 'wall',
+      'time', [
+    'Place a forearm on a wall or door frame at shoulder height.',
+    'Step slightly forward and turn your body away.',
+    'Hold the stretch across the front of the chest.',
+  ]),
+  ExerciseDef('shoulder_stretch', 'Cross-Body Shoulder Stretch', 'shoulders',
+      'none', 'time', [
+    'Bring one arm across your chest.',
+    'Use the other arm to draw it gently closer.',
