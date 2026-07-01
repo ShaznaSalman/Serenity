@@ -158,3 +158,23 @@ const exerciseLibrary = <ExerciseDef>[
     'Exhale, round the spine and tuck the chin (cat).',
   ], secondary: ['lower_back']),
   ExerciseDef('childs_pose', "Child's Pose", 'mobility', 'none', 'time', [
+    'Kneel and sit back toward your heels.',
+    'Stretch your arms forward and rest your forehead down.',
+    'Breathe slowly into your back.',
+  ], secondary: ['lower_back']),
+  ExerciseDef('standing_forward_fold', 'Standing Forward Fold', 'hamstrings',
+      'none', 'time', [
+    'Stand tall, then hinge at the hips.',
+    'Let your head and arms hang heavy.',
+    'Soften the knees if your lower back pulls.',
+  ], secondary: ['lower_back']),
+
+  // ---------------------------------------------------------------- Core
+  ExerciseDef('crunch', 'Crunches', 'abs', 'none', 'reps', [
+    'Lie on your back with knees bent and feet flat.',
+    'Exhale and curl your shoulders off the floor.',
+    'Inhale as you lower with control.',
+  ]),
+  ExerciseDef('machine_crunch', 'Machine Crunch', 'abs', 'machine',
+      'weight_reps', [
+    'Set the seat so the pads sit at chest height.',
