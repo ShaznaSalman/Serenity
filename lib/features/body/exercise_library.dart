@@ -178,3 +178,23 @@ const exerciseLibrary = <ExerciseDef>[
   ExerciseDef('machine_crunch', 'Machine Crunch', 'abs', 'machine',
       'weight_reps', [
     'Set the seat so the pads sit at chest height.',
+    'Exhale and curl your torso down against the resistance.',
+    'Inhale and return slowly without letting the stack rest.',
+  ]),
+  ExerciseDef('leg_raise', 'Lying Leg Raises', 'abs', 'none', 'reps', [
+    'Lie flat with hands under your hips.',
+    'Exhale and raise straight legs toward the ceiling.',
+    'Inhale and lower slowly, stopping before the floor.',
+  ]),
+  ExerciseDef('hanging_knee_raise', 'Hanging Knee Raise', 'abs', 'pullup_bar',
+      'reps', [
+    'Hang from a bar with straight arms.',
+    'Exhale and draw your knees toward your chest.',
+    'Lower with control; avoid swinging.',
+  ], secondary: ['forearms']),
+  ExerciseDef('mountain_climbers', 'Mountain Climbers', 'abs', 'none', 'reps',
+      [
+    'Start in a high plank, hands under shoulders.',
+    'Drive one knee toward your chest, then switch quickly.',
+    'Keep hips level and breathe rhythmically. One leg = one rep.',
+  ], secondary: ['cardio', 'shoulders']),
