@@ -138,3 +138,23 @@ const exerciseLibrary = <ExerciseDef>[
       'none', 'time', [
     'Bring one arm across your chest.',
     'Use the other arm to draw it gently closer.',
+    'Keep both shoulders relaxed and down.',
+  ]),
+  ExerciseDef('hip_flexor_stretch', 'Kneeling Hip Flexor Stretch', 'mobility',
+      'none', 'time', [
+    'Kneel on one knee with the other foot forward.',
+    'Tuck the pelvis slightly and shift forward.',
+    'Feel the stretch at the front of the back hip.',
+  ], secondary: ['quads']),
+  ExerciseDef('glute_stretch', 'Figure-Four Glute Stretch', 'glutes', 'none',
+      'time', [
+    'Lie on your back and cross one ankle over the other knee.',
+    'Pull the uncrossed leg toward your chest.',
+    'Keep your head and shoulders relaxed on the floor.',
+  ]),
+  ExerciseDef('cat_cow', 'Cat–Cow', 'mobility', 'none', 'reps', [
+    'Start on hands and knees.',
+    'Inhale, drop the belly and lift the head (cow).',
+    'Exhale, round the spine and tuck the chin (cat).',
+  ], secondary: ['lower_back']),
+  ExerciseDef('childs_pose', "Child's Pose", 'mobility', 'none', 'time', [
