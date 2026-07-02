@@ -258,3 +258,23 @@ const exerciseLibrary = <ExerciseDef>[
   ExerciseDef('goblet_squat', 'Goblet Squat', 'quads', 'dumbbell',
       'weight_reps', [
     'Hold a dumbbell vertically at your chest.',
+    'Squat down between your knees, chest up.',
+    'Drive up through your heels.',
+  ], secondary: ['glutes']),
+  ExerciseDef('barbell_squat', 'Barbell Back Squat', 'quads', 'barbell',
+      'weight_reps', [
+    'Rest the bar across your upper back and unrack it.',
+    'Brace, then bend at hips and knees to at least parallel.',
+    'Drive up, keeping your chest tall and knees tracking your toes.',
+  ], secondary: ['glutes', 'lower_back']),
+  ExerciseDef('front_squat', 'Front Squat', 'quads', 'barbell', 'weight_reps',
+      [
+    'Rest the bar on the front of your shoulders, elbows high.',
+    'Squat down with an upright torso.',
+    'Drive up without letting the elbows drop.',
+  ], secondary: ['glutes', 'abs']),
+  ExerciseDef('leg_press', 'Leg Press', 'quads', 'machine', 'weight_reps', [
+    'Sit with your back flat and feet shoulder-width on the platform.',
+    'Lower until your knees are about 90 degrees.',
+    'Press back up without locking the knees.',
+  ], secondary: ['glutes']),
