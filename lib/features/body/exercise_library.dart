@@ -198,3 +198,43 @@ const exerciseLibrary = <ExerciseDef>[
     'Drive one knee toward your chest, then switch quickly.',
     'Keep hips level and breathe rhythmically. One leg = one rep.',
   ], secondary: ['cardio', 'shoulders']),
+  ExerciseDef('russian_twist', 'Russian Twists', 'obliques', 'none', 'reps', [
+    'Sit with knees bent and lean back slightly.',
+    'Exhale and rotate your torso to one side, then the other.',
+    'Hold a weight to make it harder.',
+  ], secondary: ['abs']),
+  ExerciseDef('plank', 'Plank', 'abs', 'none', 'time', [
+    'Rest on forearms and toes, elbows under shoulders.',
+    'Make a straight line from head to heels.',
+    'Brace your stomach and glutes; breathe steadily.',
+  ], secondary: ['shoulders']),
+  ExerciseDef('side_plank', 'Side Plank', 'obliques', 'none', 'time', [
+    'Lie on your side, propped on one forearm.',
+    'Lift your hips so your body forms a straight line.',
+    'Hold, then switch sides.',
+  ], secondary: ['abs', 'shoulders']),
+  ExerciseDef('bicycle_crunch', 'Bicycle Crunch', 'obliques', 'none', 'reps',
+      [
+    'Lie back with hands lightly behind your head.',
+    'Bring one elbow toward the opposite knee as the other leg extends.',
+    'Alternate sides in a slow pedalling motion.',
+  ], secondary: ['abs']),
+  ExerciseDef('dead_bug', 'Dead Bug', 'abs', 'none', 'reps', [
+    'Lie on your back, arms up, knees bent over hips.',
+    'Lower one arm and the opposite leg toward the floor.',
+    'Keep the lower back pressed down; return and switch.',
+  ]),
+  ExerciseDef('bird_dog', 'Bird Dog', 'lower_back', 'none', 'reps', [
+    'Start on hands and knees.',
+    'Reach one arm forward and the opposite leg back.',
+    'Pause without tilting the hips, then switch.',
+  ], secondary: ['glutes', 'abs']),
+  ExerciseDef('standing_oblique_crunch', 'Standing Oblique Crunch',
+      'obliques', 'none', 'reps', [
+    'Stand with hands behind your head.',
+    'Lift one knee to the side and bring the same elbow down to meet it.',
+    'Alternate sides.',
+  ]),
+  ExerciseDef('standing_knee_raise', 'Standing Knee Raise', 'abs', 'none',
+      'reps', [
+    'Stand tall with your core tight.',
