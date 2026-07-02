@@ -278,3 +278,23 @@ const exerciseLibrary = <ExerciseDef>[
     'Lower until your knees are about 90 degrees.',
     'Press back up without locking the knees.',
   ], secondary: ['glutes']),
+  ExerciseDef('leg_extension', 'Leg Extension', 'quads', 'machine',
+      'weight_reps', [
+    'Sit with the pad on your lower shins.',
+    'Straighten your legs, squeezing the thighs.',
+    'Lower slowly.',
+  ]),
+  ExerciseDef('lying_leg_curl', 'Lying Leg Curl', 'hamstrings', 'machine',
+      'weight_reps', [
+    'Lie face down with the pad above your heels.',
+    'Curl your heels toward your glutes.',
+    'Lower with control.',
+  ]),
+  ExerciseDef('romanian_deadlift', 'Romanian Deadlift', 'hamstrings',
+      'barbell', 'weight_reps', [
+    'Hold the bar at your hips, knees soft.',
+    'Push your hips back and slide the bar down your thighs.',
+    'Stop when you feel the hamstrings stretch, then stand up.',
+  ], secondary: ['glutes', 'lower_back']),
+  ExerciseDef('dumbbell_rdl', 'Dumbbell Romanian Deadlift', 'hamstrings',
+      'dumbbell', 'weight_reps', [
