@@ -298,3 +298,23 @@ const exerciseLibrary = <ExerciseDef>[
   ], secondary: ['glutes', 'lower_back']),
   ExerciseDef('dumbbell_rdl', 'Dumbbell Romanian Deadlift', 'hamstrings',
       'dumbbell', 'weight_reps', [
+    'Hold dumbbells in front of your thighs.',
+    'Hinge at the hips with a flat back, lowering the weights.',
+    'Squeeze your glutes to stand.',
+  ], secondary: ['glutes']),
+  ExerciseDef('deadlift', 'Deadlift', 'lower_back', 'barbell', 'weight_reps',
+      [
+    'Stand with the bar over mid-foot and grip just outside your knees.',
+    'Brace, flatten your back, and push the floor away.',
+    'Stand tall, then lower the bar along the same path.',
+  ], secondary: ['glutes', 'hamstrings', 'traps']),
+  ExerciseDef('walking_lunge', 'Walking Lunges', 'quads', 'none', 'reps', [
+    'Step forward and lower until both knees are about 90 degrees.',
+    'Push through the front heel and step into the next lunge.',
+    'Keep your torso upright.',
+  ], secondary: ['glutes']),
+  ExerciseDef('dumbbell_lunge', 'Dumbbell Lunges', 'quads', 'dumbbell',
+      'weight_reps', [
+    'Hold dumbbells at your sides.',
+    'Step forward into a lunge, then push back to standing.',
+    'Alternate legs.',
