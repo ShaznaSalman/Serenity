@@ -238,3 +238,23 @@ const exerciseLibrary = <ExerciseDef>[
   ExerciseDef('standing_knee_raise', 'Standing Knee Raise', 'abs', 'none',
       'reps', [
     'Stand tall with your core tight.',
+    'Lift one knee toward your chest, then lower.',
+    'Alternate legs at a steady pace.',
+  ]),
+  ExerciseDef('toe_touches', 'Standing Toe Touches', 'hamstrings', 'none',
+      'reps', [
+    'Stand tall, then hinge at the hips.',
+    'Reach your hands toward your toes.',
+    'Rise back up, squeezing your glutes at the top.',
+  ], secondary: ['abs']),
+
+  // ----------------------------------------------------------- Lower body
+  ExerciseDef('bodyweight_squat', 'Bodyweight Squat', 'quads', 'none', 'reps',
+      [
+    'Stand with feet shoulder-width apart.',
+    'Inhale and sit your hips back and down.',
+    'Exhale and drive through your heels to stand.',
+  ], secondary: ['glutes']),
+  ExerciseDef('goblet_squat', 'Goblet Squat', 'quads', 'dumbbell',
+      'weight_reps', [
+    'Hold a dumbbell vertically at your chest.',
