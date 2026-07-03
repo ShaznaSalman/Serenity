@@ -338,3 +338,23 @@ const exerciseLibrary = <ExerciseDef>[
   ExerciseDef('hip_thrust', 'Barbell Hip Thrust', 'glutes', 'barbell',
       'weight_reps', [
     'Sit with your upper back against a bench and the bar over your hips.',
+    'Drive your hips up until your body is flat from shoulders to knees.',
+    'Pause and squeeze, then lower.',
+  ], secondary: ['hamstrings']),
+  ExerciseDef('side_leg_raise', 'Side-Lying Leg Raise', 'abductors', 'none',
+      'reps', [
+    'Lie on your side with legs stacked.',
+    'Exhale and lift the top leg, toes facing forward.',
+    'Inhale and lower slowly.',
+  ], secondary: ['glutes']),
+  ExerciseDef('glute_kickback', 'Standing Glute Kickback', 'glutes', 'none',
+      'reps', [
+    'Stand holding a wall or chair.',
+    'Kick one leg straight back, squeezing the glute.',
+    'Return without arching your back.',
+  ]),
+  ExerciseDef('thigh_squeeze', 'Thigh Squeeze', 'adductors', 'block', 'time', [
+    'Sit or lie with a block or pillow between your knees.',
+    'Exhale and squeeze your knees together.',
+    'Hold the squeeze, breathing steadily.',
+  ]),
