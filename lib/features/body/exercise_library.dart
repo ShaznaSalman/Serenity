@@ -318,3 +318,23 @@ const exerciseLibrary = <ExerciseDef>[
     'Hold dumbbells at your sides.',
     'Step forward into a lunge, then push back to standing.',
     'Alternate legs.',
+  ], secondary: ['glutes']),
+  ExerciseDef('bulgarian_split_squat', 'Bulgarian Split Squat', 'quads',
+      'bench', 'weight_reps', [
+    'Rest the top of your back foot on a bench.',
+    'Lower straight down on the front leg.',
+    'Drive up through the front heel.',
+  ], secondary: ['glutes']),
+  ExerciseDef('step_up', 'Step-Ups', 'quads', 'step', 'reps', [
+    'Place one foot fully on a step or sturdy box.',
+    'Exhale and drive up until standing on the step.',
+    'Inhale and step down with control.',
+  ], secondary: ['glutes']),
+  ExerciseDef('glute_bridge', 'Glute Bridge', 'glutes', 'none', 'reps', [
+    'Lie on your back, knees bent, feet flat.',
+    'Exhale and lift your hips, squeezing your glutes.',
+    'Inhale and lower slowly.',
+  ], secondary: ['hamstrings']),
+  ExerciseDef('hip_thrust', 'Barbell Hip Thrust', 'glutes', 'barbell',
+      'weight_reps', [
+    'Sit with your upper back against a bench and the bar over your hips.',
