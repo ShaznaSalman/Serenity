@@ -358,3 +358,23 @@ const exerciseLibrary = <ExerciseDef>[
     'Exhale and squeeze your knees together.',
     'Hold the squeeze, breathing steadily.',
   ]),
+  ExerciseDef('hip_abduction_machine', 'Hip Abduction Machine', 'abductors',
+      'machine', 'weight_reps', [
+    'Sit with the pads against the outside of your knees.',
+    'Push your knees outward.',
+    'Return slowly.',
+  ], secondary: ['glutes']),
+  ExerciseDef('hip_adduction_machine', 'Hip Adduction Machine', 'adductors',
+      'machine', 'weight_reps', [
+    'Sit with the pads against the inside of your knees.',
+    'Squeeze your legs together.',
+    'Open slowly.',
+  ]),
+  ExerciseDef('calf_raise', 'Standing Calf Raise', 'calves', 'none', 'reps', [
+    'Stand on the balls of your feet, holding a wall for balance.',
+    'Rise as high as you can.',
+    'Lower your heels slowly.',
+  ]),
+  ExerciseDef('seated_calf_raise', 'Seated Calf Raise', 'calves', 'machine',
+      'weight_reps', [
+    'Sit with the pad on your lower thighs.',
