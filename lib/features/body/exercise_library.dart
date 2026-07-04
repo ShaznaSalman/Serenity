@@ -378,3 +378,23 @@ const exerciseLibrary = <ExerciseDef>[
   ExerciseDef('seated_calf_raise', 'Seated Calf Raise', 'calves', 'machine',
       'weight_reps', [
     'Sit with the pad on your lower thighs.',
+    'Raise your heels as high as possible.',
+    'Lower slowly into a stretch.',
+  ]),
+  ExerciseDef('mini_squat_squeeze', 'Glute Squeeze + Mini Squat', 'glutes',
+      'none', 'reps', [
+    'Stand with feet hip-width apart.',
+    'Dip into a small squat.',
+    'Stand and squeeze your glutes hard at the top.',
+  ], secondary: ['quads']),
+  ExerciseDef('kettlebell_swing', 'Kettlebell Swing', 'glutes', 'kettlebell',
+      'weight_reps', [
+    'Hinge and hike the kettlebell back between your legs.',
+    'Snap your hips forward to swing it to chest height.',
+    'Let it fall back into the next hinge.',
+  ], secondary: ['hamstrings', 'full_body']),
+
+  // ----------------------------------------------------------- Upper body
+  ExerciseDef('push_up', 'Push-Ups', 'chest', 'none', 'reps', [
+    'Start in a high plank, hands slightly wider than shoulders.',
+    'Inhale and lower your chest toward the floor.',
