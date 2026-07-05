@@ -458,3 +458,23 @@ const exerciseLibrary = <ExerciseDef>[
     'Pull the bar to your upper chest, elbows down and back.',
     'Let it rise slowly.',
   ], secondary: ['biceps']),
+  ExerciseDef('seated_cable_row', 'Seated Cable Row', 'upper_back', 'cable',
+      'weight_reps', [
+    'Sit tall with feet on the platform.',
+    'Pull the handle to your stomach, squeezing your shoulder blades.',
+    'Extend your arms slowly.',
+  ], secondary: ['lats', 'biceps']),
+  ExerciseDef('band_row', 'Resistance Band Row', 'upper_back', 'band',
+      'reps', [
+    'Anchor the band at chest height or loop it around your feet.',
+    'Exhale and pull your elbows back.',
+    'Inhale and release slowly.',
+  ], secondary: ['lats', 'biceps']),
+  ExerciseDef('dumbbell_row', 'One-Arm Dumbbell Row', 'lats', 'dumbbell',
+      'weight_reps', [
+    'Support one knee and hand on a bench.',
+    'Row the dumbbell toward your hip.',
+    'Lower until your arm is straight.',
+  ], secondary: ['upper_back', 'biceps']),
+  ExerciseDef('barbell_row', 'Bent-Over Barbell Row', 'upper_back', 'barbell',
+      'weight_reps', [
