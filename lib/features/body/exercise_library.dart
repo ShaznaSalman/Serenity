@@ -438,3 +438,23 @@ const exerciseLibrary = <ExerciseDef>[
   ExerciseDef('chest_fly', 'Dumbbell Chest Fly', 'chest', 'dumbbell',
       'weight_reps', [
     'Lie on a bench with dumbbells above your chest, elbows soft.',
+    'Open your arms in a wide arc.',
+    'Bring them back together as if hugging a tree.',
+  ]),
+  ExerciseDef('cable_crossover', 'Cable Crossover', 'chest', 'cable',
+      'weight_reps', [
+    'Stand between two high pulleys with a handle in each hand.',
+    'Bring your hands down and together in front of you.',
+    'Return slowly with soft elbows.',
+  ]),
+  ExerciseDef('pull_up', 'Pull-Ups', 'lats', 'pullup_bar', 'reps', [
+    'Hang with hands slightly wider than shoulders.',
+    'Pull your chest toward the bar.',
+    'Lower to straight arms with control.',
+  ], secondary: ['biceps', 'upper_back']),
+  ExerciseDef('lat_pulldown', 'Lat Pulldown', 'lats', 'cable', 'weight_reps',
+      [
+    'Grip the bar wide and sit with thighs secured.',
+    'Pull the bar to your upper chest, elbows down and back.',
+    'Let it rise slowly.',
+  ], secondary: ['biceps']),
