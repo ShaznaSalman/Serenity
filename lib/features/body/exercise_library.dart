@@ -398,3 +398,23 @@ const exerciseLibrary = <ExerciseDef>[
   ExerciseDef('push_up', 'Push-Ups', 'chest', 'none', 'reps', [
     'Start in a high plank, hands slightly wider than shoulders.',
     'Inhale and lower your chest toward the floor.',
+    'Exhale and push back up, body in a straight line.',
+  ], secondary: ['triceps', 'shoulders']),
+  ExerciseDef('knee_push_up', 'Modified (Knee) Push-Ups', 'chest', 'none',
+      'reps', [
+    'Start on hands and knees, hands under shoulders.',
+    'Inhale and lower your chest.',
+    'Exhale and push back up.',
+  ], secondary: ['triceps', 'shoulders']),
+  ExerciseDef('wall_push_up', 'Wall Push-Ups', 'chest', 'wall', 'reps', [
+    'Place hands on a wall at shoulder height.',
+    'Bend your elbows to bring your chest toward the wall.',
+    'Push back to straight arms.',
+  ], secondary: ['triceps']),
+  ExerciseDef('bench_press', 'Barbell Bench Press', 'chest', 'barbell',
+      'weight_reps', [
+    'Lie on the bench, eyes under the bar, feet planted.',
+    'Lower the bar to your mid-chest.',
+    'Press up and slightly back.',
+  ], secondary: ['triceps', 'shoulders']),
+  ExerciseDef('dumbbell_bench_press', 'Dumbbell Bench Press', 'chest',
