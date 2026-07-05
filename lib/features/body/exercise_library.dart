@@ -478,3 +478,23 @@ const exerciseLibrary = <ExerciseDef>[
   ], secondary: ['upper_back', 'biceps']),
   ExerciseDef('barbell_row', 'Bent-Over Barbell Row', 'upper_back', 'barbell',
       'weight_reps', [
+    'Hinge forward with a flat back, bar hanging at your knees.',
+    'Row the bar to your lower ribs.',
+    'Lower with control.',
+  ], secondary: ['lats', 'biceps', 'lower_back']),
+  ExerciseDef('face_pull', 'Face Pull', 'rear_delts', 'cable', 'weight_reps', [
+    'Set a rope at face height.',
+    'Pull toward your face, hands finishing beside your ears.',
+    'Return slowly.',
+  ], secondary: ['upper_back']),
+  ExerciseDef('band_pull_apart', 'Band Pull-Apart', 'rear_delts', 'band',
+      'reps', [
+    'Hold a band in front of you at shoulder height.',
+    'Pull it apart until it touches your chest.',
+    'Return slowly.',
+  ], secondary: ['upper_back']),
+  ExerciseDef('back_extension', 'Back Extension', 'lower_back', 'machine',
+      'reps', [
+    'Set up on a hyperextension bench with hips on the pad.',
+    'Lower your torso, then raise it to a straight line.',
+    'Avoid over-arching at the top.',
