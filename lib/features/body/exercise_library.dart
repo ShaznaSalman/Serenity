@@ -418,3 +418,23 @@ const exerciseLibrary = <ExerciseDef>[
     'Press up and slightly back.',
   ], secondary: ['triceps', 'shoulders']),
   ExerciseDef('dumbbell_bench_press', 'Dumbbell Bench Press', 'chest',
+      'dumbbell', 'weight_reps', [
+    'Lie on a bench holding dumbbells over your chest.',
+    'Lower them to the sides of your chest.',
+    'Press back up.',
+  ], secondary: ['triceps', 'shoulders']),
+  ExerciseDef('incline_dumbbell_press', 'Incline Dumbbell Press', 'chest',
+      'dumbbell', 'weight_reps', [
+    'Set the bench to about 30 degrees.',
+    'Lower the dumbbells to your upper chest.',
+    'Press up over your shoulders.',
+  ], secondary: ['shoulders', 'triceps']),
+  ExerciseDef('chest_press_machine', 'Chest Press Machine', 'chest', 'machine',
+      'weight_reps', [
+    'Adjust the seat so the handles are at mid-chest.',
+    'Press forward until your arms are nearly straight.',
+    'Return slowly.',
+  ], secondary: ['triceps']),
+  ExerciseDef('chest_fly', 'Dumbbell Chest Fly', 'chest', 'dumbbell',
+      'weight_reps', [
+    'Lie on a bench with dumbbells above your chest, elbows soft.',
