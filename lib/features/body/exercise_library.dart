@@ -518,3 +518,23 @@ const exerciseLibrary = <ExerciseDef>[
     'Lower slowly.',
   ], secondary: ['triceps']),
   ExerciseDef('lateral_raise', 'Lateral Raise', 'shoulders', 'dumbbell',
+      'weight_reps', [
+    'Hold dumbbells at your sides.',
+    'Raise them out to shoulder height, elbows soft.',
+    'Lower slowly.',
+  ]),
+  ExerciseDef('front_raise', 'Front Raise', 'shoulders', 'dumbbell',
+      'weight_reps', [
+    'Hold dumbbells in front of your thighs.',
+    'Raise them forward to shoulder height.',
+    'Lower slowly.',
+  ]),
+  ExerciseDef('rear_delt_fly', 'Rear Delt Fly', 'rear_delts', 'dumbbell',
+      'weight_reps', [
+    'Hinge forward with dumbbells hanging below you.',
+    'Raise them out to the sides, squeezing your upper back.',
+    'Lower slowly.',
+  ], secondary: ['upper_back']),
+  ExerciseDef('arm_raises', 'Overhead Arm Raises', 'shoulders', 'none', 'reps',
+      [
+    'Stand tall with arms by your sides.',
