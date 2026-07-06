@@ -498,3 +498,23 @@ const exerciseLibrary = <ExerciseDef>[
     'Set up on a hyperextension bench with hips on the pad.',
     'Lower your torso, then raise it to a straight line.',
     'Avoid over-arching at the top.',
+  ], secondary: ['glutes', 'hamstrings']),
+  ExerciseDef('shoulder_press_db', 'Dumbbell Shoulder Press', 'shoulders',
+      'dumbbell', 'weight_reps', [
+    'Hold dumbbells at shoulder height, palms forward.',
+    'Exhale and press them overhead.',
+    'Inhale and lower to your shoulders.',
+  ], secondary: ['triceps']),
+  ExerciseDef('overhead_press', 'Barbell Overhead Press', 'shoulders',
+      'barbell', 'weight_reps', [
+    'Hold the bar at your collarbones.',
+    'Brace and press it straight overhead.',
+    'Lower back to your collarbones.',
+  ], secondary: ['triceps', 'abs']),
+  ExerciseDef('shoulder_press_machine', 'Shoulder Press Machine', 'shoulders',
+      'machine', 'weight_reps', [
+    'Sit with handles at shoulder height.',
+    'Press up until arms are nearly straight.',
+    'Lower slowly.',
+  ], secondary: ['triceps']),
+  ExerciseDef('lateral_raise', 'Lateral Raise', 'shoulders', 'dumbbell',
