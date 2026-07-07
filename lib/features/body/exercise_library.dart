@@ -558,3 +558,23 @@ const exerciseLibrary = <ExerciseDef>[
     'Curl them up without rotating your wrists.',
     'Lower slowly.',
   ], secondary: ['forearms']),
+  ExerciseDef('barbell_curl', 'Barbell Curl', 'biceps', 'barbell',
+      'weight_reps', [
+    'Hold the bar at your thighs, palms forward.',
+    'Curl it to your shoulders, elbows at your sides.',
+    'Lower slowly.',
+  ], secondary: ['forearms']),
+  ExerciseDef('band_curl', 'Resistance Band Curl', 'biceps', 'band', 'reps', [
+    'Stand on the band holding an end in each hand.',
+    'Curl your hands toward your shoulders.',
+    'Lower slowly.',
+  ]),
+  ExerciseDef('tricep_dip', 'Chair Tricep Dips', 'triceps', 'chair', 'reps', [
+    'Sit on the edge of a sturdy chair, hands beside your hips.',
+    'Slide off and bend your elbows to lower your body.',
+    'Exhale and push back up.',
+  ], secondary: ['chest', 'shoulders']),
+  ExerciseDef('tricep_pushdown', 'Cable Tricep Pushdown', 'triceps', 'cable',
+      'weight_reps', [
+    'Hold a bar or rope at a high pulley, elbows at your sides.',
+    'Push down until your arms are straight.',
