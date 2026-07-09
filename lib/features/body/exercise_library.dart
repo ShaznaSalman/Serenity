@@ -598,3 +598,23 @@ const exerciseLibrary = <ExerciseDef>[
     'Roll your shoulders forward in slow circles.',
     'Reverse direction.',
   ], secondary: ['mobility']),
+
+  // ---------------------------------------------------------------- Cardio
+  ExerciseDef('elliptical', 'Elliptical', 'cardio', 'elliptical',
+      'distance_time', [
+    'Step on and start at an easy pace.',
+    'Use the handles to involve your arms.',
+    'Adjust resistance for intervals.',
+  ], secondary: ['full_body']),
+  ExerciseDef('treadmill', 'Treadmill', 'cardio', 'treadmill',
+      'distance_time', [
+    'Start walking slowly to warm up.',
+    'Increase to your target pace or incline.',
+    'Finish with a few easy minutes.',
+  ]),
+  ExerciseDef('stationary_bike', 'Exercise Bike', 'cardio', 'bike',
+      'distance_time', [
+    'Set the seat so your knee is slightly bent at the bottom.',
+    'Pedal at a steady rhythm.',
+    'Raise resistance for harder intervals.',
+  ]),
