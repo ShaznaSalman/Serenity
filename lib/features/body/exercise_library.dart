@@ -618,3 +618,24 @@ const exerciseLibrary = <ExerciseDef>[
     'Pedal at a steady rhythm.',
     'Raise resistance for harder intervals.',
   ]),
+  ExerciseDef('brisk_walk', 'Brisk Walk', 'cardio', 'none', 'distance_time', [
+    'Walk at a pace where talking takes some effort.',
+    'Swing your arms naturally.',
+    'Keep your posture tall.',
+  ]),
+  ExerciseDef('skipping', 'Skipping', 'cardio', 'rope', 'time', [
+    'Turn the rope with your wrists, not your arms.',
+    'Land softly on the balls of your feet.',
+    'Keep your core engaged and breathe steadily.',
+  ], secondary: ['calves']),
+  ExerciseDef('high_knees', 'High Knees', 'cardio', 'none', 'time', [
+    'Run in place, driving your knees to hip height.',
+    'Pump your arms.',
+    'Stay light on your feet.',
+  ]),
+  ExerciseDef('burpee', 'Burpees', 'full_body', 'none', 'reps', [
+    'Squat and place your hands on the floor.',
+    'Jump your feet back to a plank, then forward again.',
+    'Stand and jump with arms overhead.',
+  ], secondary: ['cardio']),
+];
