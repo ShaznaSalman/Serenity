@@ -18,3 +18,23 @@ Future<Exercise?> pickExercise(BuildContext context) {
     builder: (_) => const ExerciseLibraryScreen(picking: true),
   ));
 }
+
+class ExerciseLibraryScreen extends ConsumerStatefulWidget {
+  const ExerciseLibraryScreen({super.key, this.picking = false});
+  final bool picking;
+
+  @override
+  ConsumerState<ExerciseLibraryScreen> createState() =>
+      _ExerciseLibraryScreenState();
+}
+
+class _ExerciseLibraryScreenState extends ConsumerState<ExerciseLibraryScreen> {
+  String _query = '';
+  String? _muscle;
+  String? _equipment;
+
+  @override
+  Widget build(BuildContext context) {
+    final all = ref.watch(exercisesProvider).value ?? const <Exercise>[];
+    final q = _query.toLowerCase();
+    final list = all.where((e) {
