@@ -38,3 +38,23 @@ class _ExerciseLibraryScreenState extends ConsumerState<ExerciseLibraryScreen> {
     final all = ref.watch(exercisesProvider).value ?? const <Exercise>[];
     final q = _query.toLowerCase();
     final list = all.where((e) {
+      if (q.isNotEmpty && !e.name.toLowerCase().contains(q)) return false;
+      if (_muscle != null &&
+          e.primaryMuscle != _muscle &&
+          !e.secondaryMuscles.split(',').contains(_muscle)) {
+        return false;
+      }
+      if (_equipment != null && e.equipment != _equipment) return false;
+      return true;
+    }).toList();
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(widget.picking ? 'Choose exercise' : 'Exercises'),
+        actions: [
+          TextButton.icon(
+            onPressed: () async {
+              final ex = await _createExercise(context, ref);
+              if (ex != null && widget.picking && context.mounted) {
+                Navigator.pop(context, ex);
+              }
