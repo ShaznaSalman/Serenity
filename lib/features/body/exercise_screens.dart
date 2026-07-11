@@ -58,3 +58,23 @@ class _ExerciseLibraryScreenState extends ConsumerState<ExerciseLibraryScreen> {
               if (ex != null && widget.picking && context.mounted) {
                 Navigator.pop(context, ex);
               }
+            },
+            icon: const Icon(Icons.add),
+            label: const Text('New'),
+          ),
+        ],
+      ),
+      body: Column(children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+          child: TextField(
+            autofocus: widget.picking,
+            decoration: const InputDecoration(
+                prefixIcon: Icon(Icons.search), hintText: 'Search exercises'),
+            onChanged: (v) => setState(() => _query = v.trim()),
+          ),
+        ),
+        SizedBox(
+          height: 48,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
