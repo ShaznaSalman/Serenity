@@ -98,3 +98,23 @@ class _ExerciseLibraryScreenState extends ConsumerState<ExerciseLibraryScreen> {
             ],
           ),
         ),
+        Expanded(
+          child: list.isEmpty
+              ? const Center(child: Text('No exercises match.'))
+              : ListView.builder(
+                  itemCount: list.length,
+                  itemBuilder: (_, i) {
+                    final e = list[i];
+                    return ListTile(
+                      leading: MotionThumb(e.key, muscle: e.primaryMuscle),
+                      title: Text(e.name),
+                      subtitle: Text([
+                        muscleLabels[e.primaryMuscle] ?? e.primaryMuscle,
+                        equipmentLabels[e.equipment] ?? e.equipment,
+                        if (!e.builtin) 'Custom',
+                      ].join(' · ')),
+                      trailing: widget.picking
+                          ? IconButton(
+                              tooltip: 'About this exercise',
+                              icon: const Icon(Icons.info_outline),
+                              onPressed: () => Navigator.of(context).push(
