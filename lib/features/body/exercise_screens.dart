@@ -118,3 +118,23 @@ class _ExerciseLibraryScreenState extends ConsumerState<ExerciseLibraryScreen> {
                               tooltip: 'About this exercise',
                               icon: const Icon(Icons.info_outline),
                               onPressed: () => Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                      builder: (_) =>
+                                          ExerciseDetailScreen(id: e.id))),
+                            )
+                          : const Icon(Icons.chevron_right),
+                      onTap: () => widget.picking
+                          ? Navigator.pop(context, e)
+                          : Navigator.of(context).push(MaterialPageRoute(
+                              builder: (_) => ExerciseDetailScreen(id: e.id))),
+                    );
+                  },
+                ),
+        ),
+      ]),
+    );
+  }
+}
+
+class _FilterMenu extends StatelessWidget {
+  const _FilterMenu({
