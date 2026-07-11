@@ -78,3 +78,23 @@ class _ExerciseLibraryScreenState extends ConsumerState<ExerciseLibraryScreen> {
           height: 48,
           child: ListView(
             scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            children: [
+              _FilterMenu(
+                label: _muscle == null ? 'Muscle' : muscleLabels[_muscle]!,
+                active: _muscle != null,
+                options: muscleLabels,
+                onSelected: (v) => setState(() => _muscle = v),
+              ),
+              const SizedBox(width: 8),
+              _FilterMenu(
+                label: _equipment == null
+                    ? 'Equipment'
+                    : equipmentLabels[_equipment]!,
+                active: _equipment != null,
+                options: equipmentLabels,
+                onSelected: (v) => setState(() => _equipment = v),
+              ),
+            ],
+          ),
+        ),
