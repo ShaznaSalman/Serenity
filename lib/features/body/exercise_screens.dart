@@ -138,3 +138,43 @@ class _ExerciseLibraryScreenState extends ConsumerState<ExerciseLibraryScreen> {
 
 class _FilterMenu extends StatelessWidget {
   const _FilterMenu({
+    required this.label,
+    required this.active,
+    required this.options,
+    required this.onSelected,
+  });
+  final String label;
+  final bool active;
+  final Map<String, String> options;
+  final ValueChanged<String?> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return MenuAnchor(
+      menuChildren: [
+        MenuItemButton(onPressed: () => onSelected(null), child: const Text('Any')),
+        for (final e in options.entries)
+          MenuItemButton(onPressed: () => onSelected(e.key), child: Text(e.value)),
+      ],
+      builder: (context, controller, _) => FilterChip(
+        label: Text(label),
+        selected: active,
+        onSelected: (_) =>
+            controller.isOpen ? controller.close() : controller.open(),
+      ),
+    );
+  }
+}
+
+Future<Exercise?> _createExercise(BuildContext context, WidgetRef ref) async {
+  final name = TextEditingController();
+  var muscle = 'chest';
+  var equipment = 'none';
+  var kind = 'weight_reps';
+  final ok = await showModalBottomSheet<bool>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, setSheet) => Padding(
+        padding: EdgeInsets.fromLTRB(
