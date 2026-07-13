@@ -178,3 +178,23 @@ Future<Exercise?> _createExercise(BuildContext context, WidgetRef ref) async {
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, setSheet) => Padding(
         padding: EdgeInsets.fromLTRB(
+            16, 0, 16, 16 + MediaQuery.of(ctx).viewInsets.bottom),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text('New exercise', style: Theme.of(ctx).textTheme.titleLarge),
+            const SizedBox(height: 16),
+            TextField(
+              controller: name,
+              autofocus: true,
+              textCapitalization: TextCapitalization.words,
+              decoration: const InputDecoration(labelText: 'Name'),
+            ),
+            const SizedBox(height: 12),
+            DropdownButtonFormField<String>(
+              initialValue: muscle,
+              decoration: const InputDecoration(labelText: 'Main muscle'),
+              items: [
+                for (final e in muscleLabels.entries)
+                  DropdownMenuItem(value: e.key, child: Text(e.value)),
