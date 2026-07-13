@@ -218,3 +218,23 @@ Future<Exercise?> _createExercise(BuildContext context, WidgetRef ref) async {
               items: [
                 for (final e in kindLabels.entries)
                   DropdownMenuItem(value: e.key, child: Text(e.value)),
+              ],
+              onChanged: (v) => setSheet(() => kind = v ?? kind),
+            ),
+            const SizedBox(height: 16),
+            FilledButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: const Text('Save')),
+          ],
+        ),
+      ),
+    ),
+  );
+  if (ok != true || name.text.trim().isEmpty) return null;
+  final db = ref.read(databaseProvider);
+  final id = await db.insertExercise(ExercisesCompanion.insert(
+    name: name.text.trim(),
+    primaryMuscle: muscle,
+    equipment: equipment,
+    kind: kind,
+    builtin: const Value(false),
