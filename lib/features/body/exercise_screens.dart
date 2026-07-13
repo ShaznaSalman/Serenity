@@ -238,3 +238,23 @@ Future<Exercise?> _createExercise(BuildContext context, WidgetRef ref) async {
     equipment: equipment,
     kind: kind,
     builtin: const Value(false),
+  ));
+  return db.watchExercise(id).first;
+}
+
+/// Instructions, records, progress chart and history for one exercise.
+class ExerciseDetailScreen extends ConsumerWidget {
+  const ExerciseDetailScreen({super.key, required this.id});
+  final int id;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final ex = ref.watch(exerciseProvider(id)).value;
+    final history = ref.watch(exerciseHistoryProvider(id)).value ?? const [];
+    final t = Theme.of(context).textTheme;
+    if (ex == null) return Scaffold(appBar: AppBar());
+
+    final bests = PersonalBests.of(history.map((h) => h.$1));
+    final secondary = ex.secondaryMuscles
+        .split(',')
+        .where((m) => m.isNotEmpty)
