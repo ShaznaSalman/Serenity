@@ -198,3 +198,23 @@ Future<Exercise?> _createExercise(BuildContext context, WidgetRef ref) async {
               items: [
                 for (final e in muscleLabels.entries)
                   DropdownMenuItem(value: e.key, child: Text(e.value)),
+              ],
+              onChanged: (v) => setSheet(() => muscle = v ?? muscle),
+            ),
+            const SizedBox(height: 12),
+            DropdownButtonFormField<String>(
+              initialValue: equipment,
+              decoration: const InputDecoration(labelText: 'Equipment'),
+              items: [
+                for (final e in equipmentLabels.entries)
+                  DropdownMenuItem(value: e.key, child: Text(e.value)),
+              ],
+              onChanged: (v) => setSheet(() => equipment = v ?? equipment),
+            ),
+            const SizedBox(height: 12),
+            DropdownButtonFormField<String>(
+              initialValue: kind,
+              decoration: const InputDecoration(labelText: 'Track'),
+              items: [
+                for (final e in kindLabels.entries)
+                  DropdownMenuItem(value: e.key, child: Text(e.value)),
