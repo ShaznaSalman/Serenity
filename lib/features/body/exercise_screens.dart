@@ -298,3 +298,23 @@ class ExerciseDetailScreen extends ConsumerWidget {
                   SizedBox(width: 24, child: Text('${i + 1}.', style: t.labelLarge)),
                   Expanded(child: Text(step)),
                 ]),
+              ),
+          ],
+          const SizedBox(height: 16),
+          Text('Records', style: t.titleMedium),
+          const SizedBox(height: 8),
+          if (history.isEmpty)
+            const Text('Log this exercise to start tracking records.')
+          else
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              if (bests.weight != null)
+                _Stat('Heaviest', '${formatWeight(bests.weight)} kg'),
+              if (bests.oneRepMax != null)
+                _Stat('Est. 1RM', '${formatWeight(bests.oneRepMax!.roundToDouble())} kg'),
+              if (bests.volume != null)
+                _Stat('Best set', '${formatWeight(bests.volume)} kg'),
+              if (bests.reps != null) _Stat('Most reps', '${bests.reps}'),
+              if (bests.seconds != null)
+                _Stat('Longest', formatSeconds(bests.seconds!)),
+            ]),
+          if (days.length >= 2) ...[
