@@ -278,3 +278,23 @@ class ExerciseDetailScreen extends ConsumerWidget {
               child: MotionView(ex.key, muscle: ex.primaryMuscle),
             ),
             const SizedBox(height: 12),
+          ],
+          Wrap(spacing: 8, runSpacing: 4, children: [
+            Chip(label: Text(muscleLabels[ex.primaryMuscle] ?? ex.primaryMuscle)),
+            for (final m in secondary)
+              Chip(label: Text(m), visualDensity: VisualDensity.compact),
+            Chip(
+                avatar: const Icon(Icons.fitness_center, size: 16),
+                label: Text(equipmentLabels[ex.equipment] ?? ex.equipment)),
+          ]),
+          if (ex.instructions.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text('How to', style: t.titleMedium),
+            const SizedBox(height: 4),
+            for (final (i, step) in ex.instructions.split('\n').indexed)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  SizedBox(width: 24, child: Text('${i + 1}.', style: t.labelLarge)),
+                  Expanded(child: Text(step)),
+                ]),
