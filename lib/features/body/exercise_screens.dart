@@ -258,3 +258,23 @@ class ExerciseDetailScreen extends ConsumerWidget {
     final secondary = ex.secondaryMuscles
         .split(',')
         .where((m) => m.isNotEmpty)
+        .map((m) => muscleLabels[m] ?? m);
+
+    // Group sets by workout day, newest first.
+    final byDay = <DateTime, List<WorkoutSet>>{};
+    for (final (s, at) in history) {
+      (byDay[at] ??= []).add(s);
+    }
+    final days = byDay.keys.toList()..sort((a, b) => b.compareTo(a));
+
+    return Scaffold(
+      appBar: AppBar(title: Text(ex.name)),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+        children: [
+          if (hasMotion(ex.key)) ...[
+            SizedBox(
+              height: 220,
+              child: MotionView(ex.key, muscle: ex.primaryMuscle),
+            ),
+            const SizedBox(height: 12),
