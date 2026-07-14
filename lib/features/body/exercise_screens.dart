@@ -338,3 +338,23 @@ class ExerciseDetailScreen extends ConsumerWidget {
     );
   }
 
+  static String _chartTitle(String kind) => switch (kind) {
+        'weight_reps' => 'Estimated 1RM per workout (kg)',
+        'reps' => 'Best reps per workout',
+        'time' => 'Longest set per workout (s)',
+        _ => 'Distance per workout (km)',
+      };
+}
+
+class _Stat extends StatelessWidget {
+  const _Stat(this.label, this.value);
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.secondaryContainer,
+        borderRadius: BorderRadius.circular(14),
