@@ -318,3 +318,23 @@ class ExerciseDetailScreen extends ConsumerWidget {
                 _Stat('Longest', formatSeconds(bests.seconds!)),
             ]),
           if (days.length >= 2) ...[
+            const SizedBox(height: 20),
+            Text(_chartTitle(ex.kind), style: t.titleMedium),
+            const SizedBox(height: 12),
+            SizedBox(height: 200, child: _ProgressChart(byDay: byDay, kind: ex.kind)),
+          ],
+          if (days.isNotEmpty) ...[
+            const SizedBox(height: 20),
+            Text('History', style: t.titleMedium),
+            for (final d in days.take(30))
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(DateFormat('EEE d MMM yyyy').format(d)),
+                subtitle: Text(byDay[d]!.map((s) => describeSet(s, ex.kind)).join('\n')),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+
