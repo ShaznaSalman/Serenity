@@ -358,3 +358,23 @@ class _Stat extends StatelessWidget {
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.secondaryContainer,
         borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(label, style: Theme.of(context).textTheme.labelSmall),
+        Text(value, style: Theme.of(context).textTheme.titleMedium),
+      ]),
+    );
+  }
+}
+
+class _ProgressChart extends StatelessWidget {
+  const _ProgressChart({required this.byDay, required this.kind});
+  final Map<DateTime, List<WorkoutSet>> byDay;
+  final String kind;
+
+  double? _valueFor(List<WorkoutSet> sets) {
+    final working = sets.where((s) => s.setType != 'warmup');
+    double? best;
+    for (final s in working) {
+      final v = switch (kind) {
+        'weight_reps' => estimateOneRepMax(s.weight, s.reps),
