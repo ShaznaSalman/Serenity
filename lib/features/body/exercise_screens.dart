@@ -378,3 +378,23 @@ class _ProgressChart extends StatelessWidget {
     for (final s in working) {
       final v = switch (kind) {
         'weight_reps' => estimateOneRepMax(s.weight, s.reps),
+        'reps' => s.reps?.toDouble(),
+        'time' => s.seconds?.toDouble(),
+        _ => s.distanceKm,
+      };
+      if (v != null && (best == null || v > best)) best = v;
+    }
+    return best;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final days = byDay.keys.toList()..sort();
+    final points = <FlSpot>[];
+    for (final (i, d) in days.indexed) {
+      final v = _valueFor(byDay[d]!);
+      if (v != null) points.add(FlSpot(i.toDouble(), v));
+    }
+    if (points.length < 2) {
+      return const Center(child: Text('Not enough data yet.'));
