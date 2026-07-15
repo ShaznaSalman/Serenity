@@ -398,3 +398,23 @@ class _ProgressChart extends StatelessWidget {
     }
     if (points.length < 2) {
       return const Center(child: Text('Not enough data yet.'));
+    }
+    return LineChart(LineChartData(
+      gridData: const FlGridData(drawVerticalLine: false),
+      borderData: FlBorderData(show: false),
+      titlesData: FlTitlesData(
+        topTitles: const AxisTitles(),
+        rightTitles: const AxisTitles(),
+        leftTitles: const AxisTitles(
+            sideTitles: SideTitles(showTitles: true, reservedSize: 40)),
+        bottomTitles: AxisTitles(
+          sideTitles: SideTitles(
+            showTitles: true,
+            reservedSize: 28,
+            interval: (points.length / 4).ceilToDouble().clamp(1, 1000),
+            getTitlesWidget: (v, _) {
+              final i = v.round();
+              if (i < 0 || i >= days.length) return const SizedBox.shrink();
+              return Text(DateFormat('d/M').format(days[i]),
+                  style: Theme.of(context).textTheme.labelSmall);
+            },
