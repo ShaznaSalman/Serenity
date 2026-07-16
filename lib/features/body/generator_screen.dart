@@ -1,0 +1,20 @@
+import 'package:drift/drift.dart' show Value;
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/database/app_database.dart';
+import '../../core/database/database_provider.dart';
+import '../routines/routine_editors.dart' show routineColors;
+import '../motion/motion_view.dart';
+import 'body_providers.dart';
+import 'exercise_library.dart';
+import 'plan_screens.dart';
+import 'workout_generator.dart';
+import 'workout_logic.dart';
+
+const _gearChoices = [
+  'none', 'dumbbell', 'kettlebell', 'band', 'barbell', 'bench',
+  'pullup_bar', 'cable', 'machine', 'rope',
+];
+
