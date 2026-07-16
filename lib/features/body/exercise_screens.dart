@@ -418,3 +418,21 @@ class _ProgressChart extends StatelessWidget {
               return Text(DateFormat('d/M').format(days[i]),
                   style: Theme.of(context).textTheme.labelSmall);
             },
+          ),
+        ),
+      ),
+      lineBarsData: [
+        LineChartBarData(
+          spots: points,
+          isCurved: true,
+          preventCurveOverShooting: true,
+          color: scheme.primary,
+          barWidth: 3,
+          dotData: const FlDotData(show: true),
+          belowBarData: BarAreaData(
+              show: true, color: scheme.primary.withValues(alpha: 0.12)),
+        ),
+      ],
+    ));
+  }
+}
