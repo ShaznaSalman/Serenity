@@ -38,3 +38,23 @@ class _GeneratorScreenState extends ConsumerState<GeneratorScreen> {
       _seed++;
       _plan = generateWorkout(
         library: library,
+        equipment: _gear,
+        groups: _groups,
+        minutes: _minutes,
+        seed: _seed,
+      );
+    });
+  }
+
+  void _swap(int i) {
+    final library = ref.read(exercisesProvider).value ?? const [];
+    final plan = _plan!;
+    final next = swapFor(plan[i].exercise, plan, library, _gear, ++_seed);
+    if (next == null) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('No other exercise for that muscle with your equipment.')));
+      return;
+    }
+    final old = plan[i];
+    setState(() {
+      _plan = [...plan]..[i] = GeneratedItem(next, old.sets,
