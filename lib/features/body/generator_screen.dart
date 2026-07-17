@@ -18,3 +18,23 @@ const _gearChoices = [
   'pullup_bar', 'cable', 'machine', 'rope',
 ];
 
+class GeneratorScreen extends ConsumerStatefulWidget {
+  const GeneratorScreen({super.key});
+
+  @override
+  ConsumerState<GeneratorScreen> createState() => _GeneratorScreenState();
+}
+
+class _GeneratorScreenState extends ConsumerState<GeneratorScreen> {
+  final _gear = <String>{'none'};
+  final _groups = <String>{'Full body'};
+  int _minutes = 20;
+  int _seed = DateTime.now().millisecondsSinceEpoch;
+  List<GeneratedItem>? _plan;
+
+  void _generate() {
+    final library = ref.read(exercisesProvider).value ?? const [];
+    setState(() {
+      _seed++;
+      _plan = generateWorkout(
+        library: library,
