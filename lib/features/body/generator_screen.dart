@@ -58,3 +58,23 @@ class _GeneratorScreenState extends ConsumerState<GeneratorScreen> {
     final old = plan[i];
     setState(() {
       _plan = [...plan]..[i] = GeneratedItem(next, old.sets,
+          reps: next.kind == 'time' ? null : (old.reps ?? 12),
+          seconds: next.kind == 'time' ? (old.seconds ?? 30) : null);
+    });
+  }
+
+  String _name() => _groups.contains('Full body') || _groups.isEmpty
+      ? 'Quick full-body workout'
+      : 'Quick ${_groups.join(' + ').toLowerCase()} workout';
+
+  Future<void> _start() async {
+    final plan = _plan;
+    if (plan == null || plan.isEmpty) return;
+    final db = ref.read(databaseProvider);
+    final active = await db.watchActiveWorkout().first;
+    if (!mounted) return;
+    if (active != null) {
+      // Let the shared flow handle resume/discard first.
+      await startWorkoutFlow(context, ref, name: _name());
+      return;
+    }
