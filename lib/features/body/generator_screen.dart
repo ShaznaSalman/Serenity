@@ -78,3 +78,23 @@ class _GeneratorScreenState extends ConsumerState<GeneratorScreen> {
       await startWorkoutFlow(context, ref, name: _name());
       return;
     }
+    final id = await db.startWorkout(name: _name());
+    for (final item in plan) {
+      await db.addExerciseToWorkout(id, item.exercise.id,
+          sets: item.sets,
+          defaultReps: item.reps,
+          defaultSeconds: item.seconds,
+          rest: 45);
+    }
+    if (mounted) context.pushReplacement('/body/workout/$id');
+  }
+
+  Future<void> _saveAsPlan() async {
+    final plan = _plan;
+    if (plan == null || plan.isEmpty) return;
+    final db = ref.read(databaseProvider);
+    final count = ref.read(workoutTemplatesProvider).value?.length ?? 0;
+    final id = await db.createWorkoutTemplate(
+      WorkoutTemplatesCompanion.insert(
+        name: _name(),
+        colorValue: routineColors[count % routineColors.length],
