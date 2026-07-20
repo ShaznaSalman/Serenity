@@ -158,3 +158,23 @@ class _GeneratorScreenState extends ConsumerState<GeneratorScreen> {
                     _groups.remove('Full body');
                     on ? _groups.add(g) : _groups.remove(g);
                     if (_groups.isEmpty) _groups.add('Full body');
+                  }
+                }),
+              ),
+          ]),
+          const SizedBox(height: 16),
+          Text('How long?', style: t.titleMedium),
+          const SizedBox(height: 8),
+          SegmentedButton<int>(
+            segments: const [
+              ButtonSegment(value: 10, label: Text('10 min')),
+              ButtonSegment(value: 20, label: Text('20 min')),
+              ButtonSegment(value: 30, label: Text('30 min')),
+              ButtonSegment(value: 45, label: Text('45 min')),
+            ],
+            selected: {_minutes},
+            onSelectionChanged: (s) => setState(() => _minutes = s.first),
+          ),
+          const SizedBox(height: 20),
+          FilledButton.icon(
+            onPressed: ready ? _generate : null,
