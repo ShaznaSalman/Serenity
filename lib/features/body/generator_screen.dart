@@ -118,3 +118,23 @@ class _GeneratorScreenState extends ConsumerState<GeneratorScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final plan = _plan;
+    // Watching keeps the library loaded, so Build never sees an empty list.
+    final ready = ref.watch(exercisesProvider).hasValue;
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Quick workout')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        children: [
+          Text('What do you have?', style: t.titleMedium),
+          const SizedBox(height: 8),
+          Wrap(spacing: 8, runSpacing: 4, children: [
+            for (final g in _gearChoices)
+              FilterChip(
+                label: Text(equipmentLabels[g]!),
+                selected: _gear.contains(g),
+                onSelected: (on) => setState(() {
+                  on ? _gear.add(g) : _gear.remove(g);
+                  if (_gear.isEmpty) _gear.add('none');
