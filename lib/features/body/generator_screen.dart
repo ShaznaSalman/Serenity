@@ -178,3 +178,23 @@ class _GeneratorScreenState extends ConsumerState<GeneratorScreen> {
           const SizedBox(height: 20),
           FilledButton.icon(
             onPressed: ready ? _generate : null,
+            icon: Icon(plan == null ? Icons.auto_awesome : Icons.shuffle),
+            label: Text(plan == null ? 'Build my workout' : 'Shuffle'),
+          ),
+          if (plan != null) ...[
+            const SizedBox(height: 20),
+            if (plan.isEmpty)
+              const Text('Nothing matches that equipment and muscle choice. '
+                  'Try adding equipment or picking Full body.')
+            else ...[
+              Text('${plan.length} exercises', style: t.titleMedium),
+              const SizedBox(height: 4),
+              for (final (i, item) in plan.indexed)
+                Card(
+                  margin: const EdgeInsets.only(top: 8),
+                  child: ListTile(
+                    leading: MotionThumb(item.exercise.key,
+                        muscle: item.exercise.primaryMuscle),
+                    title: Text(item.exercise.name),
+                    subtitle: Text([
+                      muscleLabels[item.exercise.primaryMuscle] ??
