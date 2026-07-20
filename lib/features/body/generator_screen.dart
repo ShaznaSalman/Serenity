@@ -138,3 +138,23 @@ class _GeneratorScreenState extends ConsumerState<GeneratorScreen> {
                 onSelected: (on) => setState(() {
                   on ? _gear.add(g) : _gear.remove(g);
                   if (_gear.isEmpty) _gear.add('none');
+                }),
+              ),
+          ]),
+          const SizedBox(height: 16),
+          Text('What to train?', style: t.titleMedium),
+          const SizedBox(height: 8),
+          Wrap(spacing: 8, runSpacing: 4, children: [
+            for (final g in targetGroups.keys)
+              FilterChip(
+                label: Text(g),
+                selected: _groups.contains(g),
+                onSelected: (on) => setState(() {
+                  if (g == 'Full body') {
+                    _groups
+                      ..clear()
+                      ..add(g);
+                  } else {
+                    _groups.remove('Full body');
+                    on ? _groups.add(g) : _groups.remove(g);
+                    if (_groups.isEmpty) _groups.add('Full body');
