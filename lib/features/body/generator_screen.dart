@@ -98,3 +98,23 @@ class _GeneratorScreenState extends ConsumerState<GeneratorScreen> {
       WorkoutTemplatesCompanion.insert(
         name: _name(),
         colorValue: routineColors[count % routineColors.length],
+        createdAt: DateTime.now(),
+      ),
+      [
+        for (final item in plan)
+          TemplateExercisesCompanion.insert(
+            templateId: 0,
+            exerciseId: item.exercise.id,
+            position: 0,
+            sets: Value(item.sets),
+            targetReps: Value(item.reps),
+            targetSeconds: Value(item.seconds),
+            restSeconds: const Value(45),
+          ),
+      ],
+    );
+    if (mounted) context.pushReplacement('/body/plans/$id');
+  }
+
+  @override
+  Widget build(BuildContext context) {
