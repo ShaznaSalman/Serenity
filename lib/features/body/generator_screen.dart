@@ -218,3 +218,27 @@ class _GeneratorScreenState extends ConsumerState<GeneratorScreen> {
                     ]),
                   ),
                 ),
+              const SizedBox(height: 16),
+              Row(children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: _saveAsPlan,
+                    child: const Text('Save as plan'),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: FilledButton.icon(
+                    onPressed: _start,
+                    icon: const Icon(Icons.play_arrow),
+                    label: const Text('Start'),
+                  ),
+                ),
+              ]),
+            ],
+          ],
+        ],
+      ),
+    );
+  }
+}
