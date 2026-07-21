@@ -198,3 +198,23 @@ class _GeneratorScreenState extends ConsumerState<GeneratorScreen> {
                     title: Text(item.exercise.name),
                     subtitle: Text([
                       muscleLabels[item.exercise.primaryMuscle] ??
+                          item.exercise.primaryMuscle,
+                      '${item.sets} × '
+                          '${item.seconds != null ? formatSeconds(item.seconds!) : '${item.reps}'}',
+                    ].join(' · ')),
+                    onTap: () => context.push('/body/exercises/${item.exercise.id}'),
+                    trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                      IconButton(
+                        tooltip: 'Swap',
+                        icon: const Icon(Icons.swap_horiz),
+                        onPressed: () => _swap(i),
+                      ),
+                      IconButton(
+                        tooltip: 'Remove',
+                        icon: const Icon(Icons.close),
+                        onPressed: () =>
+                            setState(() => _plan = [...plan]..removeAt(i)),
+                      ),
+                    ]),
+                  ),
+                ),
