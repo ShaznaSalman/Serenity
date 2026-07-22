@@ -38,3 +38,43 @@ class WorkoutHistoryScreen extends ConsumerWidget {
                   },
                 ),
     );
+  }
+}
+
+/// Summary of one finished workout. With [justFinished] it celebrates.
+class WorkoutDetailScreen extends ConsumerWidget {
+  const WorkoutDetailScreen(
+      {super.key, required this.id, this.justFinished = false});
+  final int id;
+  final bool justFinished;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final w = ref.watch(workoutProvider(id)).value;
+    final sets = ref.watch(workoutSetsProvider(id)).value ?? const [];
+    final exMap = ref.watch(exerciseMapProvider);
+    final t = Theme.of(context).textTheme;
+    if (w == null) return Scaffold(appBar: AppBar());
+
+    final groups = <int, List<WorkoutSet>>{};
+    for (final s in sets) {
+      (groups[s.exerciseOrder] ??= []).add(s);
+    }
+    final duration = (w.endedAt ?? DateTime.now()).difference(w.startedAt);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(justFinished ? 'Workout complete' : w.name),
+        actions: [
+          if (!justFinished)
+            IconButton(
+              tooltip: 'Delete workout',
+              icon: const Icon(Icons.delete_outline),
+              onPressed: () async {
+                final ok = await showDialog<bool>(
+                  context: context,
+                  builder: (ctx) => AlertDialog(
+                    title: const Text('Delete this workout?'),
+                    actions: [
+                      TextButton(
+                          onPressed: () => Navigator.pop(ctx, false),
