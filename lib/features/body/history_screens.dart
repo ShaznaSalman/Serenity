@@ -78,3 +78,23 @@ class WorkoutDetailScreen extends ConsumerWidget {
                     actions: [
                       TextButton(
                           onPressed: () => Navigator.pop(ctx, false),
+                          child: const Text('Cancel')),
+                      FilledButton(
+                          onPressed: () => Navigator.pop(ctx, true),
+                          child: const Text('Delete')),
+                    ],
+                  ),
+                );
+                if (ok == true) {
+                  await ref.read(databaseProvider).deleteWorkout(id);
+                  if (context.mounted) context.pop();
+                }
+              },
+            ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        children: [
+          if (justFinished)
+            Center(
