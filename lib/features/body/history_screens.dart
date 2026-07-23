@@ -138,3 +138,23 @@ class _Pill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Chip(avatar: Icon(icon, size: 18), label: Text(text));
+  }
+}
+
+class _ExerciseSummary extends ConsumerWidget {
+  const _ExerciseSummary({
+    required this.exercise,
+    required this.sets,
+    required this.workoutStart,
+  });
+  final Exercise exercise;
+  final List<WorkoutSet> sets;
+  final DateTime workoutStart;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final history =
+        ref.watch(exerciseHistoryProvider(exercise.id)).value ?? const [];
+    // Bests from workouts before this one, to mark records set here.
+    final before = PersonalBests.of(
+        history.where((h) => h.$2.isBefore(workoutStart)).map((h) => h.$1));
