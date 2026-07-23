@@ -118,3 +118,23 @@ class WorkoutDetailScreen extends ConsumerWidget {
                 exercise: ex,
                 sets: g,
                 workoutStart: w.startedAt,
+              ),
+          if (justFinished) ...[
+            const SizedBox(height: 16),
+            FilledButton(
+                onPressed: () => context.pop(), child: const Text('Done')),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _Pill extends StatelessWidget {
+  const _Pill(this.icon, this.text);
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Chip(avatar: Icon(icon, size: 18), label: Text(text));
