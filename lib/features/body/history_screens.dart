@@ -98,3 +98,23 @@ class WorkoutDetailScreen extends ConsumerWidget {
         children: [
           if (justFinished)
             Center(
+              child: const Text('💪', style: TextStyle(fontSize: 64))
+                  .animate()
+                  .scale(duration: 500.ms, curve: Curves.elasticOut),
+            ),
+          Text(w.name, style: t.headlineSmall),
+          Text(DateFormat('EEEE d MMMM yyyy, h:mm a').format(w.startedAt)),
+          const SizedBox(height: 12),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            _Pill(Icons.timer_outlined, '${duration.inMinutes} min'),
+            _Pill(Icons.fitness_center,
+                '${formatWeight(workoutVolume(sets))} kg volume'),
+            _Pill(Icons.check, '${sets.where((s) => s.done).length} sets'),
+          ]),
+          const SizedBox(height: 16),
+          for (final g in groups.values)
+            if (exMap[g.first.exerciseId] case final ex?)
+              _ExerciseSummary(
+                exercise: ex,
+                sets: g,
+                workoutStart: w.startedAt,
