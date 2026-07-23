@@ -158,3 +158,23 @@ class _ExerciseSummary extends ConsumerWidget {
     // Bests from workouts before this one, to mark records set here.
     final before = PersonalBests.of(
         history.where((h) => h.$2.isBefore(workoutStart)).map((h) => h.$1));
+    final t = Theme.of(context).textTheme;
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            InkWell(
+              onTap: () => context.push('/body/exercises/${exercise.id}'),
+              child: Text(exercise.name, style: t.titleMedium),
+            ),
+            const SizedBox(height: 6),
+            for (final s in sets)
+              Builder(builder: (context) {
+                final prs = recordsBeaten(s, before, exercise.kind);
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 2),
+                  child: Row(children: [
