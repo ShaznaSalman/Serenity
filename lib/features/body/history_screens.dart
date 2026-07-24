@@ -198,3 +198,23 @@ class _ExerciseSummary extends ConsumerWidget {
 class PlateCalculatorScreen extends StatefulWidget {
   const PlateCalculatorScreen({super.key, this.initialKg});
   final double? initialKg;
+
+  @override
+  State<PlateCalculatorScreen> createState() => _PlateCalculatorScreenState();
+}
+
+class _PlateCalculatorScreenState extends State<PlateCalculatorScreen> {
+  late final _target =
+      TextEditingController(text: formatWeight(widget.initialKg ?? 60));
+  double _bar = 20;
+
+  @override
+  Widget build(BuildContext context) {
+    final target =
+        double.tryParse(_target.text.replaceAll(',', '.')) ?? 0;
+    final result = platesFor(target, bar: _bar);
+    final scheme = Theme.of(context).colorScheme;
+    final t = Theme.of(context).textTheme;
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Plate calculator')),
