@@ -178,3 +178,23 @@ class _ExerciseSummary extends ConsumerWidget {
                 return Padding(
                   padding: const EdgeInsets.symmetric(vertical: 2),
                   child: Row(children: [
+                    Expanded(child: Text(describeSet(s, exercise.kind))),
+                    if (prs.isNotEmpty)
+                      Tooltip(
+                        message: prs.map((k) => k.label).join(', '),
+                        child: const Text('🏆'),
+                      ),
+                  ]),
+                );
+              }),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Which plates to load for a target weight.
+class PlateCalculatorScreen extends StatefulWidget {
+  const PlateCalculatorScreen({super.key, this.initialKg});
+  final double? initialKg;
