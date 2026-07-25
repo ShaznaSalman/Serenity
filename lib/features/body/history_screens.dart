@@ -218,3 +218,23 @@ class _PlateCalculatorScreenState extends State<PlateCalculatorScreen> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Plate calculator')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          TextField(
+            controller: _target,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: const InputDecoration(labelText: 'Target weight (kg)'),
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: 16),
+          Text('Bar', style: t.labelLarge),
+          const SizedBox(height: 8),
+          SegmentedButton<double>(
+            segments: const [
+              ButtonSegment(value: 20, label: Text('20 kg')),
+              ButtonSegment(value: 15, label: Text('15 kg')),
+              ButtonSegment(value: 10, label: Text('10 kg')),
+            ],
+            selected: {_bar},
+            onSelectionChanged: (s) => setState(() => _bar = s.first),
