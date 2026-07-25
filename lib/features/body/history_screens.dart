@@ -238,3 +238,23 @@ class _PlateCalculatorScreenState extends State<PlateCalculatorScreen> {
             ],
             selected: {_bar},
             onSelectionChanged: (s) => setState(() => _bar = s.first),
+          ),
+          const SizedBox(height: 24),
+          if (target <= _bar)
+            Text('Just the bar.', style: t.titleMedium)
+          else ...[
+            Text('Each side', style: t.titleMedium),
+            const SizedBox(height: 12),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              for (final p in result.perSide)
+                Container(
+                  width: 36 + p * 1.6,
+                  height: 36 + p * 2.4,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: scheme.primary,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(formatWeight(p),
+                      style: TextStyle(
+                          color: scheme.onPrimary,
