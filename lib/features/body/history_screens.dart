@@ -258,3 +258,21 @@ class _PlateCalculatorScreenState extends State<PlateCalculatorScreen> {
                   child: Text(formatWeight(p),
                       style: TextStyle(
                           color: scheme.onPrimary,
+                          fontWeight: FontWeight.w800)),
+                ),
+            ]),
+            if (result.remainder > 0.01) ...[
+              const SizedBox(height: 12),
+              Text(
+                '${formatWeight(result.remainder)} kg can’t be made with '
+                'standard plates. Closest: '
+                '${formatWeight(target - result.remainder)} kg.',
+                style: t.bodyMedium?.copyWith(color: scheme.error),
+              ),
+            ],
+          ],
+        ],
+      ),
+    );
+  }
+}
