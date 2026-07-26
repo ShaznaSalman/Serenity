@@ -58,3 +58,23 @@ class PlanScreen extends ConsumerWidget {
     if (plan == null) return Scaffold(appBar: AppBar());
 
     return Scaffold(
+      appBar: AppBar(
+        title: Text(plan.name),
+        actions: [
+          IconButton(
+            tooltip: 'Rename',
+            icon: const Icon(Icons.edit_outlined),
+            onPressed: () => _editPlan(context, db, plan),
+          ),
+          PopupMenuButton<String>(
+            onSelected: (v) async {
+              if (v != 'delete') return;
+              final ok = await showDialog<bool>(
+                context: context,
+                builder: (ctx) => AlertDialog(
+                  title: Text('Delete “${plan.name}”?'),
+                  content: const Text(
+                      'Past workouts done from this plan are kept.'),
+                  actions: [
+                    TextButton(
+                        onPressed: () => Navigator.pop(ctx, false),
