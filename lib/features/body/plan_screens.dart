@@ -78,3 +78,23 @@ class PlanScreen extends ConsumerWidget {
                   actions: [
                     TextButton(
                         onPressed: () => Navigator.pop(ctx, false),
+                        child: const Text('Cancel')),
+                    FilledButton(
+                        onPressed: () => Navigator.pop(ctx, true),
+                        child: const Text('Delete')),
+                  ],
+                ),
+              );
+              if (ok == true) {
+                await db.deleteWorkoutTemplate(id);
+                if (context.mounted) context.pop();
+              }
+            },
+            itemBuilder: (_) => const [
+              PopupMenuItem(value: 'delete', child: Text('Delete plan')),
+            ],
+          ),
+        ],
+      ),
+      floatingActionButton: slots.isEmpty
+          ? null
