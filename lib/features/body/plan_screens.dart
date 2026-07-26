@@ -38,3 +38,23 @@ Future<void> startWorkoutFlow(BuildContext context, WidgetRef ref,
     if (choice == 'resume') {
       context.push('/body/workout/${active.id}');
       return;
+    }
+    await db.discardWorkout(active.id);
+  }
+  final id = await db.startWorkout(name: name, templateId: templateId);
+  if (context.mounted) context.push('/body/workout/$id');
+}
+
+/// Edit one plan and start it.
+class PlanScreen extends ConsumerWidget {
+  const PlanScreen({super.key, required this.id});
+  final int id;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final plan = ref.watch(workoutTemplateProvider(id)).value;
+    final slots = ref.watch(templateExercisesProvider(id)).value ?? const [];
+    final db = ref.read(databaseProvider);
+    if (plan == null) return Scaffold(appBar: AppBar());
+
+    return Scaffold(
