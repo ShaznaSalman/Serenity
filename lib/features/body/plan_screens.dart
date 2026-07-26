@@ -18,3 +18,23 @@ Future<void> startWorkoutFlow(BuildContext context, WidgetRef ref,
   final db = ref.read(databaseProvider);
   final active = await db.watchActiveWorkout().first;
   if (!context.mounted) return;
+  if (active != null) {
+    final choice = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('A workout is in progress'),
+        content: Text('“${active.name}” hasn’t been finished yet.'),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, 'discard'),
+              child: const Text('Discard it')),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, 'resume'),
+              child: const Text('Resume')),
+        ],
+      ),
+    );
+    if (!context.mounted || choice == null) return;
+    if (choice == 'resume') {
+      context.push('/body/workout/${active.id}');
+      return;
