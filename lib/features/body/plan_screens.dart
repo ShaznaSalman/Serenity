@@ -98,3 +98,23 @@ class PlanScreen extends ConsumerWidget {
       ),
       floatingActionButton: slots.isEmpty
           ? null
+          : FloatingActionButton.extended(
+              onPressed: () =>
+                  startWorkoutFlow(context, ref, templateId: id, name: plan.name),
+              icon: const Icon(Icons.play_arrow),
+              label: const Text('Start workout'),
+            ),
+      body: ListView(
+        padding: const EdgeInsets.only(bottom: 96),
+        children: [
+          if (plan.note != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: Text(plan.note!),
+            ),
+          ReorderableListView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            buildDefaultDragHandles: false,
+            itemCount: slots.length,
+            // newIndex is already adjusted for the removed item.
