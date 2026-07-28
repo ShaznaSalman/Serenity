@@ -118,3 +118,23 @@ class PlanScreen extends ConsumerWidget {
             buildDefaultDragHandles: false,
             itemCount: slots.length,
             // newIndex is already adjusted for the removed item.
+            onReorderItem: (from, to) {
+              final ids = [for (final (s, _) in slots) s.id];
+              ids.insert(to, ids.removeAt(from));
+              db.reorderTemplateExercises(ids);
+            },
+            itemBuilder: (context, i) {
+              final (slot, ex) = slots[i];
+              return ListTile(
+                key: ValueKey(slot.id),
+                leading: MotionThumb(ex.key, muscle: ex.primaryMuscle),
+                title: Text(ex.name),
+                subtitle: Text([
+                  _target(slot, ex.kind),
+                  if (slot.restSeconds > 0) 'rest ${formatSeconds(slot.restSeconds)}',
+                  if (slot.note != null) slot.note!,
+                ].join(' · ')),
+                onTap: () => _editSlot(context, db, slot, ex),
+                trailing: ReorderableDragStartListener(
+                  index: i,
+                  child: const Icon(Icons.drag_handle),
