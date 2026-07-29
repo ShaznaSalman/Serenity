@@ -138,3 +138,23 @@ class PlanScreen extends ConsumerWidget {
                 trailing: ReorderableDragStartListener(
                   index: i,
                   child: const Icon(Icons.drag_handle),
+                ),
+              );
+            },
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: OutlinedButton.icon(
+              onPressed: () async {
+                final ex = await pickExercise(context);
+                if (ex == null) return;
+                await db.addTemplateExercise(
+                  id,
+                  TemplateExercisesCompanion.insert(
+                    templateId: id,
+                    exerciseId: ex.id,
+                    position: 0,
+                    sets: Value(ex.kind == 'distance_time' ? 1 : 3),
+                    targetReps: Value(
+                        ex.kind == 'weight_reps' || ex.kind == 'reps' ? 10 : null),
+                    targetSeconds: Value(ex.kind == 'time' ? 30 : null),
