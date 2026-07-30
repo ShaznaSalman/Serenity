@@ -158,3 +158,23 @@ class PlanScreen extends ConsumerWidget {
                     targetReps: Value(
                         ex.kind == 'weight_reps' || ex.kind == 'reps' ? 10 : null),
                     targetSeconds: Value(ex.kind == 'time' ? 30 : null),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.add),
+              label: const Text('Add exercise'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  static String _target(TemplateExercise s, String kind) {
+    final per = switch (kind) {
+      'time' || 'distance_time' =>
+        s.targetSeconds == null ? '' : ' × ${formatSeconds(s.targetSeconds!)}',
+      _ => s.targetReps == null ? '' : ' × ${s.targetReps}',
+    };
+    final w = s.targetWeight == null ? '' : ' @ ${formatWeight(s.targetWeight)} kg';
+    return '${s.sets} set${s.sets == 1 ? '' : 's'}$per$w';
