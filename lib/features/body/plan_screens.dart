@@ -198,3 +198,23 @@ class PlanScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               TextField(
+                  controller: name,
+                  decoration: const InputDecoration(labelText: 'Name')),
+              const SizedBox(height: 12),
+              TextField(
+                  controller: note,
+                  decoration: const InputDecoration(labelText: 'Note')),
+              const SizedBox(height: 12),
+              Wrap(spacing: 10, children: [
+                for (final c in routineColors)
+                  GestureDetector(
+                    onTap: () => setSheet(() => color = c),
+                    child: CircleAvatar(
+                      radius: 16,
+                      backgroundColor: Color(c),
+                      child: c == color
+                          ? const Icon(Icons.check, size: 18, color: Colors.white)
+                          : null,
+                    ),
+                  ),
+              ]),
