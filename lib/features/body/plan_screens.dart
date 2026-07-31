@@ -178,3 +178,23 @@ class PlanScreen extends ConsumerWidget {
     };
     final w = s.targetWeight == null ? '' : ' @ ${formatWeight(s.targetWeight)} kg';
     return '${s.sets} set${s.sets == 1 ? '' : 's'}$per$w';
+  }
+
+  Future<void> _editPlan(
+      BuildContext context, AppDatabase db, WorkoutTemplate plan) async {
+    final name = TextEditingController(text: plan.name);
+    final note = TextEditingController(text: plan.note);
+    var color = plan.colorValue;
+    final ok = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheet) => Padding(
+          padding: EdgeInsets.fromLTRB(
+              16, 0, 16, 16 + MediaQuery.of(ctx).viewInsets.bottom),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextField(
