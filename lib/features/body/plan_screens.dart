@@ -218,3 +218,23 @@ class PlanScreen extends ConsumerWidget {
                     ),
                   ),
               ]),
+              const SizedBox(height: 16),
+              FilledButton(
+                  onPressed: () => Navigator.pop(ctx, true),
+                  child: const Text('Save')),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (ok != true || name.text.trim().isEmpty) return;
+    await db.updateWorkoutTemplate(
+      plan.id,
+      WorkoutTemplatesCompanion(
+        name: Value(name.text.trim()),
+        note: Value(note.text.trim().isEmpty ? null : note.text.trim()),
+        colorValue: Value(color),
+      ),
+    );
+  }
+
