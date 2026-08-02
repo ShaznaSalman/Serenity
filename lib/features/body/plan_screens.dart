@@ -258,3 +258,23 @@ class PlanScreen extends ConsumerWidget {
         padding: EdgeInsets.fromLTRB(
             16, 0, 16, 16 + MediaQuery.of(ctx).viewInsets.bottom),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(ex.name, style: Theme.of(ctx).textTheme.titleLarge),
+            const SizedBox(height: 16),
+            Row(children: [
+              Expanded(
+                child: TextField(
+                  controller: sets,
+                  keyboardType: TextInputType.number,
+                  decoration: const InputDecoration(labelText: 'Sets'),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: TextField(
+                  controller: timed ? secs : reps,
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(
+                      labelText: timed ? 'Seconds' : 'Reps'),
