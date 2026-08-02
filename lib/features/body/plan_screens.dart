@@ -238,3 +238,23 @@ class PlanScreen extends ConsumerWidget {
     );
   }
 
+  Future<void> _editSlot(BuildContext context, AppDatabase db,
+      TemplateExercise slot, Exercise ex) async {
+    final sets = TextEditingController(text: '${slot.sets}');
+    final reps = TextEditingController(text: slot.targetReps?.toString() ?? '');
+    final secs =
+        TextEditingController(text: slot.targetSeconds?.toString() ?? '');
+    final weight =
+        TextEditingController(text: formatWeight(slot.targetWeight));
+    final rest = TextEditingController(text: '${slot.restSeconds}');
+    final note = TextEditingController(text: slot.note);
+    final timed = ex.kind == 'time' || ex.kind == 'distance_time';
+
+    final action = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (ctx) => Padding(
+        padding: EdgeInsets.fromLTRB(
+            16, 0, 16, 16 + MediaQuery.of(ctx).viewInsets.bottom),
+        child: Column(
