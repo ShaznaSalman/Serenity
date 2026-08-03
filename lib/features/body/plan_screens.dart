@@ -278,3 +278,23 @@ class PlanScreen extends ConsumerWidget {
                   keyboardType: TextInputType.number,
                   decoration: InputDecoration(
                       labelText: timed ? 'Seconds' : 'Reps'),
+                ),
+              ),
+              if (ex.kind == 'weight_reps') ...[
+                const SizedBox(width: 12),
+                Expanded(
+                  child: TextField(
+                    controller: weight,
+                    keyboardType:
+                        const TextInputType.numberWithOptions(decimal: true),
+                    decoration: const InputDecoration(labelText: 'Kg'),
+                  ),
+                ),
+              ],
+            ]),
+            const SizedBox(height: 12),
+            TextField(
+              controller: rest,
+              keyboardType: TextInputType.number,
+              decoration:
+                  const InputDecoration(labelText: 'Rest between sets (seconds)'),
