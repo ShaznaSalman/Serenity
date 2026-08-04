@@ -298,3 +298,23 @@ class PlanScreen extends ConsumerWidget {
               keyboardType: TextInputType.number,
               decoration:
                   const InputDecoration(labelText: 'Rest between sets (seconds)'),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+                controller: note,
+                decoration: const InputDecoration(labelText: 'Note')),
+            const SizedBox(height: 16),
+            Row(children: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, 'remove'),
+                child: const Text('Remove'),
+              ),
+              const Spacer(),
+              FilledButton(
+                  onPressed: () => Navigator.pop(ctx, 'save'),
+                  child: const Text('Save')),
+            ]),
+          ],
+        ),
+      ),
+    );
