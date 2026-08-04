@@ -1,0 +1,40 @@
+/// Multi-week training programs, written for Serenity.
+///
+/// Main lifts are prescribed as a % of a *training max* (90 % of the user's
+/// one-rep max); everything else progresses by sets/reps/seconds per week.
+library;
+
+/// Fraction of the entered 1RM used as the training max.
+const trainingMaxFraction = 0.9;
+
+class ProgramSlot {
+  const ProgramSlot(this.key,
+      {this.main = false, this.sets = 3, this.reps, this.seconds, this.rest = 90});
+  final String key;
+
+  /// Main lifts follow the program's %-of-training-max scheme.
+  final bool main;
+  final int sets;
+  final int? reps;
+  final int? seconds;
+  final int rest;
+}
+
+class ProgramDay {
+  const ProgramDay(this.name, this.slots);
+  final String name;
+  final List<ProgramSlot> slots;
+}
+
+/// One week of the main-lift scheme.
+class MainWeek {
+  const MainWeek(this.percent, this.sets, this.reps);
+  final double percent;
+  final int sets;
+  final int reps;
+}
+
+/// One week of accessory progression: absolute sets, plus extra reps/seconds.
+class AccessoryWeek {
+  const AccessoryWeek(this.sets, {this.extraReps = 0, this.extraSeconds = 0});
+  final int sets;
