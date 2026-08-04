@@ -38,3 +38,23 @@ class MainWeek {
 class AccessoryWeek {
   const AccessoryWeek(this.sets, {this.extraReps = 0, this.extraSeconds = 0});
   final int sets;
+  final int extraReps;
+  final int extraSeconds;
+}
+
+class ProgramDef {
+  const ProgramDef({
+    required this.key,
+    required this.name,
+    required this.summary,
+    required this.level,
+    required this.equipment,
+    required this.days,
+    required this.accessoryWeeks,
+    this.mainWeeks = const [],
+  });
+  final String key;
+  final String name;
+  final String summary;
+  final String level;
+  final String equipment;
