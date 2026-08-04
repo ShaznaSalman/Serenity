@@ -318,3 +318,22 @@ class PlanScreen extends ConsumerWidget {
         ),
       ),
     );
+    if (action == 'remove') {
+      await db.deleteTemplateExercise(slot.id);
+    } else if (action == 'save') {
+      await db.updateTemplateExercise(
+        slot.id,
+        TemplateExercisesCompanion(
+          sets: Value((int.tryParse(sets.text) ?? slot.sets).clamp(1, 20)),
+          targetReps: Value(int.tryParse(reps.text)),
+          targetSeconds: Value(int.tryParse(secs.text)),
+          targetWeight:
+              Value(double.tryParse(weight.text.replaceAll(',', '.'))),
+          restSeconds:
+              Value((int.tryParse(rest.text) ?? slot.restSeconds).clamp(0, 900)),
+          note: Value(note.text.trim().isEmpty ? null : note.text.trim()),
+        ),
+      );
+    }
+  }
+}
