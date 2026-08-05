@@ -58,3 +58,23 @@ class ProgramDef {
   final String summary;
   final String level;
   final String equipment;
+  final List<ProgramDay> days;
+  final List<MainWeek> mainWeeks;
+  final List<AccessoryWeek> accessoryWeeks;
+
+  int get weeks => accessoryWeeks.length;
+  int get sessions => weeks * days.length;
+
+  /// Exercise keys whose 1RM the program needs.
+  Set<String> get mainLifts => {
+        for (final d in days)
+          for (final s in d.slots)
+            if (s.main) s.key,
+      };
+
+  bool isDeload(int week) =>
+      mainWeeks.isNotEmpty && mainWeeks[week].percent < 0.65;
+}
+
+/// What to do for one exercise in one session.
+class Prescription {
