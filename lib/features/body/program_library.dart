@@ -78,3 +78,23 @@ class ProgramDef {
 
 /// What to do for one exercise in one session.
 class Prescription {
+  const Prescription({
+    required this.key,
+    required this.sets,
+    this.reps,
+    this.seconds,
+    this.weight,
+    this.percent,
+    required this.rest,
+  });
+  final String key;
+  final int sets;
+  final int? reps;
+  final int? seconds;
+
+  /// Kg to load, when the main lift's 1RM is known.
+  final double? weight;
+  final double? percent;
+  final int rest;
+}
+
