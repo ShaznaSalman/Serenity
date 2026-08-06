@@ -118,3 +118,23 @@ List<Prescription> prescribe(
             percent: mw.percent,
             weight: orm == null
                 ? null
+                : roundTo(orm * trainingMaxFraction * mw.percent),
+            rest: s.rest,
+          );
+        }()
+      else
+        Prescription(
+          key: s.key,
+          sets: (acc.sets + (s.sets - 3)).clamp(1, 10),
+          reps: s.reps == null ? null : s.reps! + acc.extraReps,
+          seconds: s.seconds == null ? null : s.seconds! + acc.extraSeconds,
+          rest: s.rest,
+        ),
+  ];
+}
+
+const _dayLetters = ['A', 'B', 'C', 'D'];
+String sessionLabel(ProgramDef p, int week, int day) =>
+    'Week ${week + 1} · Day ${_dayLetters[day]}: ${p.days[day].name}';
+
+const programLibrary = <ProgramDef>[
