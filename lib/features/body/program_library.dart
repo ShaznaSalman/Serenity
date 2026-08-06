@@ -98,3 +98,23 @@ class Prescription {
   final int rest;
 }
 
+double roundTo(double kg, [double step = 2.5]) =>
+    (kg / step).round() * step;
+
+/// Prescriptions for [week]/[day] (both 0-based), given 1RMs by exercise key.
+List<Prescription> prescribe(
+    ProgramDef p, int week, int day, Map<String, double> oneRepMaxes) {
+  final acc = p.accessoryWeeks[week];
+  return [
+    for (final s in p.days[day].slots)
+      if (s.main && p.mainWeeks.isNotEmpty)
+        () {
+          final mw = p.mainWeeks[week];
+          final orm = oneRepMaxes[s.key];
+          return Prescription(
+            key: s.key,
+            sets: mw.sets,
+            reps: mw.reps,
+            percent: mw.percent,
+            weight: orm == null
+                ? null
