@@ -138,3 +138,23 @@ String sessionLabel(ProgramDef p, int week, int day) =>
     'Week ${week + 1} · Day ${_dayLetters[day]}: ${p.days[day].name}';
 
 const programLibrary = <ProgramDef>[
+  ProgramDef(
+    key: 'strength_foundations',
+    name: 'Strength foundations',
+    summary: 'Build real strength on the four big lifts with a simple '
+        'percentage plan. Week 4 is a lighter recovery week; week 8 '
+        'peaks heavy.',
+    level: 'Intermediate',
+    equipment: 'Gym: barbell, bench, cables',
+    mainWeeks: [
+      MainWeek(0.70, 3, 8),
+      MainWeek(0.725, 3, 8),
+      MainWeek(0.75, 4, 6),
+      MainWeek(0.60, 2, 8), // recovery
+      MainWeek(0.775, 4, 5),
+      MainWeek(0.80, 4, 5),
+      MainWeek(0.85, 5, 3),
+      MainWeek(0.90, 3, 2),
+    ],
+    accessoryWeeks: [
+      AccessoryWeek(3),
