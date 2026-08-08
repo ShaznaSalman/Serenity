@@ -178,3 +178,23 @@ const programLibrary = <ProgramDef>[
         ProgramSlot('overhead_press', main: true, rest: 150),
         ProgramSlot('lat_pulldown', reps: 10),
         ProgramSlot('leg_raise', reps: 12, rest: 60),
+      ]),
+      ProgramDay('Volume', [
+        ProgramSlot('barbell_squat', main: true, rest: 180),
+        ProgramSlot('dumbbell_bench_press', reps: 10),
+        ProgramSlot('romanian_deadlift', reps: 8),
+        ProgramSlot('hip_thrust', reps: 10),
+        ProgramSlot('face_pull', reps: 15, rest: 60),
+      ]),
+    ],
+  ),
+  ProgramDef(
+    key: 'dumbbell_home',
+    name: 'Dumbbells at home',
+    summary: 'Three full-body sessions a week with just a pair of dumbbells. '
+        'Reps and sets climb each week; the last week eases off.',
+    level: 'Beginner–intermediate',
+    equipment: 'Dumbbells',
+    accessoryWeeks: [
+      AccessoryWeek(3),
+      AccessoryWeek(3, extraReps: 2, extraSeconds: 5),
