@@ -218,3 +218,23 @@ const programLibrary = <ProgramDef>[
         ProgramSlot('bicep_curl', reps: 10, rest: 60),
         ProgramSlot('russian_twist', reps: 16, rest: 45),
       ]),
+      ProgramDay('Full body C', [
+        ProgramSlot('goblet_squat', reps: 12),
+        ProgramSlot('dumbbell_row', reps: 12),
+        ProgramSlot('knee_push_up', reps: 12),
+        ProgramSlot('lateral_raise', reps: 12, rest: 60),
+        ProgramSlot('overhead_tricep_extension', reps: 10, rest: 60),
+        ProgramSlot('dead_bug', reps: 10, rest: 45),
+      ]),
+    ],
+  ),
+  ProgramDef(
+    key: 'bodyweight_start',
+    name: 'Bodyweight start',
+    summary: 'A gentle first month: no equipment, short sessions, and a '
+        'little more each week.',
+    level: 'Beginner',
+    equipment: 'None',
+    accessoryWeeks: [
+      AccessoryWeek(2),
+      AccessoryWeek(3),
