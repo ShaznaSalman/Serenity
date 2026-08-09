@@ -278,3 +278,23 @@ const programLibrary = <ProgramDef>[
       AccessoryWeek(4, extraSeconds: 5),
       AccessoryWeek(4, extraReps: 2, extraSeconds: 10),
       AccessoryWeek(4, extraReps: 4, extraSeconds: 15),
+      AccessoryWeek(3),
+    ],
+    days: [
+      ProgramDay('Glutes + core', [
+        ProgramSlot('glute_bridge', reps: 15, rest: 60),
+        ProgramSlot('dumbbell_rdl', reps: 10),
+        ProgramSlot('side_leg_raise', reps: 15, rest: 45),
+        ProgramSlot('glute_kickback', reps: 15, rest: 45),
+        ProgramSlot('dead_bug', reps: 10, rest: 45),
+        ProgramSlot('plank', seconds: 30, rest: 45),
+      ]),
+      ProgramDay('Legs + obliques', [
+        ProgramSlot('goblet_squat', reps: 12),
+        ProgramSlot('step_up', reps: 10),
+        ProgramSlot('thigh_squeeze', seconds: 30, rest: 30),
+        ProgramSlot('mini_squat_squeeze', reps: 15, rest: 45),
+        ProgramSlot('russian_twist', reps: 16, rest: 45),
+        ProgramSlot('side_plank', seconds: 20, rest: 30),
+      ]),
+      ProgramDay('Full lower + back', [
