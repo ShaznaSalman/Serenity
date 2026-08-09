@@ -258,3 +258,23 @@ const programLibrary = <ProgramDef>[
       ]),
       ProgramDay('Day C', [
         ProgramSlot('walking_lunge', reps: 10, rest: 45),
+        ProgramSlot('knee_push_up', reps: 8, rest: 45),
+        ProgramSlot('mountain_climbers', reps: 20, rest: 45),
+        ProgramSlot('bicycle_crunch', reps: 16, rest: 30),
+        ProgramSlot('plank', seconds: 20, rest: 30),
+      ]),
+    ],
+  ),
+  ProgramDef(
+    key: 'glutes_core',
+    name: 'Glutes and core',
+    summary: 'Six weeks of lower-body and core work with a band and '
+        'dumbbells: bridges, hinges, squats and steady core holds.',
+    level: 'All levels',
+    equipment: 'Dumbbells, resistance band',
+    accessoryWeeks: [
+      AccessoryWeek(3),
+      AccessoryWeek(3, extraReps: 2, extraSeconds: 5),
+      AccessoryWeek(4, extraSeconds: 5),
+      AccessoryWeek(4, extraReps: 2, extraSeconds: 10),
+      AccessoryWeek(4, extraReps: 4, extraSeconds: 15),
