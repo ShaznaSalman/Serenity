@@ -18,3 +18,23 @@ final oneRepMaxesProvider = StreamProvider<Map<int, double>>((ref) {
 
 /// Library exercises by key.
 final exercisesByKeyProvider = Provider<Map<String, Exercise>>((ref) {
+  final list = ref.watch(exercisesProvider).value ?? const [];
+  return {for (final e in list) if (e.key != null) e.key!: e};
+});
+
+/// 1RMs keyed by exercise key (what [prescribe] expects).
+final oneRepMaxesByKeyProvider = Provider<Map<String, double>>((ref) {
+  final byId = ref.watch(oneRepMaxesProvider).value ?? const {};
+  final byKey = ref.watch(exercisesByKeyProvider);
+  return {
+    for (final e in byKey.entries)
+      e.key: ?byId[e.value.id],
+  };
+});
+
+class ProgramsScreen extends ConsumerWidget {
+  const ProgramsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final active = ref.watch(activeEnrollmentProvider).value;
