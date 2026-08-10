@@ -38,3 +38,23 @@ class ProgramsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final active = ref.watch(activeEnrollmentProvider).value;
+    final t = Theme.of(context).textTheme;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Programs')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        children: [
+          Text('Structured multi-week plans. Follow one at a time; Serenity '
+              'tells you what to do each session.',
+              style: t.bodyMedium),
+          const SizedBox(height: 12),
+          for (final p in programLibrary)
+            Card(
+              margin: const EdgeInsets.only(bottom: 12),
+              child: InkWell(
+                onTap: () => context.push('/body/programs/${p.key}'),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
