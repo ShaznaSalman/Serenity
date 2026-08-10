@@ -298,3 +298,16 @@ const programLibrary = <ProgramDef>[
         ProgramSlot('side_plank', seconds: 20, rest: 30),
       ]),
       ProgramDay('Full lower + back', [
+        ProgramSlot('dumbbell_lunge', reps: 10),
+        ProgramSlot('glute_bridge', reps: 20, rest: 60),
+        ProgramSlot('band_row', reps: 12, rest: 60),
+        ProgramSlot('leg_raise', reps: 12, rest: 45),
+        ProgramSlot('mountain_climbers', reps: 20, rest: 45),
+        ProgramSlot('bird_dog', reps: 10, rest: 30),
+      ]),
+    ],
+  ),
+];
+
+ProgramDef? programByKey(String key) =>
+    programLibrary.where((p) => p.key == key).firstOrNull;
