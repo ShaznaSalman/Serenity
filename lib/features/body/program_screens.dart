@@ -58,3 +58,23 @@ class ProgramsScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      Row(children: [
+                        Expanded(child: Text(p.name, style: t.titleMedium)),
+                        if (active?.programKey == p.key)
+                          const Chip(label: Text('Following')),
+                      ]),
+                      Text('${p.weeks} weeks · ${p.days.length} days/week · '
+                          '${p.level}'),
+                      Text('Equipment: ${p.equipment}', style: t.bodySmall),
+                      const SizedBox(height: 6),
+                      Text(p.summary),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
