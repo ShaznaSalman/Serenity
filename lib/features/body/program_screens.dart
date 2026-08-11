@@ -78,3 +78,23 @@ class ProgramsScreen extends ConsumerWidget {
     );
   }
 }
+
+class ProgramDetailScreen extends ConsumerWidget {
+  const ProgramDetailScreen({super.key, required this.programKey});
+  final String programKey;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final p = programByKey(programKey);
+    final active = ref.watch(activeEnrollmentProvider).value;
+    final exByKey = ref.watch(exercisesByKeyProvider);
+    final maxes = ref.watch(oneRepMaxesByKeyProvider);
+    final t = Theme.of(context).textTheme;
+    if (p == null) {
+      return Scaffold(
+          appBar: AppBar(), body: const Center(child: Text('Program not found')));
+    }
+    final enrolled = active?.programKey == p.key ? active : null;
+
+    return Scaffold(
+      appBar: AppBar(
