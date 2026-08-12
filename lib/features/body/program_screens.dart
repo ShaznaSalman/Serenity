@@ -98,3 +98,23 @@ class ProgramDetailScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
+        title: Text(p.name),
+        actions: [
+          if (enrolled != null)
+            PopupMenuButton<String>(
+              onSelected: (v) async {
+                final db = ref.read(databaseProvider);
+                switch (v) {
+                  case 'maxes':
+                    await _editMaxes(context, ref, p);
+                  case 'skip':
+                    await db.skipProgramSession(enrolled.id);
+                  case 'leave':
+                    await db.leaveProgram(enrolled.id);
+                }
+              },
+              itemBuilder: (_) => [
+                if (p.mainLifts.isNotEmpty)
+                  const PopupMenuItem(value: 'maxes', child: Text('Edit my maxes')),
+                const PopupMenuItem(value: 'skip', child: Text('Skip this session')),
+                const PopupMenuItem(value: 'leave', child: Text('Leave program')),
