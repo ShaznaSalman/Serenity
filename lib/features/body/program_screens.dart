@@ -118,3 +118,23 @@ class ProgramDetailScreen extends ConsumerWidget {
                   const PopupMenuItem(value: 'maxes', child: Text('Edit my maxes')),
                 const PopupMenuItem(value: 'skip', child: Text('Skip this session')),
                 const PopupMenuItem(value: 'leave', child: Text('Leave program')),
+              ],
+            ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        children: [
+          Text(p.summary),
+          const SizedBox(height: 4),
+          Text('${p.weeks} weeks · ${p.days.length} days/week · ${p.level} · '
+              '${p.equipment}', style: t.bodySmall),
+          const SizedBox(height: 16),
+          if (enrolled != null) ...[
+            _NextSession(program: p, enrollment: enrolled),
+            const SizedBox(height: 16),
+          ] else ...[
+            FilledButton.icon(
+              onPressed: () => _enroll(context, ref, p, active),
+              icon: const Icon(Icons.flag_outlined),
+              label: const Text('Start this program'),
