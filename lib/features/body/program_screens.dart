@@ -138,3 +138,23 @@ class ProgramDetailScreen extends ConsumerWidget {
               onPressed: () => _enroll(context, ref, p, active),
               icon: const Icon(Icons.flag_outlined),
               label: const Text('Start this program'),
+            ),
+            const SizedBox(height: 16),
+          ],
+          if (p.mainLifts.isNotEmpty) ...[
+            Text('Main lifts', style: t.titleMedium),
+            const SizedBox(height: 4),
+            Text('Weights are a % of your training max: '
+                '${(trainingMaxFraction * 100).round()} % of your one-rep max.',
+                style: t.bodySmall),
+            for (final k in p.mainLifts)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                dense: true,
+                title: Text(exByKey[k]?.name ?? k),
+                trailing: Text(maxes[k] == null
+                    ? 'No max set'
+                    : '1RM ${formatWeight(maxes[k])} kg'),
+              ),
+            const SizedBox(height: 12),
+          ],
