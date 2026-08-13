@@ -158,3 +158,23 @@ class ProgramDetailScreen extends ConsumerWidget {
               ),
             const SizedBox(height: 12),
           ],
+          Text('The plan', style: t.titleMedium),
+          for (var w = 0; w < p.weeks; w++)
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              initiallyExpanded: enrolled != null && enrolled.week == w,
+              title: Text('Week ${w + 1}${p.isDeload(w) ? ' · recovery' : ''}'),
+              children: [
+                for (var d = 0; d < p.days.length; d++)
+                  _SessionPreview(
+                    title: sessionLabel(p, w, d),
+                    items: prescribe(p, w, d, maxes),
+                    exByKey: exByKey,
+                    done: enrolled != null &&
+                        (w < enrolled.week ||
+                            (w == enrolled.week && d < enrolled.day)),
+                  ),
+              ],
+            ),
+        ],
+      ),
