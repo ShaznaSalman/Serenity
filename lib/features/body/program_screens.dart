@@ -178,3 +178,23 @@ class ProgramDetailScreen extends ConsumerWidget {
             ),
         ],
       ),
+    );
+  }
+
+  Future<void> _enroll(BuildContext context, WidgetRef ref, ProgramDef p,
+      ProgramEnrollment? other) async {
+    if (other != null) {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Text('Switch program?'),
+          content: Text('You’re following '
+              '${programByKey(other.programKey)?.name ?? 'another program'}. '
+              'Starting this one ends it.'),
+          actions: [
+            TextButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: const Text('Cancel')),
+            FilledButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: const Text('Switch')),
