@@ -198,3 +198,23 @@ class ProgramDetailScreen extends ConsumerWidget {
             FilledButton(
                 onPressed: () => Navigator.pop(ctx, true),
                 child: const Text('Switch')),
+          ],
+        ),
+      );
+      if (ok != true || !context.mounted) return;
+    }
+    if (p.mainLifts.isNotEmpty) {
+      final saved = await _editMaxes(context, ref, p);
+      if (!saved) return;
+    }
+    await ref.read(databaseProvider).enrollInProgram(p.key);
+  }
+
+  /// Asks for 1RMs of the program's main lifts, pre-filled from saved
+  /// maxes or the best estimate in the user's history. Returns true if saved.
+  Future<bool> _editMaxes(
+      BuildContext context, WidgetRef ref, ProgramDef p) async {
+    final db = ref.read(databaseProvider);
+    final exByKey = ref.read(exercisesByKeyProvider);
+    final saved = ref.read(oneRepMaxesByKeyProvider);
+    final controllers = <String, TextEditingController>{};
