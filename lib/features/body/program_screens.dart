@@ -218,3 +218,23 @@ class ProgramDetailScreen extends ConsumerWidget {
     final exByKey = ref.read(exercisesByKeyProvider);
     final saved = ref.read(oneRepMaxesByKeyProvider);
     final controllers = <String, TextEditingController>{};
+    for (final k in p.mainLifts) {
+      var guess = saved[k];
+      if (guess == null && exByKey[k] != null) {
+        final history = await db.watchHistoryOf(exByKey[k]!.id).first;
+        guess = PersonalBests.of(history.map((h) => h.$1)).oneRepMax;
+      }
+      controllers[k] = TextEditingController(
+          text: guess == null ? '' : formatWeight(roundTo(guess)));
+    }
+    if (!context.mounted) return false;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Your one-rep maxes'),
+        content: SingleChildScrollView(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            const Text('The heaviest you could lift once with good form. '
+                'A careful guess is fine; you can change these any time.'),
+            const SizedBox(height: 12),
+            for (final k in p.mainLifts)
