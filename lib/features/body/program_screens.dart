@@ -238,3 +238,23 @@ class ProgramDetailScreen extends ConsumerWidget {
                 'A careful guess is fine; you can change these any time.'),
             const SizedBox(height: 12),
             for (final k in p.mainLifts)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: TextField(
+                  controller: controllers[k],
+                  keyboardType:
+                      const TextInputType.numberWithOptions(decimal: true),
+                  decoration: InputDecoration(
+                      labelText: exByKey[k]?.name ?? k, suffixText: 'kg'),
+                ),
+              ),
+          ]),
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancel')),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Save')),
+        ],
