@@ -258,3 +258,23 @@ class ProgramDetailScreen extends ConsumerWidget {
               onPressed: () => Navigator.pop(ctx, true),
               child: const Text('Save')),
         ],
+      ),
+    );
+    if (ok != true) return false;
+    for (final e in controllers.entries) {
+      final kg = double.tryParse(e.value.text.replaceAll(',', '.'));
+      final ex = exByKey[e.key];
+      if (kg != null && kg > 0 && ex != null) await db.setOneRepMax(ex.id, kg);
+    }
+    return true;
+  }
+}
+
+class _NextSession extends ConsumerWidget {
+  const _NextSession({required this.program, required this.enrollment});
+  final ProgramDef program;
+  final ProgramEnrollment enrollment;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final exByKey = ref.watch(exercisesByKeyProvider);
