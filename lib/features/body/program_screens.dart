@@ -338,3 +338,23 @@ class _NextSession extends ConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+String describeRx(Prescription rx) {
+  final per = rx.seconds != null ? formatSeconds(rx.seconds!) : '${rx.reps}';
+  final load = rx.weight != null
+      ? ' @ ${formatWeight(rx.weight)} kg'
+      : (rx.percent != null ? ' @ ${formatPercent(rx.percent!)} TM' : '');
+  return '${rx.sets} × $per$load';
+}
+
+/// 0.7 -> "70 %", 0.725 -> "72.5 %" (tolerant of float error).
+String formatPercent(double fraction) {
+  final pct = fraction * 100;
+  final whole = (pct - pct.round()).abs() < 1e-6;
+  return '${whole ? pct.round() : pct.toStringAsFixed(1)} %';
+}
+
+class _SessionPreview extends StatelessWidget {
