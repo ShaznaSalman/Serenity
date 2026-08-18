@@ -318,3 +318,23 @@ class _NextSession extends ConsumerWidget {
                   return;
                 }
                 if (active != null) {
+                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                      content: Text('Finish or discard the workout in '
+                          'progress first.')));
+                  return;
+                }
+                final db = ref.read(databaseProvider);
+                final list = [
+                  for (final rx in items)
+                    if (exByKey[rx.key] case final ex?) (ex.id, rx),
+                ];
+                final id = await db.startProgramSession(
+                    enrollment.id, sessionLabel(program, w, d), list);
+                if (context.mounted) context.push('/body/workout/$id');
+              },
+              icon: Icon(pendingOpen ? Icons.play_circle : Icons.play_arrow),
+              label: Text(pendingOpen ? 'Resume session' : 'Start session'),
+            ),
+          ],
+        ),
+      ),
