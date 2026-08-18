@@ -278,3 +278,43 @@ class _NextSession extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final exByKey = ref.watch(exercisesByKeyProvider);
+    final maxes = ref.watch(oneRepMaxesByKeyProvider);
+    final active = ref.watch(activeWorkoutProvider).value;
+    final w = enrollment.week, d = enrollment.day;
+    final items = prescribe(program, w, d, maxes);
+    final done = w * program.days.length + d;
+    final pendingOpen =
+        active != null && active.id == enrollment.pendingWorkoutId;
+
+    return Card(
+      color: Theme.of(context).colorScheme.primaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Next session', style: Theme.of(context).textTheme.labelLarge),
+            Text(sessionLabel(program, w, d),
+                style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 8),
+            LinearProgressIndicator(
+              value: done / program.sessions,
+              minHeight: 6,
+              borderRadius: BorderRadius.circular(6),
+            ),
+            Text('$done of ${program.sessions} sessions done',
+                style: Theme.of(context).textTheme.bodySmall),
+            const SizedBox(height: 8),
+            for (final rx in items)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 2),
+                child: Text('• ${exByKey[rx.key]?.name ?? rx.key}: ${describeRx(rx)}'),
+              ),
+            const SizedBox(height: 12),
+            FilledButton.icon(
+              onPressed: () async {
+                if (pendingOpen) {
+                  context.push('/body/workout/${active.id}');
+                  return;
+                }
+                if (active != null) {
