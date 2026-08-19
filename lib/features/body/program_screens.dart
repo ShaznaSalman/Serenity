@@ -358,3 +358,27 @@ String formatPercent(double fraction) {
 }
 
 class _SessionPreview extends StatelessWidget {
+  const _SessionPreview({
+    required this.title,
+    required this.items,
+    required this.exByKey,
+    required this.done,
+  });
+  final String title;
+  final List<Prescription> items;
+  final Map<String, Exercise> exByKey;
+  final bool done;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      contentPadding: const EdgeInsets.only(left: 8),
+      leading: Icon(done ? Icons.check_circle : Icons.circle_outlined,
+          color: done ? Theme.of(context).colorScheme.primary : null),
+      title: Text(title),
+      subtitle: Text(items
+          .map((rx) => '${exByKey[rx.key]?.name ?? rx.key}: ${describeRx(rx)}')
+          .join('\n')),
+    );
+  }
+}
