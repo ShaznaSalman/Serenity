@@ -18,3 +18,23 @@ bool isMainWork(Exercise e) =>
     e.kind != 'distance_time';
 
 /// Muscle groups offered in the generator, mapped to library muscles.
+const targetGroups = <String, Set<String>>{
+  'Full body': {},
+  'Chest': {'chest'},
+  'Back': {'upper_back', 'lats', 'lower_back', 'traps', 'rear_delts'},
+  'Shoulders': {'shoulders', 'rear_delts'},
+  'Arms': {'biceps', 'triceps', 'forearms'},
+  'Core': {'abs', 'obliques'},
+  'Glutes': {'glutes', 'abductors'},
+  'Legs': {'quads', 'hamstrings', 'adductors', 'calves'},
+  'Cardio': {'cardio', 'full_body'},
+};
+
+/// One generated exercise with its prescription.
+class GeneratedItem {
+  const GeneratedItem(this.exercise, this.sets, {this.reps, this.seconds});
+  final Exercise exercise;
+  final int sets;
+  final int? reps;
+  final int? seconds;
+}
