@@ -58,3 +58,23 @@ List<GeneratedItem> generateWorkout({
       .where((e) => isMainWork(e) && allowed.contains(e.equipment) && !e.archived)
       .toList();
 
+  // Muscles to cycle through; "Full body" (or nothing) means a balanced mix.
+  final wanted = groups.isEmpty || groups.contains('Full body')
+      ? const ['Legs', 'Chest', 'Back', 'Core', 'Glutes', 'Shoulders', 'Arms']
+      : groups.where(targetGroups.containsKey).toList();
+
+  final byGroup = <String, List<Exercise>>{
+    for (final g in wanted)
+      g: (pool.where((e) => targetGroups[g]!.contains(e.primaryMuscle)).toList()
+        ..shuffle(rnd)),
+  };
+  final count = exerciseCountFor(minutes);
+  final picked = <Exercise>[];
+  var round = 0;
+  while (picked.length < count) {
+    var addedThisRound = false;
+    for (final g in wanted) {
+      if (picked.length >= count) break;
+      final list = byGroup[g]!;
+      final next = list.where((e) => !picked.contains(e)).firstOrNull;
+      if (next != null) {
