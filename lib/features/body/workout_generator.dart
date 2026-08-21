@@ -78,3 +78,23 @@ List<GeneratedItem> generateWorkout({
       final list = byGroup[g]!;
       final next = list.where((e) => !picked.contains(e)).firstOrNull;
       if (next != null) {
+        picked.add(next);
+        addedThisRound = true;
+      }
+    }
+    if (!addedThisRound || ++round > 20) break; // pool exhausted
+  }
+
+  return [
+    for (final e in picked)
+      switch (e.kind) {
+        'time' => GeneratedItem(e, 3, seconds: 30),
+        'weight_reps' => GeneratedItem(e, 3, reps: 10),
+        _ => GeneratedItem(e, 3, reps: e.primaryMuscle == 'cardio' ? 20 : 12),
+      },
+  ];
+}
+
+/// A replacement for [current] working the same muscle, from the same pool.
+Exercise? swapFor(Exercise current, List<GeneratedItem> plan,
+    List<Exercise> library, Set<String> equipment, int seed) {
