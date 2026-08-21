@@ -38,3 +38,23 @@ class GeneratedItem {
   final int? reps;
   final int? seconds;
 }
+
+/// Roughly how many exercises fit in [minutes] (3 sets each with rest).
+int exerciseCountFor(int minutes) => (minutes / 4).round().clamp(3, 12);
+
+/// Builds a workout from [library] using only [equipment] (household items
+/// count when bodyweight is chosen), spread across [groups].
+/// Deterministic for a given [seed], so "shuffle" just changes the seed.
+List<GeneratedItem> generateWorkout({
+  required List<Exercise> library,
+  required Set<String> equipment,
+  required Set<String> groups,
+  required int minutes,
+  int seed = 0,
+}) {
+  final rnd = math.Random(seed);
+  final allowed = {...equipment, if (equipment.contains('none')) ...householdEquipment};
+  final pool = library
+      .where((e) => isMainWork(e) && allowed.contains(e.equipment) && !e.archived)
+      .toList();
+
