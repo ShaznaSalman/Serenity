@@ -98,3 +98,15 @@ List<GeneratedItem> generateWorkout({
 /// A replacement for [current] working the same muscle, from the same pool.
 Exercise? swapFor(Exercise current, List<GeneratedItem> plan,
     List<Exercise> library, Set<String> equipment, int seed) {
+  final allowed = {...equipment, if (equipment.contains('none')) ...householdEquipment};
+  final used = plan.map((p) => p.exercise.id).toSet();
+  final options = library
+      .where((e) =>
+          isMainWork(e) &&
+          allowed.contains(e.equipment) &&
+          e.primaryMuscle == current.primaryMuscle &&
+          !used.contains(e.id))
+      .toList()
+    ..shuffle(math.Random(seed));
+  return options.firstOrNull;
+}
