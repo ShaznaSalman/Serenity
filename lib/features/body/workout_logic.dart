@@ -18,3 +18,23 @@ double setVolume(WorkoutSet s) => (s.weight ?? 0) * (s.reps ?? 0);
 enum PrKind { weight, oneRepMax, volume, reps, time }
 
 extension PrKindLabel on PrKind {
+  String get label => switch (this) {
+        PrKind.weight => 'Heaviest weight',
+        PrKind.oneRepMax => 'Best estimated 1RM',
+        PrKind.volume => 'Best set volume',
+        PrKind.reps => 'Most reps',
+        PrKind.time => 'Longest hold',
+      };
+}
+
+/// Best values reached so far for one exercise.
+class PersonalBests {
+  const PersonalBests({
+    this.weight,
+    this.oneRepMax,
+    this.volume,
+    this.reps,
+    this.seconds,
+  });
+  final double? weight;
+  final double? oneRepMax;
