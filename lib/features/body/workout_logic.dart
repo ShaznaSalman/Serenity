@@ -38,3 +38,23 @@ class PersonalBests {
   });
   final double? weight;
   final double? oneRepMax;
+  final double? volume;
+  final int? reps;
+  final int? seconds;
+
+  static PersonalBests of(Iterable<WorkoutSet> sets) {
+    double? w, orm, vol;
+    int? reps, secs;
+    double? maxD(double? a, double? b) =>
+        a == null ? b : (b == null ? a : math.max(a, b));
+    int? maxI(int? a, int? b) =>
+        a == null ? b : (b == null ? a : math.max(a, b));
+    for (final s in sets) {
+      if (!s.done || s.setType == 'warmup') continue;
+      if ((s.weight ?? 0) > 0) w = maxD(w, s.weight);
+      orm = maxD(orm, estimateOneRepMax(s.weight, s.reps));
+      final v = setVolume(s);
+      if (v > 0) vol = maxD(vol, v);
+      if ((s.reps ?? 0) > 0) reps = maxI(reps, s.reps);
+      if ((s.seconds ?? 0) > 0) secs = maxI(secs, s.seconds);
+    }
