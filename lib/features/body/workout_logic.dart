@@ -78,3 +78,23 @@ Set<PrKind> recordsBeaten(WorkoutSet set, PersonalBests before, String kind) {
       }
       if (beats(setVolume(set), before.volume)) out.add(PrKind.volume);
     case 'reps':
+      if (beats(set.reps, before.reps)) out.add(PrKind.reps);
+    case 'time':
+      if (beats(set.seconds, before.seconds)) out.add(PrKind.time);
+  }
+  return out;
+}
+
+/// Warm-up ramp toward a [working] weight: empty bar, then 50/70/85 %.
+/// Weights are rounded to [step] and never go below [barWeight].
+List<({double weight, int reps})> warmupSets(double working,
+    {double barWeight = 20, double step = 2.5}) {
+  if (working <= barWeight) return const [];
+  double round(double w) => math.max(barWeight, (w / step).round() * step);
+  final ramp = <({double weight, int reps})>[(weight: barWeight, reps: 10)];
+  for (final (pct, reps) in [(0.5, 5), (0.7, 3), (0.85, 1)]) {
+    final w = round(working * pct);
+    if (w > ramp.last.weight && w < working) {
+      ramp.add((weight: w, reps: reps));
+    }
+  }
