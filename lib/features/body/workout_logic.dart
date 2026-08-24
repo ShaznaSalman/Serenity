@@ -58,3 +58,23 @@ class PersonalBests {
       if ((s.reps ?? 0) > 0) reps = maxI(reps, s.reps);
       if ((s.seconds ?? 0) > 0) secs = maxI(secs, s.seconds);
     }
+    return PersonalBests(
+        weight: w, oneRepMax: orm, volume: vol, reps: reps, seconds: secs);
+  }
+}
+
+/// Which records [set] beats compared to [before] (bests from earlier
+/// workouts). A first-ever set doesn't count as a record.
+Set<PrKind> recordsBeaten(WorkoutSet set, PersonalBests before, String kind) {
+  if (!set.done || set.setType == 'warmup') return const {};
+  final out = <PrKind>{};
+  bool beats(num? now, num? best) =>
+      now != null && now > 0 && best != null && now > best;
+  switch (kind) {
+    case 'weight_reps':
+      if (beats(set.weight, before.weight)) out.add(PrKind.weight);
+      if (beats(estimateOneRepMax(set.weight, set.reps), before.oneRepMax)) {
+        out.add(PrKind.oneRepMax);
+      }
+      if (beats(setVolume(set), before.volume)) out.add(PrKind.volume);
+    case 'reps':
