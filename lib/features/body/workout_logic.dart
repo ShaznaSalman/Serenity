@@ -118,3 +118,23 @@ List<({double weight, int reps})> warmupSets(double working,
       perSideLeft -= p;
     }
   }
+  return (perSide: out, remainder: perSideLeft * 2);
+}
+
+String formatWeight(double? kg) {
+  if (kg == null) return '';
+  return kg == kg.roundToDouble()
+      ? kg.toStringAsFixed(0)
+      : kg.toStringAsFixed(kg * 10 == (kg * 10).roundToDouble() ? 1 : 2);
+}
+
+String formatSeconds(int s) {
+  final m = s ~/ 60, r = s % 60;
+  if (m == 0) return '${r}s';
+  return r == 0 ? '${m}m' : '${m}m ${r}s';
+}
+
+/// One-line summary of a set for history lists ("60 kg × 8", "45s").
+String describeSet(WorkoutSet s, String kind) {
+  final parts = <String>[];
+  switch (kind) {
