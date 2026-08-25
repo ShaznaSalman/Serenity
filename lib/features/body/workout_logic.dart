@@ -98,3 +98,23 @@ List<({double weight, int reps})> warmupSets(double working,
       ramp.add((weight: w, reps: reps));
     }
   }
+  return ramp;
+}
+
+/// Plates per side to load [target] on a bar of [bar] kg, greedily from
+/// the heaviest of [plates]. [remainder] is what couldn't be matched.
+({List<double> perSide, double remainder}) platesFor(
+  double target, {
+  double bar = 20,
+  List<double> plates = const [25, 20, 15, 10, 5, 2.5, 1.25],
+}) {
+  var perSideLeft = (target - bar) / 2;
+  if (perSideLeft <= 0) return (perSide: const [], remainder: 0);
+  final sorted = [...plates]..sort((a, b) => b.compareTo(a));
+  final out = <double>[];
+  for (final p in sorted) {
+    while (perSideLeft + 1e-9 >= p) {
+      out.add(p);
+      perSideLeft -= p;
+    }
+  }
