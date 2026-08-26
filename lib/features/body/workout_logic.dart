@@ -138,3 +138,21 @@ String formatSeconds(int s) {
 String describeSet(WorkoutSet s, String kind) {
   final parts = <String>[];
   switch (kind) {
+    case 'weight_reps':
+      parts.add('${formatWeight(s.weight ?? 0)} kg × ${s.reps ?? 0}');
+    case 'reps':
+      parts.add('${s.reps ?? 0} reps');
+    case 'time':
+      parts.add(formatSeconds(s.seconds ?? 0));
+    case 'distance_time':
+      if (s.distanceKm != null) parts.add('${formatWeight(s.distanceKm)} km');
+      if (s.seconds != null) parts.add(formatSeconds(s.seconds!));
+  }
+  if (s.setType == 'warmup') parts.add('(warm-up)');
+  return parts.join(' · ');
+}
+
+/// Total volume (kg) of a workout's done, non-warm-up sets.
+double workoutVolume(Iterable<WorkoutSet> sets) => sets
+    .where((s) => s.done && s.setType != 'warmup')
+    .fold(0.0, (v, s) => v + setVolume(s));
