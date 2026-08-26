@@ -18,3 +18,23 @@ class PlanDef {
   const PlanDef(this.name, this.color, this.slots, {this.note});
   final String name;
   final int color;
+  final String? note;
+  final List<PlanSlot> slots;
+}
+
+/// Starter plans built from the user's own workout plan.
+const starterPlans = <PlanDef>[
+  PlanDef('Warm-up', 0xFFE9A23B, note: '10 minutes before every workout', [
+    PlanSlot('march_in_place', sets: 1, seconds: 60, rest: 10),
+    PlanSlot('arm_circles', sets: 1, reps: 10, rest: 10,
+        note: '10 forward, 10 backward'),
+    PlanSlot('leg_swings', sets: 1, reps: 10, rest: 10, note: 'Each leg'),
+    PlanSlot('jumping_jacks', sets: 1, reps: 20, rest: 10),
+    PlanSlot('bodyweight_squat', sets: 1, reps: 10, rest: 10),
+    PlanSlot('lunge_with_reach', sets: 1, reps: 10, rest: 10,
+        note: 'Each leg'),
+    PlanSlot('torso_twists', sets: 1, reps: 10, rest: 10, note: 'Each side'),
+  ]),
+  PlanDef('Full-body stretch', 0xFF8BAA4B, note: '10 minutes after training', [
+    PlanSlot('hamstring_stretch', sets: 2, seconds: 30, rest: 5,
+        note: 'One set per leg'),
