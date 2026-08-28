@@ -58,3 +58,23 @@ const starterPlans = <PlanDef>[
     PlanSlot('leg_raise', reps: 12),
     PlanSlot('mountain_climbers', reps: 20, note: '1 rep = 1 leg'),
     PlanSlot('russian_twist', reps: 14),
+    PlanSlot('plank', seconds: 30),
+    PlanSlot('side_plank', sets: 2, seconds: 30, note: 'Each side'),
+  ]),
+  PlanDef('Lower body', 0xFF3E8ED0, [
+    PlanSlot('bodyweight_squat', reps: 15, note: 'Drive through your heels'),
+    PlanSlot('side_leg_raise', reps: 12, note: 'Each side'),
+    PlanSlot('step_up', reps: 12),
+    PlanSlot('glute_bridge', reps: 15),
+    PlanSlot('thigh_squeeze', sets: 2, seconds: 30),
+  ]),
+  PlanDef('Upper body', 0xFF6C63B5, [
+    PlanSlot('knee_push_up', reps: 10),
+    PlanSlot('band_row', reps: 12),
+    PlanSlot('shoulder_press_db', reps: 12),
+    PlanSlot('tricep_dip', reps: 10),
+    PlanSlot('bicep_curl', reps: 12),
+    PlanSlot('machine_crunch', reps: 15),
+  ]),
+  PlanDef('Elliptical intervals', 0xFF4E9B8F,
+      note: '3 min easy · 7 × (1 min fast, 1 min slow) · 2 min cool-down', [
