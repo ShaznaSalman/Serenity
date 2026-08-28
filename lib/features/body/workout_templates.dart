@@ -78,3 +78,23 @@ const starterPlans = <PlanDef>[
   ]),
   PlanDef('Elliptical intervals', 0xFF4E9B8F,
       note: '3 min easy · 7 × (1 min fast, 1 min slow) · 2 min cool-down', [
+    PlanSlot('elliptical', sets: 1, seconds: 15 * 60, rest: 0),
+  ]),
+  PlanDef('Evening full-body burn', 0xFFB5679E, note: '30 minutes', [
+    PlanSlot('elliptical', sets: 1, seconds: 15 * 60, rest: 60,
+        note: 'Steady pace, use the arm handles'),
+    PlanSlot('wall_push_up', sets: 1, reps: 50, rest: 30),
+    PlanSlot('arm_raises', sets: 1, reps: 50, rest: 30),
+    PlanSlot('tricep_dip', sets: 1, reps: 50, rest: 30),
+    PlanSlot('plank', sets: 1, seconds: 50, rest: 30),
+    PlanSlot('toe_touches', sets: 1, reps: 50, rest: 30),
+    PlanSlot('glute_bridge', sets: 1, reps: 50, rest: 30),
+    PlanSlot('standing_oblique_crunch', sets: 1, reps: 50, rest: 30,
+        note: '25 each side'),
+    PlanSlot('mountain_climbers', sets: 1, reps: 50, rest: 0,
+        note: 'Optional'),
+  ]),
+  PlanDef('Skipping', 0xFF7A7A7A, note: 'Morning and evening', [
+    PlanSlot('skipping', sets: 1, seconds: 5 * 60, rest: 0),
+  ]),
+];
