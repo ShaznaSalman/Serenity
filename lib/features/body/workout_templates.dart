@@ -98,3 +98,23 @@ const starterPlans = <PlanDef>[
     PlanSlot('skipping', sets: 1, seconds: 5 * 60, rest: 0),
   ]),
 ];
+
+/// Installs [plan] as a workout template. Returns its id.
+Future<int> installPlan(AppDatabase db, PlanDef plan) async {
+  final slots = <TemplateExercisesCompanion>[];
+  for (final s in plan.slots) {
+    final ex = await db.exerciseByKey(s.key);
+    if (ex == null) {
+      throw StateError('Starter plan "${plan.name}" uses unknown exercise ${s.key}');
+    }
+    slots.add(TemplateExercisesCompanion.insert(
+      templateId: 0, // replaced by createWorkoutTemplate
+      exerciseId: ex.id,
+      position: 0, // replaced by createWorkoutTemplate
+      sets: Value(s.sets),
+      targetReps: Value(s.reps),
+      targetSeconds: Value(s.seconds),
+      restSeconds: Value(s.rest),
+      note: Value(s.note),
+    ));
+  }
