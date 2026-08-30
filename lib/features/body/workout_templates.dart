@@ -118,3 +118,13 @@ Future<int> installPlan(AppDatabase db, PlanDef plan) async {
       note: Value(s.note),
     ));
   }
+  return db.createWorkoutTemplate(
+    WorkoutTemplatesCompanion.insert(
+      name: plan.name,
+      colorValue: plan.color,
+      createdAt: DateTime.now(),
+      note: Value(plan.note),
+    ),
+    slots,
+  );
+}
