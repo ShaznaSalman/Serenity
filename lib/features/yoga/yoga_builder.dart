@@ -18,3 +18,23 @@ YogaFlow buildYogaSession({
   Set<String> focus = const {},
   bool beginner = true,
   int seed = 0,
+}) {
+  final rnd = math.Random(seed);
+  final budget = minutes * 60;
+  final hold = holdSeconds(style);
+  final gentle = style == 'yin' || style == 'restorative';
+  final maxIntensity = gentle ? 1 : (beginner ? 2 : 3);
+  final steps = <FlowStep>[];
+  final used = <String>{};
+  int total() => steps.fold(0, (s, x) => s + x.seconds);
+
+  void add(YogaPose p, int seconds) {
+    used.add(p.key);
+    if (p.sided) {
+      steps.addAll(bothSides(p.key, seconds));
+    } else {
+      steps.add(FlowStep(p.key, seconds));
+    }
+  }
+
+  int cost(YogaPose p, int seconds) => p.sided ? seconds * 2 : seconds;
