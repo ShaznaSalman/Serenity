@@ -38,3 +38,23 @@ YogaFlow buildYogaSession({
   }
 
   int cost(YogaPose p, int seconds) => p.sided ? seconds * 2 : seconds;
+
+  double score(YogaPose p) =>
+      p.focus.intersection(focus).length * 2 + rnd.nextDouble();
+
+  List<YogaPose> ranked(bool Function(YogaPose) where) {
+    final list = yogaPoses
+        .where((p) => !used.contains(p.key) && p.intensity <= maxIntensity && where(p))
+        .map((p) => (p, score(p)))
+        .toList()
+      ..sort((a, b) => b.$2.compareTo(a.$2));
+    return [for (final e in list) e.$1];
+  }
+
+  // Savasana time is reserved up front and gets any leftover at the end.
+  final savasana = math.max(gentle ? 180 : 120, (budget * (gentle ? 0.15 : 0.1)).round());
+
+  // 1. Centering.
+  add(yogaPoseByKey['easy_seat']!, gentle ? 120 : 60);
+  if (gentle && minutes >= 30) {
+    add(yogaPoseByKey['box_breathing']!, 120);
