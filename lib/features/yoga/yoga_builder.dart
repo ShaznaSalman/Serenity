@@ -58,3 +58,43 @@ YogaFlow buildYogaSession({
   add(yogaPoseByKey['easy_seat']!, gentle ? 120 : 60);
   if (gentle && minutes >= 30) {
     add(yogaPoseByKey['box_breathing']!, 120);
+  }
+
+  if (!gentle) {
+    // 2. Warm-up.
+    add(yogaPoseByKey['cat_cow']!, 60);
+    add(yogaPoseByKey['downward_dog']!, hold);
+    final extraWarm = ranked((p) => p.role == PoseRole.warmup).firstOrNull;
+    if (extraWarm != null) add(extraWarm, hold);
+
+    // 3. Main: standing then floor work, leaving room for cool-down.
+    const cooldownReserve = 3 * 60;
+    final link = [
+      const FlowStep('plank', 10),
+      if (!beginner) const FlowStep('low_plank', 5),
+      const FlowStep('cobra', 10),
+      const FlowStep('downward_dog', 15),
+    ];
+    final linkCost = link.fold(0, (s, x) => s + x.seconds);
+    for (final role in [PoseRole.standing, PoseRole.floor]) {
+      for (final p in ranked((p) => p.role == role)) {
+        final c = cost(p, hold) +
+            (style == 'vinyasa' && role == PoseRole.standing ? linkCost : 0);
+        if (total() + c + cooldownReserve + savasana > budget) continue;
+        add(p, hold);
+        if (style == 'vinyasa' && role == PoseRole.standing) {
+          steps.addAll(link);
+        }
+        // Keep standing work to about half the session.
+        if (role == PoseRole.standing && total() > budget * 0.55) break;
+      }
+    }
+
+    // 4. Cool-down.
+    for (final p in ranked((p) => p.role == PoseRole.cooldown && p.key != 'legs_up_wall')) {
+      if (total() + cost(p, hold) + savasana > budget) continue;
+      add(p, hold);
+    }
+  } else {
+    // Yin / restorative: long, passive floor holds.
+    for (final p in ranked((p) =>
