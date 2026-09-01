@@ -98,3 +98,23 @@ YogaFlow buildYogaSession({
   } else {
     // Yin / restorative: long, passive floor holds.
     for (final p in ranked((p) =>
+        p.yin && (p.role == PoseRole.floor || p.role == PoseRole.cooldown))) {
+      if (total() + cost(p, hold) + savasana > budget) {
+        // Try a shorter hold before giving up on this pose.
+        final shorter = (hold * 0.6).round();
+        if (total() + cost(p, shorter) + savasana <= budget) add(p, shorter);
+        continue;
+      }
+      add(p, hold);
+    }
+  }
+
+  // 5. Rest, absorbing whatever time is left.
+  final left = budget - total();
+  steps.add(FlowStep('corpse', math.max(savasana, left)));
+
+  final focusName = focus.isEmpty
+      ? ''
+      : ' · ${focus.map((f) => yogaFocusLabels[f] ?? f).join(', ')}';
+  return YogaFlow(
+    'built',
