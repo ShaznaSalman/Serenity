@@ -118,3 +118,9 @@ YogaFlow buildYogaSession({
       : ' · ${focus.map((f) => yogaFocusLabels[f] ?? f).join(', ')}';
   return YogaFlow(
     'built',
+    '$minutes-min ${yogaStyleLabels[style] ?? style}$focusName',
+    'Built for you just now.',
+    steps,
+    style: style,
+  );
+}
