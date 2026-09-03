@@ -38,3 +38,23 @@ class YogaPose {
     this.intensity = 1,
     this.sided = false,
     this.yin = false,
+  });
+  final String key;
+  final String name;
+  final String? sanskrit;
+  final PoseRole role;
+  final List<String> steps;
+
+  /// Short breathing cue, spoken by the voice guide.
+  final String? breath;
+  final Set<String> focus;
+
+  /// 1 gentle … 3 strong.
+  final int intensity;
+
+  /// Done once per side.
+  final bool sided;
+
+  /// Suitable for long, passive floor holds (Yin / Restorative).
+  final bool yin;
+}
