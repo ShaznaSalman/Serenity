@@ -58,3 +58,23 @@ class YogaPose {
   /// Suitable for long, passive floor holds (Yin / Restorative).
   final bool yin;
 }
+
+const yogaPoses = <YogaPose>[
+  // -------------------------------------------------------------- Centering
+  YogaPose('easy_seat', 'Easy Seat', PoseRole.centering, [
+    'Sit cross-legged on a cushion so your knees are lower than your hips.',
+    'Lengthen your spine and rest your hands on your knees.',
+    'Close your eyes and let your breath slow down.',
+  ], sanskrit: 'Sukhasana', breath: 'Breathe slowly through your nose.',
+      focus: {'relax'}, yin: true),
+  YogaPose('prayer_pose', 'Prayer Pose', PoseRole.centering, [
+    'Stand straight with your feet together.',
+    'Bring your palms together at your chest.',
+    'Keep your breathing normal and relaxed.',
+  ], sanskrit: 'Pranamasana', breath: 'Breathe normally.', focus: {'relax'}),
+  YogaPose('mountain', 'Mountain Pose', PoseRole.centering, [
+    'Stand tall with feet hip-width apart, weight even.',
+    'Relax your shoulders down, arms by your sides.',
+    'Lift through the crown of your head.',
+  ], sanskrit: 'Tadasana', breath: 'Breathe evenly.', focus: {'balance'}),
+
