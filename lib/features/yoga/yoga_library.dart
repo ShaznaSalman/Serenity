@@ -18,3 +18,23 @@ const yogaFocusLabels = <String, String>{
 
 const yogaStyleLabels = <String, String>{
   'vinyasa': 'Vinyasa',
+  'hatha': 'Hatha',
+  'yin': 'Yin',
+  'restorative': 'Restorative',
+};
+
+/// Where a pose fits in a session.
+enum PoseRole { centering, warmup, standing, floor, cooldown, rest, face, breath }
+
+class YogaPose {
+  const YogaPose(
+    this.key,
+    this.name,
+    this.role,
+    this.steps, {
+    this.sanskrit,
+    this.breath,
+    this.focus = const {},
+    this.intensity = 1,
+    this.sided = false,
+    this.yin = false,
