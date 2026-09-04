@@ -138,3 +138,23 @@ const yogaPoses = <YogaPose>[
       focus: {'legs', 'core'}, intensity: 2),
   YogaPose('warrior_1', 'Warrior I', PoseRole.standing, [
     'Lunge forward with your arms overhead.',
+    'Square your hips toward the front.',
+    'Inhale to lift, exhale to sink.',
+  ], sanskrit: 'Virabhadrasana I', breath: 'Inhale lift, exhale sink.',
+      focus: {'legs', 'hips'}, intensity: 2, sided: true),
+  YogaPose('warrior_2', 'Warrior II', PoseRole.standing, [
+    'From Warrior I, open your hips to the side.',
+    'Stretch your arms wide and look over the front hand.',
+    'Exhale and sink into the front knee.',
+  ], sanskrit: 'Virabhadrasana II', breath: 'Exhale and sink.',
+      focus: {'legs', 'hips'}, intensity: 2, sided: true),
+  YogaPose('extended_side_angle', 'Extended Side Angle', PoseRole.standing, [
+    'Bend your front knee deeply.',
+    'Rest your forearm on the thigh and reach the other arm overhead.',
+    'Make one long diagonal line from back heel to fingertips.',
+  ], sanskrit: 'Utthita Parsvakonasana',
+      breath: 'Inhale lengthen, exhale deepen.',
+      focus: {'legs', 'hips', 'core'}, intensity: 2, sided: true),
+  YogaPose('triangle', 'Triangle Pose', PoseRole.standing, [
+    'With straight legs, reach forward over the front leg.',
+    'Tilt sideways, hand to shin or floor, other arm up.',
