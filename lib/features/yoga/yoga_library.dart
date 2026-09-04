@@ -98,3 +98,23 @@ const yogaPoses = <YogaPose>[
     'Bend your knees as much as you need.',
   ], sanskrit: 'Padahastasana', breath: 'Exhale as you fold.',
       focus: {'hamstrings', 'lower_back'}),
+  YogaPose('equestrian', 'Equestrian Pose', PoseRole.warmup, [
+    'Step one leg back, lowering the knee.',
+    'Bend the front knee over the ankle.',
+    'Lift your chest and look forward.',
+  ], sanskrit: 'Ashwa Sanchalanasana', breath: 'Inhale and lift your chest.',
+      focus: {'hips', 'legs'}, sided: true),
+  YogaPose('downward_dog', 'Downward Dog', PoseRole.warmup, [
+    'From all fours, tuck your toes and lift your hips into an inverted V.',
+    'Press your hands down and lengthen your spine.',
+    'Let your heels sink toward the floor.',
+  ], sanskrit: 'Adho Mukha Svanasana', breath: 'Take long, deep breaths.',
+      focus: {'hamstrings', 'shoulders'}, intensity: 2),
+  YogaPose('puppy', 'Puppy Pose', PoseRole.warmup, [
+    'From all fours, walk your hands forward.',
+    'Keep your hips over your knees and lower your chest.',
+    'Rest your forehead down and let your shoulders open.',
+  ], sanskrit: 'Uttana Shishosana', breath: 'Breathe into your upper back.',
+      focus: {'shoulders', 'backbend'}),
+  YogaPose('low_lunge', 'Low Lunge', PoseRole.warmup, [
+    'Step one foot forward between your hands, back knee down.',
