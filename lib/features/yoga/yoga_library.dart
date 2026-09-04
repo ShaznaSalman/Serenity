@@ -78,3 +78,23 @@ const yogaPoses = <YogaPose>[
     'Lift through the crown of your head.',
   ], sanskrit: 'Tadasana', breath: 'Breathe evenly.', focus: {'balance'}),
 
+  // -------------------------------------------------------------- Warm-up
+  YogaPose('cat_cow', 'Cat–Cow', PoseRole.warmup, [
+    'Come onto all fours.',
+    'Inhale and arch your back, lifting your head (cow).',
+    'Exhale and round your spine, tucking your chin (cat). Repeat slowly.',
+  ], sanskrit: 'Marjaryasana–Bitilasana',
+      breath: 'Inhale to arch, exhale to round.',
+      focus: {'lower_back', 'backbend'}),
+  YogaPose('raised_arms', 'Raised Arms Pose', PoseRole.warmup, [
+    'Stand straight.',
+    'Inhale and stretch both arms overhead, bending slightly backward.',
+    'Keep your legs strong and your neck long.',
+  ], sanskrit: 'Hastauttanasana', breath: 'Inhale as you reach up.',
+      focus: {'shoulders', 'backbend'}),
+  YogaPose('standing_forward_bend', 'Standing Forward Bend', PoseRole.warmup, [
+    'From standing, exhale and fold forward from the hips.',
+    'Reach your hands toward your toes or the floor.',
+    'Bend your knees as much as you need.',
+  ], sanskrit: 'Padahastasana', breath: 'Exhale as you fold.',
+      focus: {'hamstrings', 'lower_back'}),
