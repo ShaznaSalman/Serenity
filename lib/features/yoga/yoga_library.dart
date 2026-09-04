@@ -118,3 +118,23 @@ const yogaPoses = <YogaPose>[
       focus: {'shoulders', 'backbend'}),
   YogaPose('low_lunge', 'Low Lunge', PoseRole.warmup, [
     'Step one foot forward between your hands, back knee down.',
+    'Sink your hips forward and down.',
+    'Lift your chest; raise your arms if it feels good.',
+  ], sanskrit: 'Anjaneyasana', breath: 'Exhale to sink a little deeper.',
+      focus: {'hips', 'legs'}, sided: true),
+  YogaPose('thread_needle', 'Thread the Needle', PoseRole.warmup, [
+    'From all fours, slide one arm under the other, palm up.',
+    'Rest that shoulder and the side of your head down.',
+    'Keep your hips over your knees.',
+  ], breath: 'Breathe into the back of your shoulder.',
+      focus: {'shoulders'}, sided: true),
+
+  // -------------------------------------------------------------- Standing
+  YogaPose('chair', 'Chair Pose', PoseRole.standing, [
+    'Bend your knees as if sitting in a chair.',
+    'Inhale and raise your arms overhead.',
+    'Keep your weight in your heels.',
+  ], sanskrit: 'Utkatasana', breath: 'Steady breaths; stay strong.',
+      focus: {'legs', 'core'}, intensity: 2),
+  YogaPose('warrior_1', 'Warrior I', PoseRole.standing, [
+    'Lunge forward with your arms overhead.',
