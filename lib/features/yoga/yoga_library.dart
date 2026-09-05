@@ -178,3 +178,23 @@ const yogaPoses = <YogaPose>[
     'Lift one leg straight back, arms reaching forward.',
     'Balance and breathe steadily.',
   ], sanskrit: 'Virabhadrasana III', breath: 'Breathe steadily.',
+      focus: {'balance', 'legs', 'core'}, intensity: 3, sided: true),
+  YogaPose('garland', 'Garland Pose', PoseRole.standing, [
+    'Squat low with your feet close together.',
+    'Press your palms together at your chest.',
+    'Use your elbows to gently press your knees apart.',
+  ], sanskrit: 'Malasana', breath: 'Breathe into your hips.',
+      focus: {'hips'}, intensity: 2),
+  YogaPose('plank', 'Plank Pose', PoseRole.standing, [
+    'Make a straight line from head to heels on palms and toes.',
+    'Engage your core.',
+    'Breathe normally.',
+  ], sanskrit: 'Phalakasana', breath: 'Breathe normally; stay strong.',
+      focus: {'core', 'shoulders'}, intensity: 2),
+  YogaPose('side_plank', 'Side Plank', PoseRole.standing, [
+    'Balance on one hand and the outer edge of your foot.',
+    'Keep your body in a straight diagonal line.',
+    'Hold, then switch sides.',
+  ], sanskrit: 'Vasisthasana', breath: 'Steady breaths.',
+      focus: {'core', 'balance'}, intensity: 3, sided: true),
+  YogaPose('low_plank', 'Low Plank', PoseRole.standing, [
