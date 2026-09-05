@@ -158,3 +158,23 @@ const yogaPoses = <YogaPose>[
   YogaPose('triangle', 'Triangle Pose', PoseRole.standing, [
     'With straight legs, reach forward over the front leg.',
     'Tilt sideways, hand to shin or floor, other arm up.',
+    'Keep both sides of your waist long.',
+  ], sanskrit: 'Trikonasana', breath: 'Inhale stretch, exhale deepen.',
+      focus: {'hamstrings', 'hips'}, intensity: 2, sided: true),
+  YogaPose('crescent_lunge', 'Crescent Lunge', PoseRole.standing, [
+    'Step one leg back with the heel lifted.',
+    'Bend the front knee deeply and lift your arms overhead.',
+    'Hold, then switch sides.',
+  ], sanskrit: 'Ashta Chandrasana', breath: 'Inhale and lift your arms.',
+      focus: {'legs', 'hips', 'balance'}, intensity: 2, sided: true),
+  YogaPose('tree', 'Tree Pose', PoseRole.standing, [
+    'Stand on one leg.',
+    'Place the other foot on your inner thigh or calf, never the knee.',
+    'Raise your palms overhead and breathe normally.',
+  ], sanskrit: 'Vrikshasana', breath: 'Breathe normally; fix your gaze.',
+      focus: {'balance', 'legs'}, sided: true),
+  YogaPose('warrior_3', 'Warrior III', PoseRole.standing, [
+    'Hinge forward from the hips.',
+    'Lift one leg straight back, arms reaching forward.',
+    'Balance and breathe steadily.',
+  ], sanskrit: 'Virabhadrasana III', breath: 'Breathe steadily.',
