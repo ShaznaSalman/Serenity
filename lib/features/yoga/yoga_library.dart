@@ -238,3 +238,23 @@ const yogaPoses = <YogaPose>[
       focus: {'backbend', 'shoulders'}, intensity: 3),
   YogaPose('dolphin', 'Dolphin Pose', PoseRole.floor, [
     'With forearms on the floor, lift your hips into an inverted V.',
+    'Keep your shoulders away from your ears.',
+    'Breathe deeply.',
+  ], breath: 'Breathe deeply.', focus: {'shoulders', 'core'}, intensity: 2),
+  YogaPose('camel', 'Camel Pose', PoseRole.floor, [
+    'Kneel with hips over knees.',
+    'Reach your hands back to your heels and lift your chest.',
+    'Keep your neck relaxed; don’t collapse the lower back.',
+  ], sanskrit: 'Ustrasana', breath: 'Inhale and lift the chest.',
+      focus: {'backbend'}, intensity: 3),
+  YogaPose('boat', 'Boat Pose', PoseRole.floor, [
+    'Balance on your sit bones.',
+    'Lift your legs and torso into a V.',
+    'Keep your spine straight and breathe normally.',
+  ], sanskrit: 'Navasana', breath: 'Breathe normally.',
+      focus: {'core', 'balance'}, intensity: 3),
+  YogaPose('seated_forward_bend', 'Seated Forward Bend', PoseRole.floor, [
+    'Sit with your legs extended.',
+    'Inhale and lengthen your spine.',
+    'Exhale and fold forward.',
+  ], sanskrit: 'Paschimottanasana', breath: 'Inhale lengthen, exhale fold.',
