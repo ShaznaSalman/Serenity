@@ -218,3 +218,23 @@ const yogaPoses = <YogaPose>[
       focus: {'shoulders', 'core'}, sided: true),
 
   // ------------------------------------------------------------ Floor work
+  YogaPose('cobra', 'Cobra Pose', PoseRole.floor, [
+    'Lie on your stomach, hands under your shoulders.',
+    'Inhale and lift your chest.',
+    'Keep your shoulders relaxed. Skip if you have back pain.',
+  ], sanskrit: 'Bhujangasana', breath: 'Inhale and lift.',
+      focus: {'backbend', 'lower_back'}),
+  YogaPose('sphinx', 'Sphinx Pose', PoseRole.floor, [
+    'Lie on your stomach, forearms down, elbows under shoulders.',
+    'Let your lower back soften.',
+    'Keep your neck long.',
+  ], sanskrit: 'Salamba Bhujangasana', breath: 'Breathe into your belly.',
+      focus: {'backbend', 'lower_back'}, yin: true),
+  YogaPose('bow', 'Bow Pose', PoseRole.floor, [
+    'Lie on your stomach and hold your ankles.',
+    'Inhale and lift your chest and thighs off the floor.',
+    'Hold, rest, and repeat.',
+  ], sanskrit: 'Dhanurasana', breath: 'Inhale to lift.',
+      focus: {'backbend', 'shoulders'}, intensity: 3),
+  YogaPose('dolphin', 'Dolphin Pose', PoseRole.floor, [
+    'With forearms on the floor, lift your hips into an inverted V.',
