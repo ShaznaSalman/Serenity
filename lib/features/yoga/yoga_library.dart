@@ -198,3 +198,23 @@ const yogaPoses = <YogaPose>[
   ], sanskrit: 'Vasisthasana', breath: 'Steady breaths.',
       focus: {'core', 'balance'}, intensity: 3, sided: true),
   YogaPose('low_plank', 'Low Plank', PoseRole.standing, [
+    'From Plank, exhale and lower halfway down.',
+    'Hug your elbows into your ribs.',
+    'Hold briefly, then move into Cobra.',
+  ], sanskrit: 'Chaturanga Dandasana', breath: 'Exhale as you lower.',
+      focus: {'core', 'shoulders'}, intensity: 3),
+  YogaPose('eight_limbed', 'Eight-Limbed Pose', PoseRole.standing, [
+    'From plank, lower your knees, chest and chin to the floor.',
+    'Keep your hips slightly lifted.',
+    'Elbows stay close to your body.',
+  ], sanskrit: 'Ashtanga Namaskara', breath: 'Exhale as you lower.',
+      focus: {'shoulders'}, intensity: 2),
+  YogaPose('standing_side_stretch', 'Standing Side Stretch', PoseRole.standing,
+      [
+    'Stand tall and reach both arms overhead.',
+    'Hold one wrist and lean gently to the side.',
+    'Keep both feet grounded.',
+  ], breath: 'Breathe into the stretched side.',
+      focus: {'shoulders', 'core'}, sided: true),
+
+  // ------------------------------------------------------------ Floor work
