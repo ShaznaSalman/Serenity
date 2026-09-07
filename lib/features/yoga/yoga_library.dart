@@ -258,3 +258,23 @@ const yogaPoses = <YogaPose>[
     'Inhale and lengthen your spine.',
     'Exhale and fold forward.',
   ], sanskrit: 'Paschimottanasana', breath: 'Inhale lengthen, exhale fold.',
+      focus: {'hamstrings', 'lower_back', 'relax'}, yin: true),
+  YogaPose('butterfly', 'Butterfly', PoseRole.floor, [
+    'Sit with the soles of your feet together, knees wide.',
+    'Hold your feet and sit tall.',
+    'Fold forward gently if it feels good.',
+  ], sanskrit: 'Baddha Konasana', breath: 'Let each exhale soften the hips.',
+      focus: {'hips'}, yin: true),
+  YogaPose('pigeon', 'Sleeping Pigeon', PoseRole.floor, [
+    'From all fours, bring one knee behind the same wrist.',
+    'Slide the other leg straight back.',
+    'Fold forward over the front leg.',
+  ], sanskrit: 'Eka Pada Rajakapotasana', breath: 'Breathe into the outer hip.',
+      focus: {'hips'}, intensity: 2, sided: true, yin: true),
+  YogaPose('seated_side_bend', 'Seated Side Bend', PoseRole.floor, [
+    'Sit cross-legged.',
+    'Place one hand down and reach the other arm over your head.',
+    'Keep both sit bones grounded.',
+  ], breath: 'Breathe into your side ribs.',
+      focus: {'shoulders', 'core'}, sided: true),
+
