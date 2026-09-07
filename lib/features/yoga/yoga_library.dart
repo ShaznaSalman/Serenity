@@ -278,3 +278,23 @@ const yogaPoses = <YogaPose>[
   ], breath: 'Breathe into your side ribs.',
       focus: {'shoulders', 'core'}, sided: true),
 
+  // ------------------------------------------------------------- Cool-down
+  YogaPose('bridge', 'Bridge Pose', PoseRole.cooldown, [
+    'Lie on your back, knees bent, feet flat.',
+    'Inhale and lift your hips; tuck your shoulders under.',
+    'Hold for 5–7 breaths.',
+  ], sanskrit: 'Setu Bandhasana', breath: 'Inhale to lift.',
+      focus: {'backbend', 'legs', 'lower_back'}),
+  YogaPose('wind_relieving', 'Wind-Relieving Pose', PoseRole.cooldown, [
+    'Lie on your back.',
+    'Hug one knee to your chest.',
+    'Exhale and press down gently. Switch sides.',
+  ], sanskrit: 'Pavanamuktasana', breath: 'Exhale and hug in.',
+      focus: {'lower_back', 'hips'}, sided: true),
+  YogaPose('supine_twist', 'Supine Twist', PoseRole.cooldown, [
+    'Lie on your back and draw one knee across your body.',
+    'Open your arms into a T.',
+    'Twist gently, then switch.',
+  ], sanskrit: 'Supta Matsyendrasana', breath: 'Exhale to soften into the twist.',
+      focus: {'lower_back', 'relax'}, sided: true, yin: true),
+  YogaPose('happy_baby', 'Happy Baby', PoseRole.cooldown, [
