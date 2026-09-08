@@ -298,3 +298,23 @@ const yogaPoses = <YogaPose>[
   ], sanskrit: 'Supta Matsyendrasana', breath: 'Exhale to soften into the twist.',
       focus: {'lower_back', 'relax'}, sided: true, yin: true),
   YogaPose('happy_baby', 'Happy Baby', PoseRole.cooldown, [
+    'Lie on your back and hold the outsides of your feet.',
+    'Draw your knees toward your armpits.',
+    'Rock gently side to side.',
+  ], sanskrit: 'Ananda Balasana', breath: 'Breathe slowly.',
+      focus: {'hips', 'lower_back'}, yin: true),
+  YogaPose('reclined_butterfly', 'Reclined Butterfly', PoseRole.cooldown, [
+    'Lie back with the soles of your feet together, knees wide.',
+    'Support your knees with pillows if you like.',
+    'Rest your hands on your belly.',
+  ], sanskrit: 'Supta Baddha Konasana', breath: 'Feel your belly rise and fall.',
+      focus: {'hips', 'relax'}, yin: true),
+  YogaPose('childs_pose', "Child's Pose", PoseRole.cooldown, [
+    'Sit back on your heels, knees wide.',
+    'Stretch your arms forward, forehead to the floor.',
+    'Breathe deeply to release your lower back.',
+  ], sanskrit: 'Balasana', breath: 'Breathe deeply into your back.',
+      focus: {'lower_back', 'relax'}, yin: true),
+  YogaPose('legs_up_wall', 'Legs Up the Wall', PoseRole.cooldown, [
+    'Lie close to a wall and rest your legs up on it.',
+    'Arms by your sides.',
