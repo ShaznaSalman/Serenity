@@ -318,3 +318,23 @@ const yogaPoses = <YogaPose>[
   YogaPose('legs_up_wall', 'Legs Up the Wall', PoseRole.cooldown, [
     'Lie close to a wall and rest your legs up on it.',
     'Arms by your sides.',
+    'Breathe slowly to calm your nervous system.',
+  ], sanskrit: 'Viparita Karani', breath: 'Breathe slowly.',
+      focus: {'relax', 'hamstrings'}, yin: true),
+
+  // ----------------------------------------------------------------- Rest
+  YogaPose('corpse', 'Corpse Pose', PoseRole.rest, [
+    'Lie still on your back, arms and legs relaxed.',
+    'Let your breath be natural.',
+    'Stay here for full relaxation.',
+  ], sanskrit: 'Savasana', breath: 'Let your breath be natural.',
+      focus: {'relax'}, yin: true),
+
+  // ------------------------------------------------------------ Breathing
+  YogaPose('box_breathing', 'Box Breathing', PoseRole.breath, [
+    'Sit or lie comfortably.',
+    'Inhale for 4 seconds, hold for 4.',
+    'Exhale for 4 seconds, hold for 4. Repeat.',
+  ], breath: 'In 4, hold 4, out 4, hold 4.', focus: {'relax'}),
+
+  // ---------------------------------------------------------------- Face
