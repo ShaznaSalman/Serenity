@@ -358,3 +358,23 @@ const yogaPoses = <YogaPose>[
     'Pucker your lips toward the ceiling.',
     'Hold for 5–10 seconds.',
   ], breath: 'Inhale as you pucker, exhale to relax.'),
+  YogaPose('forehead_smoother', 'Forehead Smoother', PoseRole.face, [
+    'Place your fingertips on your forehead.',
+    'Gently stretch the skin outward.',
+    'Hold, then release.',
+  ], breath: 'Inhale and hold, exhale to relax.'),
+  YogaPose('jaw_release', 'Jaw Release', PoseRole.face, [
+    'Move your jaw slowly to one side.',
+    'Then slowly to the other side.',
+    'Keep your face relaxed.',
+  ], breath: 'Inhale right, exhale left.'),
+  YogaPose('nose_shortener', 'Nose Shortener', PoseRole.face, [
+    'Press the tip of your nose gently with a finger.',
+    'Flare your nostrils as you breathe.',
+    'Release and repeat.',
+  ], breath: 'Inhale, then exhale as you flare.'),
+];
+
+final yogaPoseByKey = {for (final p in yogaPoses) p.key: p};
+
+// ------------------------------------------------------------------ Flows
