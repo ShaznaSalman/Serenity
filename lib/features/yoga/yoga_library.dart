@@ -338,3 +338,23 @@ const yogaPoses = <YogaPose>[
   ], breath: 'In 4, hold 4, out 4, hold 4.', focus: {'relax'}),
 
   // ---------------------------------------------------------------- Face
+  YogaPose('cheek_puff', 'Cheek Puff', PoseRole.face, [
+    'Puff one cheek and hold for 5 seconds.',
+    'Switch to the other cheek.',
+    'Inhale to puff, exhale slowly.',
+  ], breath: 'Inhale to puff, exhale slowly.'),
+  YogaPose('fish_face', 'Fish Face', PoseRole.face, [
+    'Suck your cheeks in and try to smile.',
+    'Hold for 5 seconds.',
+    'Relax and repeat.',
+  ], breath: 'Inhale and hold, exhale to relax.'),
+  YogaPose('tongue_stretch', 'Tongue Stretch', PoseRole.face, [
+    'Stick your tongue out and look up.',
+    'Hold the stretch for 10 seconds.',
+    'Relax and repeat.',
+  ], breath: 'Inhale and hold, exhale to relax.'),
+  YogaPose('kiss_the_sky', 'Kiss the Sky', PoseRole.face, [
+    'Tilt your head back.',
+    'Pucker your lips toward the ceiling.',
+    'Hold for 5–10 seconds.',
+  ], breath: 'Inhale as you pucker, exhale to relax.'),
