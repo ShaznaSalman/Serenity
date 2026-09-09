@@ -378,3 +378,23 @@ const yogaPoses = <YogaPose>[
 final yogaPoseByKey = {for (final p in yogaPoses) p.key: p};
 
 // ------------------------------------------------------------------ Flows
+
+/// One timed step of a session. [side] is 'right', 'left' or null.
+class FlowStep {
+  const FlowStep(this.pose, this.seconds, {this.side, this.note});
+  final String pose;
+  final int seconds;
+  final String? side;
+  final String? note;
+
+  Map<String, Object?> toJson() =>
+      {'p': pose, 's': seconds, if (side != null) 'd': side, if (note != null) 'n': note};
+
+  static FlowStep fromJson(Map<String, Object?> j) => FlowStep(
+      j['p']! as String, j['s']! as int,
+      side: j['d'] as String?, note: j['n'] as String?);
+}
+
+class YogaFlow {
+  const YogaFlow(this.key, this.name, this.description, this.steps,
+      {this.style = 'hatha'});
