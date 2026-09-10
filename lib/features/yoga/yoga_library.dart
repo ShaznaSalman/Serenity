@@ -418,3 +418,23 @@ List<FlowStep> bothSides(String pose, int secondsEach, {String? note}) => [
 const secondsPerBreath = 8;
 
 List<FlowStep> _sunSalutationRound(int round) => [
+      FlowStep('prayer_pose', 5, note: 'Round $round of 5'),
+      const FlowStep('raised_arms', 5),
+      const FlowStep('standing_forward_bend', 5),
+      const FlowStep('equestrian', 5, note: 'Right leg back, left knee bent'),
+      const FlowStep('plank', 5, note: 'Both legs back; hold the breath'),
+      const FlowStep('eight_limbed', 5),
+      const FlowStep('cobra', 5),
+      const FlowStep('downward_dog', 5),
+      const FlowStep('equestrian', 5, note: 'Right leg forward'),
+      const FlowStep('standing_forward_bend', 5,
+          note: 'Bring the other leg forward'),
+      const FlowStep('raised_arms', 5),
+      const FlowStep('prayer_pose', 5, note: 'Back to prayer pose'),
+    ];
+
+/// The user's own sessions, from their yoga plan.
+final myYogaFlows = <YogaFlow>[
+  YogaFlow(
+    'sun_salutation',
+    'Sun Salutation × 5',
