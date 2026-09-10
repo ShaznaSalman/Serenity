@@ -398,3 +398,23 @@ class FlowStep {
 class YogaFlow {
   const YogaFlow(this.key, this.name, this.description, this.steps,
       {this.style = 'hatha'});
+  final String key;
+  final String name;
+  final String description;
+  final String style;
+  final List<FlowStep> steps;
+
+  int get seconds => steps.fold(0, (s, x) => s + x.seconds);
+}
+
+/// Expands a sided pose into right then left steps.
+List<FlowStep> bothSides(String pose, int secondsEach, {String? note}) => [
+      FlowStep(pose, secondsEach, side: 'right', note: note),
+      FlowStep(pose, secondsEach, side: 'left', note: note),
+    ];
+
+/// About how long one slow yoga breath takes (≈4 s in, 4 s out). Chosen so
+/// the main flow lands in the 30–40 minutes the user's plan describes.
+const secondsPerBreath = 8;
+
+List<FlowStep> _sunSalutationRound(int round) => [
