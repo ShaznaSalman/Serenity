@@ -438,3 +438,23 @@ final myYogaFlows = <YogaFlow>[
   YogaFlow(
     'sun_salutation',
     'Sun Salutation × 5',
+    'Five rounds of the 12-pose flow every morning, on an empty stomach, '
+        'ideally before cinnamon tea.',
+    [for (var r = 1; r <= 5; r++) ..._sunSalutationRound(r)],
+    style: 'vinyasa',
+  ),
+  YogaFlow(
+    'main_flow',
+    'Main yoga flow',
+    'The full 28-pose morning or evening practice, about 35 minutes.',
+    [
+      const FlowStep('prayer_pose', 5 * secondsPerBreath),
+      const FlowStep('raised_arms', 5 * secondsPerBreath),
+      ...bothSides('tree', 5 * secondsPerBreath),
+      const FlowStep('chair', 10 * secondsPerBreath),
+      ...bothSides('warrior_1', 5 * secondsPerBreath),
+      ...bothSides('warrior_2', 5 * secondsPerBreath),
+      ...bothSides('extended_side_angle', 5 * secondsPerBreath),
+      ...bothSides('triangle', 5 * secondsPerBreath),
+      ...bothSides('crescent_lunge', 5 * secondsPerBreath),
+      ...bothSides('warrior_3', 5 * secondsPerBreath),
