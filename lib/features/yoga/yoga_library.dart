@@ -498,3 +498,22 @@ final myYogaFlows = <YogaFlow>[
       const FlowStep('forehead_smoother', 40, note: '10 rounds'),
       const FlowStep('jaw_release', 40, note: '10 per side'),
       const FlowStep('nose_shortener', 40, note: '10 rounds'),
+    ],
+    style: 'face',
+  ),
+  YogaFlow(
+    'bedtime',
+    'Bedtime yoga + meditation',
+    'Wind down for sleep in about 14 minutes.',
+    [
+      const FlowStep('childs_pose', 2 * 60, note: 'Knees wide, arms forward'),
+      const FlowStep('seated_forward_bend', 2 * 60),
+      const FlowStep('legs_up_wall', 5 * 60),
+      const FlowStep('box_breathing', 5 * 60),
+    ],
+    style: 'restorative',
+  ),
+];
+
+YogaFlow? myFlowByKey(String key) =>
+    myYogaFlows.where((f) => f.key == key).firstOrNull;
