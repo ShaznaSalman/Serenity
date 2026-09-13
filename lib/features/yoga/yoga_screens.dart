@@ -58,3 +58,23 @@ class YogaScreen extends ConsumerWidget {
     final weekStart = today.subtract(const Duration(days: 6));
     final weekSecs = sessions
         .where((s) => !s.createdAt.isBefore(weekStart))
+        .fold(0, (a, s) => a + s.seconds);
+    final t = Theme.of(context).textTheme;
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Yoga')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+        children: [
+          Text('${minutesLabel(weekSecs)} of yoga in the last 7 days',
+              style: t.bodyLarge),
+          const SizedBox(height: 12),
+          Card(
+            color: Theme.of(context).colorScheme.primaryContainer,
+            child: ListTile(
+              leading: const Icon(Icons.auto_awesome, size: 32),
+              title: const Text('Build a session'),
+              subtitle: const Text('Pick length, style and focus'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/body/yoga/build'),
+            ),
