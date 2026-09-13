@@ -18,3 +18,23 @@ import '../motion/motion_view.dart';
 import 'yoga_builder.dart';
 import 'yoga_library.dart';
 
+final yogaSessionsProvider = StreamProvider<List<YogaSession>>((ref) {
+  return ref.watch(databaseProvider).watchYogaSessions();
+});
+
+final savedYogaFlowsProvider = StreamProvider<List<SavedYogaFlow>>((ref) {
+  return ref.watch(databaseProvider).watchSavedYogaFlows();
+});
+
+String flowToJson(YogaFlow f) =>
+    jsonEncode([for (final s in f.steps) s.toJson()]);
+
+YogaFlow flowFromSaved(SavedYogaFlow s) => YogaFlow(
+      'saved_${s.id}',
+      s.name,
+      'Saved session',
+      [
+        for (final j in jsonDecode(s.steps) as List)
+          FlowStep.fromJson((j as Map).cast<String, Object?>()),
+      ],
+      style: s.style,
