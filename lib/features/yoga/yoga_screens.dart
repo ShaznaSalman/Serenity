@@ -98,3 +98,23 @@ class YogaScreen extends ConsumerWidget {
               Card(
                 margin: const EdgeInsets.only(top: 8),
                 child: ListTile(
+                  title: Text(s.name),
+                  subtitle: Text(minutesLabel(flowFromSaved(s).seconds)),
+                  onTap: () => context.push('/body/yoga/saved/${s.id}'),
+                  trailing: IconButton(
+                    tooltip: 'Delete',
+                    icon: const Icon(Icons.delete_outline),
+                    onPressed: () =>
+                        ref.read(databaseProvider).deleteSavedYogaFlow(s.id),
+                  ),
+                ),
+              ),
+          ],
+          const SizedBox(height: 16),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.menu_book_outlined),
+              title: const Text('Pose dictionary'),
+              subtitle: Text('${yogaPoses.length} poses and exercises'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/body/yoga/poses'),
