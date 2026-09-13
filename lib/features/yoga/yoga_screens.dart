@@ -38,3 +38,23 @@ YogaFlow flowFromSaved(SavedYogaFlow s) => YogaFlow(
           FlowStep.fromJson((j as Map).cast<String, Object?>()),
       ],
       style: s.style,
+    );
+
+String minutesLabel(int seconds) {
+  final m = (seconds / 60).round();
+  return m < 1 ? '${seconds}s' : '$m min';
+}
+
+// ------------------------------------------------------------------ Hub
+
+class YogaScreen extends ConsumerWidget {
+  const YogaScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final sessions = ref.watch(yogaSessionsProvider).value ?? const [];
+    final saved = ref.watch(savedYogaFlowsProvider).value ?? const [];
+    final today = ref.watch(todayProvider);
+    final weekStart = today.subtract(const Duration(days: 6));
+    final weekSecs = sessions
+        .where((s) => !s.createdAt.isBefore(weekStart))
