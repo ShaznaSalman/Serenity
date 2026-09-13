@@ -78,3 +78,23 @@ class YogaScreen extends ConsumerWidget {
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push('/body/yoga/build'),
             ),
+          ),
+          const SizedBox(height: 16),
+          Text('My sessions', style: t.titleMedium),
+          for (final f in myYogaFlows)
+            Card(
+              margin: const EdgeInsets.only(top: 8),
+              child: ListTile(
+                title: Text(f.name),
+                subtitle: Text('${minutesLabel(f.seconds)} · ${f.description}'),
+                trailing: const Icon(Icons.play_circle_outline),
+                onTap: () => context.push('/body/yoga/flows/${f.key}'),
+              ),
+            ),
+          if (saved.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Text('Saved', style: t.titleMedium),
+            for (final s in saved)
+              Card(
+                margin: const EdgeInsets.only(top: 8),
+                child: ListTile(
