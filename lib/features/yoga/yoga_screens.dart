@@ -138,3 +138,23 @@ class YogaScreen extends ConsumerWidget {
     );
   }
 }
+
+// --------------------------------------------------------------- Builder
+
+class YogaBuilderScreen extends ConsumerStatefulWidget {
+  const YogaBuilderScreen({super.key});
+
+  @override
+  ConsumerState<YogaBuilderScreen> createState() => _YogaBuilderScreenState();
+}
+
+class _YogaBuilderScreenState extends ConsumerState<YogaBuilderScreen> {
+  int _minutes = 20;
+  String _style = 'hatha';
+  final _focus = <String>{};
+  bool _beginner = true;
+  int _seed = DateTime.now().millisecondsSinceEpoch;
+  YogaFlow? _flow;
+
+  void _build() => setState(() {
+        _seed++;
