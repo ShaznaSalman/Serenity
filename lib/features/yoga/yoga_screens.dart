@@ -118,3 +118,23 @@ class YogaScreen extends ConsumerWidget {
               subtitle: Text('${yogaPoses.length} poses and exercises'),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push('/body/yoga/poses'),
+            ),
+          ),
+          if (sessions.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Text('Recent', style: t.titleMedium),
+            for (final s in sessions.take(10))
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.self_improvement),
+                title: Text(s.title),
+                subtitle: Text(
+                    '${DateFormat('EEE d MMM, h:mm a').format(s.createdAt)} · '
+                    '${minutesLabel(s.seconds)}'),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+}
