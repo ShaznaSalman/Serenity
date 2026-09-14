@@ -158,3 +158,23 @@ class _YogaBuilderScreenState extends ConsumerState<YogaBuilderScreen> {
 
   void _build() => setState(() {
         _seed++;
+        _flow = buildYogaSession(
+          minutes: _minutes,
+          style: _style,
+          focus: _focus,
+          beginner: _beginner,
+          seed: _seed,
+        );
+      });
+
+  Future<void> _save() async {
+    final f = _flow;
+    if (f == null) return;
+    final name = TextEditingController(text: f.name);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Save session'),
+        content: TextField(controller: name, autofocus: true),
+        actions: [
+          TextButton(
