@@ -218,3 +218,23 @@ class _YogaBuilderScreenState extends ConsumerState<YogaBuilderScreen> {
           const SizedBox(height: 16),
           Text('Style', style: t.titleMedium),
           const SizedBox(height: 8),
+          Wrap(spacing: 8, children: [
+            for (final e in yogaStyleLabels.entries)
+              ChoiceChip(
+                label: Text(e.value),
+                selected: _style == e.key,
+                onSelected: (_) => setState(() => _style = e.key),
+              ),
+          ]),
+          Text(
+            switch (_style) {
+              'vinyasa' => 'Flowing: short holds linked with plank, cobra and down dog.',
+              'hatha' => 'Steady: standing and floor poses held for several breaths.',
+              'yin' => 'Slow: passive floor poses held around 3 minutes.',
+              _ => 'Gentle: fully supported poses for deep rest.',
+            },
+            style: t.bodySmall,
+          ),
+          const SizedBox(height: 16),
+          Text('Focus (optional)', style: t.titleMedium),
+          const SizedBox(height: 8),
