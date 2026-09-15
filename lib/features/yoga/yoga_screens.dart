@@ -198,3 +198,23 @@ class _YogaBuilderScreenState extends ConsumerState<YogaBuilderScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final flow = _flow;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Build a session')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        children: [
+          Text('Length', style: t.titleMedium),
+          const SizedBox(height: 8),
+          Wrap(spacing: 8, children: [
+            for (final m in const [10, 20, 30, 45, 60])
+              ChoiceChip(
+                label: Text('$m min'),
+                selected: _minutes == m,
+                onSelected: (_) => setState(() => _minutes = m),
+              ),
+          ]),
+          const SizedBox(height: 16),
+          Text('Style', style: t.titleMedium),
+          const SizedBox(height: 8),
