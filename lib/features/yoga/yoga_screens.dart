@@ -238,3 +238,23 @@ class _YogaBuilderScreenState extends ConsumerState<YogaBuilderScreen> {
           const SizedBox(height: 16),
           Text('Focus (optional)', style: t.titleMedium),
           const SizedBox(height: 8),
+          Wrap(spacing: 8, runSpacing: 4, children: [
+            for (final e in yogaFocusLabels.entries)
+              FilterChip(
+                label: Text(e.value),
+                selected: _focus.contains(e.key),
+                onSelected: (on) => setState(
+                    () => on ? _focus.add(e.key) : _focus.remove(e.key)),
+              ),
+          ]),
+          if (_style == 'vinyasa' || _style == 'hatha')
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Beginner-friendly'),
+              subtitle: const Text('Leaves out the hardest poses'),
+              value: _beginner,
+              onChanged: (v) => setState(() => _beginner = v),
+            ),
+          const SizedBox(height: 12),
+          FilledButton.icon(
+            onPressed: _build,
