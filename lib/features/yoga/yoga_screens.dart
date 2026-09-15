@@ -178,3 +178,23 @@ class _YogaBuilderScreenState extends ConsumerState<YogaBuilderScreen> {
         content: TextField(controller: name, autofocus: true),
         actions: [
           TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancel')),
+          FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Save')),
+        ],
+      ),
+    );
+    if (ok != true || name.text.trim().isEmpty) return;
+    await ref
+        .read(databaseProvider)
+        .saveYogaFlow(name.text.trim(), f.style, flowToJson(f));
+    if (mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Saved to Yoga')));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
