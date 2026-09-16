@@ -278,3 +278,23 @@ class _YogaBuilderScreenState extends ConsumerState<YogaBuilderScreen> {
                 child: FilledButton.icon(
                   onPressed: () => context.push('/body/yoga/play', extra: flow),
                   icon: const Icon(Icons.play_arrow),
+                  label: const Text('Start'),
+                ),
+              ),
+            ]),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Compact list of a flow's poses, merging left/right pairs.
+class FlowPreview extends StatelessWidget {
+  const FlowPreview({super.key, required this.flow});
+  final YogaFlow flow;
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = <(String, String)>[];
+    for (var i = 0; i < flow.steps.length; i++) {
