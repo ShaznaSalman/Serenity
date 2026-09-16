@@ -298,3 +298,23 @@ class FlowPreview extends StatelessWidget {
   Widget build(BuildContext context) {
     final rows = <(String, String)>[];
     for (var i = 0; i < flow.steps.length; i++) {
+      final s = flow.steps[i];
+      final pose = yogaPoseByKey[s.pose];
+      final name = pose?.name ?? s.pose;
+      if (s.side == 'right' &&
+          i + 1 < flow.steps.length &&
+          flow.steps[i + 1].pose == s.pose &&
+          flow.steps[i + 1].side == 'left') {
+        rows.add((name, '${formatSeconds(s.seconds)} each side'));
+        i++;
+      } else {
+        rows.add((name, formatSeconds(s.seconds)));
+      }
+    }
+    return Column(children: [
+      for (final (name, time) in rows)
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 3),
+          child: Row(children: [
+            const Icon(Icons.circle, size: 6),
+            const SizedBox(width: 10),
