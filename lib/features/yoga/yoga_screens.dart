@@ -318,3 +318,23 @@ class FlowPreview extends StatelessWidget {
           child: Row(children: [
             const Icon(Icons.circle, size: 6),
             const SizedBox(width: 10),
+            Expanded(child: Text(name)),
+            Text(time, style: Theme.of(context).textTheme.bodySmall),
+          ]),
+        ),
+    ]);
+  }
+}
+
+// ---------------------------------------------------------------- Player
+
+/// Plays a flow pose by pose, advancing automatically.
+class YogaPlayerScreen extends ConsumerStatefulWidget {
+  const YogaPlayerScreen({super.key, required this.flow});
+  final YogaFlow flow;
+
+  @override
+  ConsumerState<YogaPlayerScreen> createState() => _YogaPlayerScreenState();
+}
+
+class _YogaPlayerScreenState extends ConsumerState<YogaPlayerScreen> {
