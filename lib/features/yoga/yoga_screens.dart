@@ -258,3 +258,23 @@ class _YogaBuilderScreenState extends ConsumerState<YogaBuilderScreen> {
           const SizedBox(height: 12),
           FilledButton.icon(
             onPressed: _build,
+            icon: Icon(flow == null ? Icons.auto_awesome : Icons.shuffle),
+            label: Text(flow == null ? 'Build my session' : 'Shuffle'),
+          ),
+          if (flow != null) ...[
+            const SizedBox(height: 20),
+            Text('${flow.name} · ${minutesLabel(flow.seconds)}',
+                style: t.titleMedium),
+            const SizedBox(height: 8),
+            FlowPreview(flow: flow),
+            const SizedBox(height: 16),
+            Row(children: [
+              Expanded(
+                child: OutlinedButton(
+                    onPressed: _save, child: const Text('Save')),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: () => context.push('/body/yoga/play', extra: flow),
+                  icon: const Icon(Icons.play_arrow),
