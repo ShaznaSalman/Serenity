@@ -338,3 +338,23 @@ class YogaPlayerScreen extends ConsumerStatefulWidget {
 }
 
 class _YogaPlayerScreenState extends ConsumerState<YogaPlayerScreen> {
+  int _i = 0;
+  int _left = 0;
+  bool _paused = false;
+  bool _done = false;
+  bool _logged = false;
+  int _practised = 0;
+  Timer? _timer;
+  late final AppDatabase _db;
+  late final VoiceCoach _voice;
+
+  List<FlowStep> get _steps => widget.flow.steps;
+
+  @override
+  void initState() {
+    super.initState();
+    _db = ref.read(databaseProvider);
+    _voice = ref.read(voiceCoachProvider);
+    WakelockPlus.enable().catchError((_) {});
+    _enter(0);
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
