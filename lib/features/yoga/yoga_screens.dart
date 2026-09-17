@@ -358,3 +358,23 @@ class _YogaPlayerScreenState extends ConsumerState<YogaPlayerScreen> {
     WakelockPlus.enable().catchError((_) {});
     _enter(0);
     _timer = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    WakelockPlus.disable().catchError((_) {});
+    _voice.stop();
+    // Leaving early still counts if at least a minute was practised.
+    if (!_done && _practised >= 60) _log();
+    super.dispose();
+  }
+
+  void _log() {
+    if (_logged) return;
+    _logged = true;
+    _db.logYogaSession(widget.flow.name, widget.flow.style, _practised);
+  }
+
+  void _enter(int i) {
+    final s = _steps[i];
