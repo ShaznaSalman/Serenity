@@ -398,3 +398,23 @@ class _YogaPlayerScreenState extends ConsumerState<YogaPlayerScreen> {
         if (pose?.breath != null) pose!.breath!,
       ].join('. ');
     }
+    _voice.say(speech);
+  }
+
+  void _tick() {
+    if (_paused || _done || !mounted) return;
+    _practised++;
+    if (_left > 1) {
+      setState(() => _left--);
+      return;
+    }
+    if (_i + 1 < _steps.length) {
+      HapticFeedback.lightImpact();
+      _enter(_i + 1);
+    } else {
+      HapticFeedback.heavyImpact();
+      _voice.say('Session complete. Well done.');
+      _log();
+      setState(() => _done = true);
+    }
+  }
