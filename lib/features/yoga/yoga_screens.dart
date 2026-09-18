@@ -378,3 +378,23 @@ class _YogaPlayerScreenState extends ConsumerState<YogaPlayerScreen> {
 
   void _enter(int i) {
     final s = _steps[i];
+    final pose = yogaPoseByKey[s.pose];
+    final prev = i > 0 ? _steps[i - 1] : null;
+    setState(() {
+      _i = i;
+      _left = s.seconds;
+    });
+    final name = pose?.name ?? s.pose;
+    final sameAsBefore = prev != null && prev.pose == s.pose;
+    final String speech;
+    if (sameAsBefore && s.side != null && s.side != prev.side) {
+      speech = 'Switch to the ${s.side} side';
+    } else if (s.seconds < 15) {
+      speech = name;
+    } else {
+      speech = [
+        name,
+        if (s.side != null) '${s.side} side',
+        if (pose?.breath != null) pose!.breath!,
+      ].join('. ');
+    }
