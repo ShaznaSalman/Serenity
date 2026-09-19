@@ -438,3 +438,23 @@ class _YogaPlayerScreenState extends ConsumerState<YogaPlayerScreen> {
                 Text('Session complete', style: t.headlineSmall),
                 Text('${widget.flow.name} · ${minutesLabel(_practised)}'),
                 const SizedBox(height: 24),
+                FilledButton(
+                    onPressed: () => context.pop(), child: const Text('Close')),
+              ]),
+            ),
+          ),
+        ),
+      );
+    }
+
+    final s = _steps[_i];
+    final pose = yogaPoseByKey[s.pose];
+    final next = _i + 1 < _steps.length ? _steps[_i + 1] : null;
+    final nextPose = next == null ? null : yogaPoseByKey[next.pose];
+    final remainingTotal =
+        _left + _steps.skip(_i + 1).fold<int>(0, (a, x) => a + x.seconds);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(widget.flow.name),
+        actions: const [VoiceToggleButton()],
