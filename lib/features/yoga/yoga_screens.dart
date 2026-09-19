@@ -498,3 +498,23 @@ class _YogaPlayerScreenState extends ConsumerState<YogaPlayerScreen> {
                 height: 120,
                 child: Stack(fit: StackFit.expand, children: [
                   CircularProgressIndicator(
+                    value: 1 - _left / s.seconds,
+                    strokeWidth: 10,
+                    strokeCap: StrokeCap.round,
+                    backgroundColor: scheme.surfaceContainerHighest,
+                  ),
+                  Center(
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                      Text(formatSeconds(_left),
+                          style: t.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+                      Icon(_paused ? Icons.play_arrow : Icons.pause),
+                    ]),
+                  ),
+                ]),
+              ),
+            ),
+            if (pose?.breath != null) ...[
+              const SizedBox(height: 8),
+              Text(pose!.breath!, textAlign: TextAlign.center, style: t.titleSmall),
+            ],
+            if (pose != null)
