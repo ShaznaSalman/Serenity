@@ -418,3 +418,23 @@ class _YogaPlayerScreenState extends ConsumerState<YogaPlayerScreen> {
       setState(() => _done = true);
     }
   }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final t = Theme.of(context).textTheme;
+
+    if (_done) {
+      return Scaffold(
+        body: SafeArea(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(32),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                const Text('🧘', style: TextStyle(fontSize: 72))
+                    .animate()
+                    .scale(duration: 500.ms, curve: Curves.elasticOut),
+                const SizedBox(height: 12),
+                Text('Session complete', style: t.headlineSmall),
+                Text('${widget.flow.name} · ${minutesLabel(_practised)}'),
+                const SizedBox(height: 24),
