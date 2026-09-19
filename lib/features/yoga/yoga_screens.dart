@@ -458,3 +458,23 @@ class _YogaPlayerScreenState extends ConsumerState<YogaPlayerScreen> {
       appBar: AppBar(
         title: Text(widget.flow.name),
         actions: const [VoiceToggleButton()],
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(6),
+          child: LinearProgressIndicator(value: (_i + 1) / _steps.length),
+        ),
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 12, 24, 16),
+          child: Column(children: [
+            Text('${_i + 1} of ${_steps.length} · '
+                '${formatSeconds(remainingTotal)} left', style: t.labelLarge),
+            const SizedBox(height: 8),
+            Expanded(
+              child: MotionView(s.pose, mirror: s.side == 'left'),
+            ),
+            const SizedBox(height: 8),
+            Text(pose?.name ?? s.pose,
+                    textAlign: TextAlign.center,
+                    style: t.headlineMedium?.copyWith(fontWeight: FontWeight.w800))
+                .animate(key: ValueKey('$_i'))
