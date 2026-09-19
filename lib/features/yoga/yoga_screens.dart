@@ -478,3 +478,23 @@ class _YogaPlayerScreenState extends ConsumerState<YogaPlayerScreen> {
                     textAlign: TextAlign.center,
                     style: t.headlineMedium?.copyWith(fontWeight: FontWeight.w800))
                 .animate(key: ValueKey('$_i'))
+                .fadeIn(duration: 300.ms),
+            if (pose?.sanskrit != null)
+              Text(pose!.sanskrit!,
+                  style: t.titleSmall?.copyWith(fontStyle: FontStyle.italic)),
+            if (s.side != null) ...[
+              const SizedBox(height: 8),
+              Chip(label: Text('${s.side![0].toUpperCase()}${s.side!.substring(1)} side')),
+            ],
+            if (s.note != null) ...[
+              const SizedBox(height: 6),
+              Text(s.note!, textAlign: TextAlign.center, style: t.bodyLarge),
+            ],
+            const SizedBox(height: 12),
+            GestureDetector(
+              onTap: () => setState(() => _paused = !_paused),
+              child: SizedBox(
+                width: 120,
+                height: 120,
+                child: Stack(fit: StackFit.expand, children: [
+                  CircularProgressIndicator(
