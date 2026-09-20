@@ -558,3 +558,43 @@ class _YogaPlayerScreenState extends ConsumerState<YogaPlayerScreen> {
         ),
       ),
     );
+  }
+}
+
+/// Plays one of the user's built-in sessions by key.
+class YogaFlowRoute extends StatelessWidget {
+  const YogaFlowRoute({super.key, required this.flowKey});
+  final String flowKey;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = myFlowByKey(flowKey);
+    if (f == null) {
+      return Scaffold(
+          appBar: AppBar(), body: const Center(child: Text('Session not found')));
+    }
+    return YogaPlayerScreen(flow: f);
+  }
+}
+
+/// Plays a saved session by id.
+class SavedYogaFlowRoute extends ConsumerWidget {
+  const SavedYogaFlowRoute({super.key, required this.id});
+  final int id;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final saved = ref.watch(savedYogaFlowsProvider).value;
+    final s = saved?.where((x) => x.id == id).firstOrNull;
+    if (saved == null) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    if (s == null) {
+      return Scaffold(
+          appBar: AppBar(), body: const Center(child: Text('Session not found')));
+    }
+    return YogaPlayerScreen(flow: flowFromSaved(s));
+  }
+}
+
+// ------------------------------------------------------------ Dictionary
