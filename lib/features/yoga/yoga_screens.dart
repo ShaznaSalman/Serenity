@@ -518,3 +518,23 @@ class _YogaPlayerScreenState extends ConsumerState<YogaPlayerScreen> {
               Text(pose!.breath!, textAlign: TextAlign.center, style: t.titleSmall),
             ],
             if (pose != null)
+              TextButton(
+                onPressed: () => showPoseSheet(context, pose),
+                child: const Text('How to do it'),
+              ),
+            if (next != null)
+              Text('Next: ${nextPose?.name ?? next.pose}'
+                  '${next.side != null ? ' (${next.side})' : ''}',
+                  style: t.bodyMedium),
+            const SizedBox(height: 8),
+            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              IconButton.outlined(
+                tooltip: 'Previous',
+                onPressed: _i == 0 ? null : () => _enter(_i - 1),
+                icon: const Icon(Icons.skip_previous),
+              ),
+              const SizedBox(width: 16),
+              IconButton.filled(
+                iconSize: 36,
+                tooltip: _paused ? 'Resume' : 'Pause',
+                onPressed: () => setState(() => _paused = !_paused),
