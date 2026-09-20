@@ -538,3 +538,23 @@ class _YogaPlayerScreenState extends ConsumerState<YogaPlayerScreen> {
                 iconSize: 36,
                 tooltip: _paused ? 'Resume' : 'Pause',
                 onPressed: () => setState(() => _paused = !_paused),
+                icon: Icon(_paused ? Icons.play_arrow : Icons.pause),
+              ),
+              const SizedBox(width: 16),
+              IconButton.outlined(
+                tooltip: 'Next pose',
+                onPressed: () {
+                  if (_i + 1 < _steps.length) {
+                    _enter(_i + 1);
+                  } else {
+                    _log();
+                    setState(() => _done = true);
+                  }
+                },
+                icon: const Icon(Icons.skip_next),
+              ),
+            ]),
+          ]),
+        ),
+      ),
+    );
