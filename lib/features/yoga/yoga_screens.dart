@@ -598,3 +598,23 @@ class SavedYogaFlowRoute extends ConsumerWidget {
 }
 
 // ------------------------------------------------------------ Dictionary
+
+class PoseDictionaryScreen extends StatefulWidget {
+  const PoseDictionaryScreen({super.key});
+
+  @override
+  State<PoseDictionaryScreen> createState() => _PoseDictionaryScreenState();
+}
+
+class _PoseDictionaryScreenState extends State<PoseDictionaryScreen> {
+  String _query = '';
+  String? _focus;
+
+  @override
+  Widget build(BuildContext context) {
+    final q = _query.toLowerCase();
+    final list = yogaPoses.where((p) {
+      if (q.isNotEmpty &&
+          !p.name.toLowerCase().contains(q) &&
+          !(p.sanskrit ?? '').toLowerCase().contains(q)) {
+        return false;
