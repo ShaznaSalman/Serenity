@@ -618,3 +618,23 @@ class _PoseDictionaryScreenState extends State<PoseDictionaryScreen> {
           !p.name.toLowerCase().contains(q) &&
           !(p.sanskrit ?? '').toLowerCase().contains(q)) {
         return false;
+      }
+      if (_focus != null && !p.focus.contains(_focus)) return false;
+      return true;
+    }).toList()
+      ..sort((a, b) => a.name.compareTo(b.name));
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Pose dictionary')),
+      body: Column(children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+          child: TextField(
+            decoration: const InputDecoration(
+                prefixIcon: Icon(Icons.search),
+                hintText: 'Search in English or Sanskrit'),
+            onChanged: (v) => setState(() => _query = v.trim()),
+          ),
+        ),
+        SizedBox(
+          height: 48,
