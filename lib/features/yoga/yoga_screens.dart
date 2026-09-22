@@ -638,3 +638,23 @@ class _PoseDictionaryScreenState extends State<PoseDictionaryScreen> {
         ),
         SizedBox(
           height: 48,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            children: [
+              for (final e in yogaFocusLabels.entries)
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: FilterChip(
+                    label: Text(e.value),
+                    selected: _focus == e.key,
+                    onSelected: (on) => setState(() => _focus = on ? e.key : null),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: ListView.builder(
+            itemCount: list.length,
+            itemBuilder: (_, i) {
