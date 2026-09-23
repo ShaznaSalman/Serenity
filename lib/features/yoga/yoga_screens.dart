@@ -658,3 +658,23 @@ class _PoseDictionaryScreenState extends State<PoseDictionaryScreen> {
           child: ListView.builder(
             itemCount: list.length,
             itemBuilder: (_, i) {
+              final p = list[i];
+              return ListTile(
+                leading: MotionThumb(p.key),
+                title: Text(p.name),
+                subtitle: p.sanskrit == null ? null : Text(p.sanskrit!),
+                trailing: Text('●' * p.intensity,
+                    style: TextStyle(color: Theme.of(context).colorScheme.primary)),
+                onTap: () => showPoseSheet(context, p),
+              );
+            },
+          ),
+        ),
+      ]),
+    );
+  }
+}
+
+void showPoseSheet(BuildContext context, YogaPose p) {
+  final t = Theme.of(context).textTheme;
+  showModalBottomSheet(
