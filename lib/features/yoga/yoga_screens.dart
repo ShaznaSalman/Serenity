@@ -678,3 +678,23 @@ class _PoseDictionaryScreenState extends State<PoseDictionaryScreen> {
 void showPoseSheet(BuildContext context, YogaPose p) {
   final t = Theme.of(context).textTheme;
   showModalBottomSheet(
+    context: context,
+    showDragHandle: true,
+    isScrollControlled: true,
+    builder: (ctx) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              height: 180,
+              width: double.infinity,
+              child: MotionView(p.key),
+            ),
+            const SizedBox(height: 8),
+            Text(p.name, style: t.headlineSmall),
+            if (p.sanskrit != null)
+              Text(p.sanskrit!,
+                  style: t.titleSmall?.copyWith(fontStyle: FontStyle.italic)),
