@@ -698,3 +698,23 @@ void showPoseSheet(BuildContext context, YogaPose p) {
             if (p.sanskrit != null)
               Text(p.sanskrit!,
                   style: t.titleSmall?.copyWith(fontStyle: FontStyle.italic)),
+            const SizedBox(height: 8),
+            Wrap(spacing: 6, runSpacing: 4, children: [
+              for (final f in p.focus)
+                Chip(label: Text(yogaFocusLabels[f] ?? f),
+                    visualDensity: VisualDensity.compact),
+              if (p.sided)
+                const Chip(label: Text('Both sides'),
+                    visualDensity: VisualDensity.compact),
+              Chip(
+                  label: Text(['Gentle', 'Moderate', 'Strong'][p.intensity - 1]),
+                  visualDensity: VisualDensity.compact),
+            ]),
+            const SizedBox(height: 12),
+            for (final (i, step) in p.steps.indexed)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  SizedBox(width: 24, child: Text('${i + 1}.', style: t.labelLarge)),
+                  Expanded(child: Text(step)),
+                ]),
