@@ -718,3 +718,14 @@ void showPoseSheet(BuildContext context, YogaPose p) {
                   SizedBox(width: 24, child: Text('${i + 1}.', style: t.labelLarge)),
                   Expanded(child: Text(step)),
                 ]),
+              ),
+            if (p.breath != null) ...[
+              const SizedBox(height: 8),
+              Text('Breath: ${p.breath}', style: t.bodyMedium),
+            ],
+          ],
+        ),
+      ),
+    ),
+  );
+}
