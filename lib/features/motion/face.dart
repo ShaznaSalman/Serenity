@@ -38,3 +38,23 @@ const faceMoves = <String, List<Face>>{
   'tongue_stretch': [Face(), Face(tongue: 1, up: .6)],
   'kiss_the_sky': [Face(), Face(pucker: 1, up: 1)],
   'forehead_smoother': [Face(), Face(brow: 1)],
+  'jaw_release': [Face(jaw: -1), Face(jaw: 1)],
+  'nose_shortener': [Face(), Face(nose: 1)],
+};
+
+class FacePainter extends CustomPainter {
+  FacePainter(this.frames, this.phase, this.scheme);
+  final List<Face> frames;
+  final double phase;
+  final ColorScheme scheme;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final pos = (phase % 1) * frames.length;
+    final i = pos.floor() % frames.length;
+    final raw = ((pos - pos.floor()) * 1.8 - 0.4).clamp(0.0, 1.0);
+    final f = Face.lerp(frames[i], frames[(i + 1) % frames.length],
+        Curves.easeInOut.transform(raw));
+
+    final s = size.shortestSide / 2.5;
+    canvas.translate(size.width / 2, size.height / 2);
