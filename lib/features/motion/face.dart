@@ -58,3 +58,23 @@ class FacePainter extends CustomPainter {
 
     final s = size.shortestSide / 2.5;
     canvas.translate(size.width / 2, size.height / 2);
+    canvas.scale(s);
+    final skin = Paint()..color = scheme.primary;
+    final ink = Paint()
+      ..color = scheme.onPrimary
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = .05
+      ..strokeCap = StrokeCap.round;
+    final inkFill = Paint()..color = scheme.onPrimary;
+    final hot = Paint()
+      ..color = (scheme.brightness == Brightness.dark
+              ? const Color(0xFFFFB868)
+              : const Color(0xFFE07A1F))
+          .withValues(alpha: .75);
+
+    // Head, with cheeks and jaw that move.
+    final jx = f.jaw * .14;
+    final cl = .78 + f.puffL * .16 - f.suck * .2;
+    final cr = .78 + f.puffR * .16 - f.suck * .2;
+    canvas.drawPath(
+      Path()
