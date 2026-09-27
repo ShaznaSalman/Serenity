@@ -18,3 +18,23 @@ class Face {
 
   static Face lerp(Face a, Face b, double v) {
     double m(double x, double y) => x + (y - x) * v;
+    return Face(
+      puffL: m(a.puffL, b.puffL),
+      puffR: m(a.puffR, b.puffR),
+      suck: m(a.suck, b.suck),
+      tongue: m(a.tongue, b.tongue),
+      pucker: m(a.pucker, b.pucker),
+      up: m(a.up, b.up),
+      brow: m(a.brow, b.brow),
+      jaw: m(a.jaw, b.jaw),
+      nose: m(a.nose, b.nose),
+    );
+  }
+}
+
+const faceMoves = <String, List<Face>>{
+  'cheek_puff': [Face(puffL: 1), Face(puffR: 1)],
+  'fish_face': [Face(), Face(suck: 1, pucker: .7)],
+  'tongue_stretch': [Face(), Face(tongue: 1, up: .6)],
+  'kiss_the_sky': [Face(), Face(pucker: 1, up: 1)],
+  'forehead_smoother': [Face(), Face(brow: 1)],
