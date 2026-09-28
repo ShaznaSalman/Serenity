@@ -118,3 +118,27 @@ class FacePainter extends CustomPainter {
     }
 
     // Mouth.
+    final mouth = Offset(jx, .5 + dy);
+    if (f.tongue > .05) {
+      canvas.drawOval(Rect.fromCenter(center: mouth, width: .34, height: .2), inkFill);
+      canvas.drawRRect(
+          RRect.fromRectAndRadius(
+              Rect.fromLTWH(mouth.dx - .1, mouth.dy, .2, .1 + .28 * f.tongue),
+              const Radius.circular(.1)),
+          hot);
+    } else if (f.pucker > .3) {
+      canvas.drawCircle(mouth, .05 + .07 * f.pucker, hot);
+      canvas.drawCircle(mouth, .05 + .07 * f.pucker, ink);
+    } else {
+      canvas.drawPath(
+          Path()
+            ..moveTo(mouth.dx - .2, mouth.dy)
+            ..quadraticBezierTo(mouth.dx, mouth.dy + .1, mouth.dx + .2, mouth.dy),
+          ink);
+    }
+  }
+
+  @override
+  bool shouldRepaint(FacePainter old) =>
+      old.phase != phase || old.scheme != scheme || old.frames != frames;
+}
