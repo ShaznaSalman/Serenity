@@ -98,3 +98,23 @@ class FacePainter extends CustomPainter {
           Offset(x + .13 + x * f.brow * .25, -.38 + dy - f.brow * .05), ink);
     }
     final nw = .08 + f.nose * .05;
+    canvas.drawPath(
+        Path()
+          ..moveTo(-nw, .14 + dy - f.nose * .05)
+          ..quadraticBezierTo(0, .22 + dy - f.nose * .05, nw, .14 + dy - f.nose * .05),
+        ink);
+    if (f.nose > 0) {
+      canvas.drawCircle(Offset(0, .25 + dy), .09 * f.nose, hot);
+    }
+    if (f.brow > 0) {
+      for (final x in [-1, 1]) {
+        canvas.drawOval(
+            Rect.fromCenter(
+                center: Offset(x * (.15 + .22 * f.brow), -.66 + dy),
+                width: .22,
+                height: .16),
+            hot);
+      }
+    }
+
+    // Mouth.
