@@ -78,3 +78,23 @@ class FacePainter extends CustomPainter {
     final cr = .78 + f.puffR * .16 - f.suck * .2;
     canvas.drawPath(
       Path()
+        ..moveTo(0, -1)
+        ..cubicTo(.6, -1, .86, -.55, .8, -.05)
+        ..quadraticBezierTo(cr + .06, .35, .42 + jx, .72)
+        ..quadraticBezierTo(jx, 1.08, -.42 + jx, .72)
+        ..quadraticBezierTo(-cl - .06, .35, -.8, -.05)
+        ..cubicTo(-.86, -.55, -.6, -1, 0, -1)
+        ..close(),
+      skin,
+    );
+    if (f.puffL > 0) canvas.drawCircle(const Offset(-.56, .33), .24 * f.puffL, hot);
+    if (f.puffR > 0) canvas.drawCircle(const Offset(.56, .33), .24 * f.puffR, hot);
+
+    // Features slide up when looking up.
+    final dy = -f.up * .22;
+    for (final x in [-.32, .32]) {
+      canvas.drawCircle(Offset(x, -.15 + dy), .07, inkFill);
+      canvas.drawLine(Offset(x - .13 + x * f.brow * .25, -.38 + dy - f.brow * .05),
+          Offset(x + .13 + x * f.brow * .25, -.38 + dy - f.brow * .05), ink);
+    }
+    final nw = .08 + f.nose * .05;
