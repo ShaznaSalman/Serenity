@@ -58,3 +58,23 @@ class Prop {
 }
 
 /// A looping movement. One frame means a held pose that gently breathes.
+class Move {
+  const Move(this.frames,
+      {this.front = false,
+      this.top = false,
+      this.secs = 2.6,
+      this.hold = Hold.none,
+      this.props = const [],
+      this.thigh = 0.44});
+  final List<Fig> frames;
+  final bool front;
+
+  /// Seen from above (lying down): no floor line, a mat behind.
+  final bool top;
+  final double secs;
+  final Hold hold;
+  final List<Prop> props;
+
+  /// Shorter when a seated thigh points at the viewer.
+  final double thigh;
+}
