@@ -38,3 +38,23 @@ class Fig {
 enum Hold { none, dumbbell, barbell, backBar, kettlebell, band, rope, block }
 
 enum PropKind { line, box, circle, cable }
+
+class Prop {
+  const Prop.line(this.a, this.b, this.c, this.d) : kind = PropKind.line;
+
+  /// Filled box: left, bottom, width, height.
+  const Prop.box(this.a, this.b, this.c, this.d) : kind = PropKind.box;
+  const Prop.circle(this.a, this.b, this.c)
+      : d = 0,
+        kind = PropKind.circle;
+
+  /// A cable or band from a fixed point to the hands.
+  const Prop.cable(this.a, this.b)
+      : c = 0,
+        d = 0,
+        kind = PropKind.cable;
+  final PropKind kind;
+  final double a, b, c, d;
+}
+
+/// A looping movement. One frame means a held pose that gently breathes.
