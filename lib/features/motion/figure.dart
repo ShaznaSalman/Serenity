@@ -18,3 +18,23 @@ class Fig {
       {required this.h,
       this.h2,
       required this.f,
+      this.f2,
+      this.k,
+      this.k2,
+      this.hd = 0,
+      this.c = 0,
+      this.sh = 0});
+  final double x, y, t;
+  final P h, f;
+  final P? h2, f2;
+
+  /// Explicit knee positions, for folded legs seen from the front.
+  final P? k, k2;
+
+  /// Head tilt (degrees), spine curve (+ rounded, − arched), shoulder lift.
+  final double hd, c, sh;
+}
+
+enum Hold { none, dumbbell, barbell, backBar, kettlebell, band, rope, block }
+
+enum PropKind { line, box, circle, cable }
