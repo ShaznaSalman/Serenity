@@ -78,3 +78,23 @@ class Move {
   /// Shorter when a seated thigh points at the viewer.
   final double thigh;
 }
+
+/// Body parts that can be highlighted.
+enum Part { torso, upperArm, forearm, thigh, shin }
+
+Set<Part> partsForMuscle(String muscle) => switch (muscle) {
+      'chest' || 'upper_back' || 'lats' || 'lower_back' || 'traps' || 'abs' ||
+      'obliques' =>
+        {Part.torso},
+      'shoulders' || 'rear_delts' || 'biceps' || 'triceps' => {Part.upperArm},
+      'forearms' => {Part.forearm},
+      'glutes' || 'quads' || 'hamstrings' || 'adductors' || 'abductors' => {
+          Part.thigh
+        },
+      'calves' => {Part.shin},
+      _ => const {},
+    };
+
+const _torso = 0.50, _shin = 0.42, _upper = 0.28, _fore = 0.26;
+const _headR = 0.105, _foot = 0.15, _shoulderW = 0.17, _hipW = 0.10;
+
