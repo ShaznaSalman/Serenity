@@ -98,3 +98,23 @@ Set<Part> partsForMuscle(String muscle) => switch (muscle) {
 const _torso = 0.50, _shin = 0.42, _upper = 0.28, _fore = 0.26;
 const _headR = 0.105, _foot = 0.15, _shoulderW = 0.17, _hipW = 0.10;
 
+double _l(double a, double b, double v) => a + (b - a) * v;
+P _lp(P a, P b, double v) => (_l(a.$1, b.$1, v), _l(a.$2, b.$2, v));
+P _polar(P o, double deg, double r) =>
+    (o.$1 + r * math.cos(deg * math.pi / 180), o.$2 + r * math.sin(deg * math.pi / 180));
+P _mirror(P p) => (-p.$1, p.$2);
+
+/// All joints of the figure at one instant.
+class Joints {
+  late P hip, neck, head;
+  late double headDeg, curve;
+  // Index 0 is the near/right limb, 1 the far/left one.
+  final shoulder = <P>[], elbow = <P>[], hand = <P>[];
+  final hipJ = <P>[], knee = <P>[], ankle = <P>[], toe = <P>[];
+
+  Iterable<P> get all => [
+        hip, neck, (head.$1, head.$2 + _headR), (head.$1 + _headR, head.$2),
+        (head.$1 - _headR, head.$2),
+        ...elbow, ...hand, ...knee, ...ankle, ...toe,
+      ];
+}
