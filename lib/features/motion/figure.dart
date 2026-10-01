@@ -118,3 +118,23 @@ class Joints {
         ...elbow, ...hand, ...knee, ...ankle, ...toe,
       ];
 }
+
+/// Two-bone solve from [a] toward [target]; returns (middle joint, end).
+/// [pick] chooses between the two possible bends.
+(P, P) _solve(P a, P target, double l1, double l2, double Function(P) pick) {
+  var dx = target.$1 - a.$1, dy = target.$2 - a.$2;
+  var d = math.sqrt(dx * dx + dy * dy);
+  if (d < 1e-6) {
+    dx = 0;
+    dy = -1;
+    d = 1e-6;
+  } else {
+    dx /= d;
+    dy /= d;
+  }
+  final r = d.clamp((l1 - l2).abs() + 0.01, l1 + l2 - 0.0005);
+  final end = (a.$1 + dx * r, a.$2 + dy * r);
+  final along = (l1 * l1 - l2 * l2 + r * r) / (2 * r);
+  var off = math.sqrt(math.max(0, l1 * l1 - along * along));
+  // Nearly straight limbs read better fully straight.
+  final reach = r / (l1 + l2);
