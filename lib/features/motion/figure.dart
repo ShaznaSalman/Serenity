@@ -138,3 +138,23 @@ class Joints {
   var off = math.sqrt(math.max(0, l1 * l1 - along * along));
   // Nearly straight limbs read better fully straight.
   final reach = r / (l1 + l2);
+  if (reach > 0.96) off *= (1 - reach) / 0.04;
+  final mx = a.$1 + dx * along, my = a.$2 + dy * along;
+  final p1 = (mx - dy * off, my + dx * off); // counter-clockwise side
+  final p2 = (mx + dy * off, my - dx * off);
+  return (pick(p1) >= pick(p2) ? p1 : p2, end);
+}
+
+Joints solveMove(Move m, double phase) {
+  final n = m.frames.length;
+  final pos = (phase % 1) * n;
+  final i = pos.floor() % n;
+  final a = m.frames[i], b = m.frames[(i + 1) % n];
+  // Ease, with a short hold at each key pose.
+  final raw = ((pos - pos.floor()) * 1.25 - 0.125).clamp(0.0, 1.0);
+  final v = Curves.easeInOut.transform(raw);
+  final breath = n == 1 ? math.sin(phase * 2 * math.pi) : 0.0;
+
+  P side2(P? own, P main) => own ?? (m.front ? _mirror(main) : main);
+  final j = Joints();
+  final t = _l(a.t, b.t, v) + breath * 0.9;
