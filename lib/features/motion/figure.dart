@@ -158,3 +158,23 @@ Joints solveMove(Move m, double phase) {
   P side2(P? own, P main) => own ?? (m.front ? _mirror(main) : main);
   final j = Joints();
   final t = _l(a.t, b.t, v) + breath * 0.9;
+  j.hip = (_l(a.x, b.x, v), _l(a.y, b.y, v) + breath * 0.004);
+  j.neck = _polar(j.hip, t, _torso + breath * 0.008);
+  j.headDeg = t + _l(a.hd, b.hd, v);
+  j.head = _polar(j.neck, j.headDeg, 0.20);
+  j.curve = _l(a.c, b.c, v);
+  final lift = _l(a.sh, b.sh, v);
+
+  final hands = [_lp(a.h, b.h, v), _lp(side2(a.h2, a.h), side2(b.h2, b.h), v)];
+  final feet = [_lp(a.f, b.f, v), _lp(side2(a.f2, a.f), side2(b.f2, b.f), v)];
+  P? kneeAt(P? ka, P? kb) => ka != null && kb != null ? _lp(ka, kb, v) : null;
+  P? mir(P? p) => p == null || !m.front ? p : _mirror(p);
+  final knees = [kneeAt(a.k, b.k), kneeAt(a.k2 ?? mir(a.k), b.k2 ?? mir(b.k))];
+
+  for (var s = 0; s < 2; s++) {
+    final sign = s == 0 ? 1.0 : -1.0;
+    final sh = m.front
+        ? (_polar(j.neck, t - 90, sign * _shoulderW).$1,
+            _polar(j.neck, t - 90, sign * _shoulderW).$2 - 0.03 + lift)
+        : (j.neck.$1, j.neck.$2 + lift);
+    final hp = m.front ? (j.hip.$1 + sign * _hipW, j.hip.$2) : j.hip;
