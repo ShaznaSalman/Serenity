@@ -178,3 +178,23 @@ Joints solveMove(Move m, double phase) {
             _polar(j.neck, t - 90, sign * _shoulderW).$2 - 0.03 + lift)
         : (j.neck.$1, j.neck.$2 + lift);
     final hp = m.front ? (j.hip.$1 + sign * _hipW, j.hip.$2) : j.hip;
+    j.shoulder.add(sh);
+    j.hipJ.add(hp);
+
+    // Side view: elbows bend one way and knees the other, whatever the
+    // body's orientation. Front view: both bend outward.
+    double ccw(P o, P target, P p) =>
+        (target.$1 - o.$1) * (p.$2 - o.$2) - (target.$2 - o.$2) * (p.$1 - o.$1);
+    final (el, ha) = _solve(sh, hands[s], _upper, _fore,
+        (p) => m.front ? p.$1 * sign - p.$2 * 0.05 : -ccw(sh, hands[s], p));
+    P aboveFloor(P p) => m.top || p.$2 >= 0.05 ? p : (p.$1, 0.05);
+    j.elbow.add(aboveFloor(el));
+    j.hand.add(ha);
+
+    final fixed = knees[s];
+    if (fixed != null) {
+      j.knee.add(fixed);
+      j.ankle.add(feet[s]);
+    } else {
+      final (kn, an) = _solve(hp, feet[s], m.thigh, _shin,
+          (p) => m.front ? p.$1 * sign : ccw(hp, feet[s], p));
