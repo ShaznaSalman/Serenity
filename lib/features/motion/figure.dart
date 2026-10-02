@@ -198,3 +198,23 @@ Joints solveMove(Move m, double phase) {
     } else {
       final (kn, an) = _solve(hp, feet[s], m.thigh, _shin,
           (p) => m.front ? p.$1 * sign : ccw(hp, feet[s], p));
+      j.knee.add(aboveFloor(kn));
+      j.ankle.add(an);
+    }
+
+    // Feet: flat or on the toes near the floor, otherwise follow the shin.
+    final k = j.knee[s], an = j.ankle[s];
+    final dx = an.$1 - k.$1, dy = an.$2 - k.$2;
+    final len = math.max(1e-6, math.sqrt(dx * dx + dy * dy));
+    if (m.front) {
+      j.toe.add((an.$1 + sign * 0.05, an.$2 - (m.top ? 0.05 : 0.02)));
+    } else if (an.$2 < 0.24 && k.$2 > an.$2 + 0.09) {
+      final drop = math.max(0.0, an.$2 - 0.045);
+      j.toe.add((
+        an.$1 + math.sqrt(math.max(0.002, _foot * _foot - drop * drop)),
+        an.$2 - drop
+      ));
+    } else if (dx < -0.3 * len && an.$2 < 0.12) {
+      j.toe.add((an.$1 - _foot * 0.8, an.$2 - 0.01)); // top of foot on floor
+    } else {
+      j.toe.add((an.$1 - dy / len * _foot, an.$2 + dx / len * _foot));
