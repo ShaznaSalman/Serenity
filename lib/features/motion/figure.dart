@@ -218,3 +218,23 @@ Joints solveMove(Move m, double phase) {
       j.toe.add((an.$1 - _foot * 0.8, an.$2 - 0.01)); // top of foot on floor
     } else {
       j.toe.add((an.$1 - dy / len * _foot, an.$2 + dx / len * _foot));
+    }
+  }
+  return j;
+}
+
+class FigurePainter extends CustomPainter {
+  FigurePainter({
+    required this.move,
+    required this.phase,
+    required this.scheme,
+    this.highlight = const {},
+    this.mirror = false,
+  });
+  final Move move;
+  final double phase;
+  final ColorScheme scheme;
+  final Set<Part> highlight;
+  final bool mirror;
+
+  Rect _bounds() {
