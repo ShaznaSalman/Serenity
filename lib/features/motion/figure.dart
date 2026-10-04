@@ -238,3 +238,23 @@ class FigurePainter extends CustomPainter {
   final bool mirror;
 
   Rect _bounds() {
+    var l = -0.35, r = 0.35, b = -0.06, t = 0.9;
+    void add(double x, double y) {
+      l = math.min(l, x);
+      r = math.max(r, x);
+      b = math.min(b, y);
+      t = math.max(t, y);
+    }
+
+    if (move.hold == Hold.rope) {
+      add(-0.6, 0);
+      add(0.6, 2.05);
+    }
+    final n = move.frames.length;
+    for (var i = 0; i < n * 2; i++) {
+      for (final p in solveMove(move, i / (n * 2)).all) {
+        add(p.$1, p.$2);
+      }
+    }
+    for (final p in move.props) {
+      switch (p.kind) {
