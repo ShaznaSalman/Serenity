@@ -318,3 +318,23 @@ class FigurePainter extends CustomPainter {
       switch (p.kind) {
         case PropKind.line:
           seg((p.a, p.b), (p.c, p.d), gear, 0.035);
+        case PropKind.box:
+          canvas.drawRRect(
+            RRect.fromRectAndRadius(
+                Rect.fromPoints(o((p.a, p.b)), o((p.a + p.c, p.b + p.d))),
+                Radius.circular(0.03 * scale)),
+            Paint()..color = scheme.outlineVariant,
+          );
+        case PropKind.circle:
+          canvas.drawCircle(o((p.a, p.b)), p.c * scale, stroke(gear, 0.03));
+        case PropKind.cable:
+          seg((p.a, p.b), j.hand[0], gear, 0.014);
+          if (move.front) seg((-p.a, p.b), j.hand[1], gear, 0.014);
+      }
+    }
+
+    void leg(int s) {
+      final c = s == 0 || move.front ? near : far;
+      final h = s == 0 || move.front ? hot : hotFar;
+      seg(j.knee[s], j.ankle[s], highlight.contains(Part.shin) ? h : c, 0.085);
+      seg(j.ankle[s], j.toe[s], c, 0.065);
