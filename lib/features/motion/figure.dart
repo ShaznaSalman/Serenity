@@ -298,3 +298,23 @@ class FigurePainter extends CustomPainter {
       ..color = c
       ..strokeWidth = w * scale
       ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..style = PaintingStyle.stroke;
+    void seg(P a, P b, Color c, double w) =>
+        canvas.drawLine(o(a), o(b), stroke(c, w));
+
+    // ------------------------------------------------ floor and equipment
+    if (move.top) {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+            Rect.fromPoints(o((-0.34, -0.02)), o((0.34, box.bottom - 0.04))),
+            Radius.circular(0.06 * scale)),
+        Paint()..color = scheme.surfaceContainerHighest,
+      );
+    } else {
+      seg((box.left, -0.01), (box.right, -0.01), scheme.outlineVariant, 0.015);
+    }
+    for (final p in move.props) {
+      switch (p.kind) {
+        case PropKind.line:
+          seg((p.a, p.b), (p.c, p.d), gear, 0.035);
