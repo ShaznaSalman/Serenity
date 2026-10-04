@@ -258,3 +258,43 @@ class FigurePainter extends CustomPainter {
     }
     for (final p in move.props) {
       switch (p.kind) {
+        case PropKind.box:
+          add(p.a, p.b);
+          add(p.a + p.c, p.b + p.d);
+        case PropKind.line:
+          add(p.a, p.b);
+          add(p.c, p.d);
+        case PropKind.circle:
+          add(p.a - p.c, p.b - p.c);
+          add(p.a + p.c, p.b + p.c);
+        case PropKind.cable:
+          add(p.a, p.b);
+      }
+    }
+    final pad = move.hold == Hold.barbell ? 0.18 : 0.1;
+    return Rect.fromLTRB(l - pad, b, r + pad, t + pad);
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final box = _bounds();
+    final scale = math.min(size.width / box.width, size.height / box.height);
+    final cx = box.center.dx;
+    final ox = size.width / 2;
+    final oy = size.height / 2 + box.center.dy * scale;
+    Offset o(P p) =>
+        Offset(ox + (p.$1 - cx) * scale * (mirror ? -1 : 1), oy - p.$2 * scale);
+
+    final j = solveMove(move, phase);
+    final near = scheme.primary;
+    final far = Color.lerp(scheme.primary, scheme.surface, 0.45)!;
+    final hot = scheme.brightness == Brightness.dark
+        ? const Color(0xFFFFB868)
+        : const Color(0xFFE07A1F);
+    final hotFar = Color.lerp(hot, scheme.surface, 0.35)!;
+    final gear = scheme.outline;
+
+    Paint stroke(Color c, double w) => Paint()
+      ..color = c
+      ..strokeWidth = w * scale
+      ..strokeCap = StrokeCap.round
