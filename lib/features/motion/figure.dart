@@ -398,3 +398,23 @@ class FigurePainter extends CustomPainter {
       leg(0);
       torso();
       head();
+      arm(1);
+      arm(0);
+    } else {
+      arm(1);
+      leg(1);
+      torso();
+      head();
+      leg(0);
+      arm(0);
+    }
+    _drawHold(canvas, o, scale, j, seg, gear);
+  }
+
+  void _drawHold(Canvas canvas, Offset Function(P) o, double scale, Joints j,
+      void Function(P, P, Color, double) seg, Color gear) {
+    final fill = Paint()..color = gear;
+    final steel = scheme.onSurfaceVariant;
+    switch (move.hold) {
+      case Hold.none:
+        break;
