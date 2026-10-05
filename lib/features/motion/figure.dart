@@ -358,3 +358,23 @@ class FigurePainter extends CustomPainter {
 
     void torso() {
       final c = highlight.contains(Part.torso) ? hot : near;
+      // Curve bulges toward the back for +, the front for −.
+      final dx = j.neck.$1 - j.hip.$1, dy = j.neck.$2 - j.hip.$2;
+      final mid = (
+        (j.hip.$1 + j.neck.$1) / 2 - dy / _torso * j.curve * 2,
+        (j.hip.$2 + j.neck.$2) / 2 + dx / _torso * j.curve * 2
+      );
+      final a = o(j.hip), b = o(j.neck), m = o(mid);
+      if (move.front) {
+        final path = Path()
+          ..moveTo(o(j.hipJ[0]).dx, o(j.hipJ[0]).dy)
+          ..lineTo(o(j.shoulder[0]).dx, o(j.shoulder[0]).dy)
+          ..lineTo(o(j.shoulder[1]).dx, o(j.shoulder[1]).dy)
+          ..lineTo(o(j.hipJ[1]).dx, o(j.hipJ[1]).dy)
+          ..close();
+        canvas.drawPath(path, Paint()..color = c);
+        canvas.drawPath(path, stroke(c, 0.1));
+      } else {
+        canvas.drawPath(
+            Path()
+              ..moveTo(a.dx, a.dy)
