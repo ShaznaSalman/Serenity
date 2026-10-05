@@ -338,3 +338,23 @@ class FigurePainter extends CustomPainter {
       final h = s == 0 || move.front ? hot : hotFar;
       seg(j.knee[s], j.ankle[s], highlight.contains(Part.shin) ? h : c, 0.085);
       seg(j.ankle[s], j.toe[s], c, 0.065);
+      seg(j.hipJ[s], j.knee[s], highlight.contains(Part.thigh) ? h : c, 0.115);
+    }
+
+    void arm(int s) {
+      final c = s == 0 || move.front ? near : far;
+      final h = s == 0 || move.front ? hot : hotFar;
+      if (s == 0 || move.front) {
+        // A thin dark edge keeps the arm visible in front of the body.
+        final edge = Color.lerp(near, scheme.surface, 0.7)!;
+        seg(j.shoulder[s], j.elbow[s], edge, 0.105);
+        seg(j.elbow[s], j.hand[s], edge, 0.09);
+      }
+      seg(j.elbow[s], j.hand[s], highlight.contains(Part.forearm) ? h : c, 0.062);
+      seg(j.shoulder[s], j.elbow[s],
+          highlight.contains(Part.upperArm) ? h : c, 0.078);
+      canvas.drawCircle(o(j.hand[s]), 0.04 * scale, Paint()..color = c);
+    }
+
+    void torso() {
+      final c = highlight.contains(Part.torso) ? hot : near;
