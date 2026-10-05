@@ -418,3 +418,23 @@ class FigurePainter extends CustomPainter {
     switch (move.hold) {
       case Hold.none:
         break;
+      case Hold.dumbbell:
+        for (final h in move.front ? j.hand : [j.hand[0]]) {
+          seg((h.$1 - 0.07, h.$2), (h.$1 + 0.07, h.$2), steel, 0.03);
+          for (final s in [-1, 1]) {
+            seg((h.$1 + s * 0.08, h.$2 - 0.035), (h.$1 + s * 0.08, h.$2 + 0.035),
+                steel, 0.045);
+          }
+        }
+      case Hold.barbell:
+        if (move.front) {
+          final y = (j.hand[0].$2 + j.hand[1].$2) / 2;
+          final x = (j.hand[0].$1 + j.hand[1].$1) / 2;
+          seg((x - 0.75, y), (x + 0.75, y), steel, 0.025);
+          for (final s in [-1, 1]) {
+            seg((x + s * 0.68, y - 0.14), (x + s * 0.68, y + 0.14), steel, 0.05);
+          }
+        } else {
+          final c = o(j.hand[0]);
+          canvas.drawCircle(c, 0.16 * scale,
+              Paint()..color = steel.withValues(alpha: 0.45));
