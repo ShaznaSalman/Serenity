@@ -378,3 +378,23 @@ class FigurePainter extends CustomPainter {
         canvas.drawPath(
             Path()
               ..moveTo(a.dx, a.dy)
+              ..quadraticBezierTo(m.dx, m.dy, b.dx, b.dy),
+            stroke(c, 0.17));
+      }
+    }
+
+    void head() {
+      seg(j.neck, j.head, near, 0.07);
+      canvas.drawCircle(o(j.head), _headR * scale, Paint()..color = near);
+      if (!move.front) {
+        // A small nose shows which way the figure faces.
+        final nose = _polar(j.head, j.headDeg - 90, _headR);
+        canvas.drawCircle(o(nose), 0.024 * scale, Paint()..color = near);
+      }
+    }
+
+    if (move.front) {
+      leg(1);
+      leg(0);
+      torso();
+      head();
