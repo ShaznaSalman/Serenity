@@ -438,3 +438,23 @@ class FigurePainter extends CustomPainter {
           final c = o(j.hand[0]);
           canvas.drawCircle(c, 0.16 * scale,
               Paint()..color = steel.withValues(alpha: 0.45));
+          canvas.drawCircle(c, 0.035 * scale, Paint()..color = steel);
+        }
+      case Hold.backBar:
+        final c = o(_polar(j.neck, j.headDeg + 90, 0.07));
+        canvas.drawCircle(c, 0.16 * scale,
+            Paint()..color = steel.withValues(alpha: 0.45));
+        canvas.drawCircle(c, 0.035 * scale, Paint()..color = steel);
+      case Hold.kettlebell:
+        final h = j.hand[0];
+        canvas.drawCircle(
+            o((h.$1, h.$2 - 0.09)), 0.085 * scale, Paint()..color = steel);
+      case Hold.band:
+        seg(j.hand[0], j.hand[1], steel, 0.02);
+      case Hold.block:
+        final a = j.knee[0], b = j.knee[1];
+        canvas.drawRRect(
+            RRect.fromRectAndRadius(
+                Rect.fromCenter(
+                    center: o(((a.$1 + b.$1) / 2, (a.$2 + b.$2) / 2)),
+                    width: 0.16 * scale,
