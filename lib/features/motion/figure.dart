@@ -458,3 +458,23 @@ class FigurePainter extends CustomPainter {
                 Rect.fromCenter(
                     center: o(((a.$1 + b.$1) / 2, (a.$2 + b.$2) / 2)),
                     width: 0.16 * scale,
+                    height: 0.12 * scale),
+                Radius.circular(0.02 * scale)),
+            fill);
+      case Hold.rope:
+        // One full turn per hop, drawn as a loop through both hands.
+        final turn = math.cos(phase * 2 * math.pi * 2);
+        final a = o(j.hand[0]), b = o(j.hand[1]);
+        final ctrlY = 1.0 + turn * 1.3;
+        canvas.drawPath(
+            Path()
+              ..moveTo(a.dx, a.dy)
+              ..cubicTo(o((0.75, ctrlY)).dx, o((0.75, ctrlY)).dy,
+                  o((-0.75, ctrlY)).dx, o((-0.75, ctrlY)).dy, b.dx, b.dy),
+            Paint()
+              ..color = steel
+              ..strokeWidth = 0.018 * scale
+              ..style = PaintingStyle.stroke);
+    }
+  }
+
