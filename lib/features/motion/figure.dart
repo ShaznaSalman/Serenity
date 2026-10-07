@@ -478,3 +478,10 @@ class FigurePainter extends CustomPainter {
     }
   }
 
+  @override
+  bool shouldRepaint(FigurePainter old) =>
+      old.phase != phase ||
+      old.move != move ||
+      old.scheme != scheme ||
+      old.mirror != mirror;
+}
