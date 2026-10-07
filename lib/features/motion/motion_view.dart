@@ -18,3 +18,23 @@ class MotionView extends StatefulWidget {
     super.key,
     this.muscle,
     this.size,
+    this.animate = true,
+    this.mirror = false,
+  });
+  final String? motionKey;
+
+  /// Library muscle to highlight.
+  final String? muscle;
+  final double? size;
+  final bool animate;
+
+  /// Flip for the left side.
+  final bool mirror;
+
+  @override
+  State<MotionView> createState() => _MotionViewState();
+}
+
+class _MotionViewState extends State<MotionView>
+    with SingleTickerProviderStateMixin {
+  late final _c = AnimationController(vsync: this);
