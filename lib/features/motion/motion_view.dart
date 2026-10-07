@@ -38,3 +38,23 @@ class MotionView extends StatefulWidget {
 class _MotionViewState extends State<MotionView>
     with SingleTickerProviderStateMixin {
   late final _c = AnimationController(vsync: this);
+
+  void _sync() {
+    final key = widget.motionKey;
+    final secs = moves[key]?.secs ?? 4.0;
+    _c.duration = Duration(
+        milliseconds: ((moves[key]?.frames.length == 1 ? secs * 1.6 : secs) * 1000)
+            .round());
+    // Honour the system "reduce motion" setting.
+    final still = !widget.animate || MediaQuery.disableAnimationsOf(context);
+    if (still || !hasMotion(key)) {
+      _c.stop();
+      // Show the working position, not the start.
+      final n = moves[key]?.frames.length ?? faceMoves[key]?.length ?? 1;
+      _c.value = n > 1 ? 1 / n : 0;
+    } else {
+      _c.repeat();
+    }
+  }
+
+  @override
