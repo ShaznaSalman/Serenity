@@ -58,3 +58,23 @@ class _MotionViewState extends State<MotionView>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(MotionView old) {
+    super.didUpdateWidget(old);
+    if (old.motionKey != widget.motionKey || old.animate != widget.animate) {
+      _sync();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
