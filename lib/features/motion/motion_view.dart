@@ -78,3 +78,23 @@ class _MotionViewState extends State<MotionView>
   }
 
   @override
+  Widget build(BuildContext context) {
+    final key = widget.motionKey;
+    if (!hasMotion(key)) return const SizedBox.shrink();
+    final scheme = Theme.of(context).colorScheme;
+    final move = moves[key];
+    return ExcludeSemantics(
+      child: RepaintBoundary(
+        child: SizedBox(
+          width: widget.size,
+          height: widget.size,
+          child: AnimatedBuilder(
+            animation: _c,
+            builder: (_, _) => CustomPaint(
+              size: Size.infinite,
+              painter: move != null
+                  ? FigurePainter(
+                      move: move,
+                      phase: _c.value,
+                      scheme: scheme,
+                      mirror: widget.mirror,
