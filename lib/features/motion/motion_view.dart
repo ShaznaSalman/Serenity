@@ -98,3 +98,23 @@ class _MotionViewState extends State<MotionView>
                       phase: _c.value,
                       scheme: scheme,
                       mirror: widget.mirror,
+                      highlight: widget.muscle == null
+                          ? const {}
+                          : partsForMuscle(widget.muscle!),
+                    )
+                  : FacePainter(faceMoves[key]!, _c.value, scheme),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Small still picture for list rows.
+class MotionThumb extends StatelessWidget {
+  const MotionThumb(this.motionKey, {super.key, this.muscle, this.size = 52});
+  final String? motionKey;
+  final String? muscle;
+  final double size;
+
