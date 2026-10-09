@@ -118,3 +118,19 @@ class MotionThumb extends StatelessWidget {
   final String? muscle;
   final double size;
 
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: hasMotion(motionKey)
+          ? MotionView(motionKey, muscle: muscle, animate: false)
+          : const Icon(Icons.fitness_center, size: 22),
+    );
+  }
+}
