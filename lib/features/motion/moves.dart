@@ -18,3 +18,23 @@ const _kneeUpB = Fig(0, .91, 90,
 const _splitUp = Fig(0, .76, 90, h: (.03, .74), f: (.4, .06), f2: (-.42, .14));
 const _splitDown =
     Fig(0, .5, 90, h: (.03, .5), f: (.4, .06), f2: (-.42, .14));
+const _supine = Fig(.04, .1, 180, h: (.07, .06), f: (.46, .06));
+const _bridgeUp = Fig(-.02, .34, 209, h: (.07, .05), f: (.46, .06), hd: -29);
+const _bench = [Prop.box(-.75, .38, 1.05, .07), Prop.line(-.6, 0, -.6, .38), Prop.line(.15, 0, .15, .38)];
+const _seat = [Prop.box(-.28, .38, .42, .07), Prop.line(-.07, 0, -.07, .38)];
+const _wall = [Prop.line(.74, 0, .74, 1.8)];
+
+const moves = <String, Move>{
+  // -------------------------------------------------------------- warm-up
+  'march_in_place': Move([_kneeUpA, _kneeUpB], secs: 1.6),
+  'arm_circles': Move([
+    Fig(0, .91, 90, h: (.67, 1.55), f: (.12, .06)),
+    Fig(0, .91, 90, h: (.71, 1.38), f: (.12, .06)),
+    Fig(0, .91, 90, h: (.67, 1.2), f: (.12, .06)),
+    Fig(0, .91, 90, h: (.6, 1.38), f: (.12, .06)),
+  ], front: true, secs: 2),
+  'leg_swings': Move([
+    Fig(0, .91, 92, h: (.1, .9), h2: (.42, 1.15), f: (.58, .33), f2: (0, .06)),
+    Fig(0, .91, 86, h: (.1, .9), h2: (.42, 1.15), f: (-.5, .25), f2: (0, .06)),
+  ], secs: 2),
+  'jumping_jacks': Move([
