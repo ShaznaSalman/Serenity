@@ -158,3 +158,23 @@ const moves = <String, Move>{
   'barbell_squat': Move([
     Fig(0, .91, 86, h: (.11, 1.3), f: (0, .06)),
     Fig(-.28, .48, 55, h: (.11, .8), f: (0, .06), hd: 15),
+  ], hold: Hold.backBar),
+  'front_squat': Move([
+    Fig(0, .91, 90, h: (.13, 1.42), f: (0, .06)),
+    Fig(-.26, .46, 70, h: (.04, .97), f: (0, .06)),
+  ], hold: Hold.barbell),
+  'leg_press': Move([
+    Fig(-.2, .36, 132, h: (-.2, .42), f: (.14, .72)),
+    Fig(-.2, .36, 132, h: (-.2, .42), f: (.4, .94)),
+  ], props: [Prop.line(-.7, .85, -.12, .24), Prop.line(-.3, .26, .05, .26)]),
+  'leg_extension': Move([
+    Fig(-.1, .55, 95, h: (-.12, .5), f: (.32, .14)),
+    Fig(-.1, .55, 95, h: (-.12, .5), f: (.75, .56)),
+  ], props: _seat),
+  'lying_leg_curl': Move([
+    Fig(0, .55, 0, h: (.58, .3), f: (-.85, .56)),
+    Fig(0, .55, 0, h: (.58, .3), f: (-.42, .96)),
+  ], props: [Prop.box(-.5, .38, 1.15, .07), Prop.line(-.35, 0, -.35, .38), Prop.line(.5, 0, .5, .38)]),
+  'romanian_deadlift': Move([
+    Fig(0, .91, 90, h: (.1, .88), f: (0, .06)),
+    Fig(-.24, .84, 14, h: (.12, .47), f: (0, .06), hd: 10),
