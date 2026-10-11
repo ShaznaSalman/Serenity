@@ -138,3 +138,23 @@ const moves = <String, Move>{
   'standing_knee_raise': Move([
     _stand,
     Fig(0, .91, 90, h: (.35, 1.0), f: (.38, .52), f2: (0, .06)),
+    _stand,
+    Fig(0, .91, 90, h: (.35, 1.0), f: (0, .06), f2: (.38, .52)),
+  ], secs: 4),
+  'toe_touches': Move([
+    Fig(0, .91, 90, h: (.04, 1.93), f: (0, .06)),
+    _fold,
+  ], secs: 3.4),
+
+  // ----------------------------------------------------------- lower body
+  'bodyweight_squat': Move([
+    Fig(0, .91, 90, h: (.4, 1.3), f: (0, .06)),
+    _squat,
+  ]),
+  'goblet_squat': Move([
+    Fig(0, .91, 90, h: (.2, 1.2), f: (0, .06)),
+    Fig(-.26, .46, 64, h: (.16, .74), f: (0, .06)),
+  ], hold: Hold.dumbbell),
+  'barbell_squat': Move([
+    Fig(0, .91, 86, h: (.11, 1.3), f: (0, .06)),
+    Fig(-.28, .48, 55, h: (.11, .8), f: (0, .06), hd: 15),
