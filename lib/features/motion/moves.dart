@@ -178,3 +178,23 @@ const moves = <String, Move>{
   'romanian_deadlift': Move([
     Fig(0, .91, 90, h: (.1, .88), f: (0, .06)),
     Fig(-.24, .84, 14, h: (.12, .47), f: (0, .06), hd: 10),
+  ], hold: Hold.barbell),
+  'dumbbell_rdl': Move([
+    Fig(0, .91, 90, h: (.1, .88), f: (0, .06)),
+    Fig(-.24, .84, 14, h: (.12, .47), f: (0, .06), hd: 10),
+  ], hold: Hold.dumbbell),
+  'deadlift': Move([
+    Fig(-.27, .55, 27, h: (.13, .25), f: (0, .06), hd: 15),
+    Fig(0, .91, 90, h: (.1, .88), f: (0, .06)),
+  ], hold: Hold.barbell),
+  'walking_lunge': Move([_splitUp, _splitDown]),
+  'dumbbell_lunge': Move([_splitUp, _splitDown], hold: Hold.dumbbell),
+  'bulgarian_split_squat': Move([
+    Fig(0, .82, 86, h: (.04, .8), f: (.2, .06), f2: (-.58, .5)),
+    Fig(-.02, .52, 80, h: (.07, .5), f: (.2, .06), f2: (-.58, .5)),
+  ], hold: Hold.dumbbell, props: [Prop.box(-.95, .36, .5, .08), Prop.line(-.7, 0, -.7, .36)]),
+  'step_up': Move([
+    Fig(-.02, .9, 82, h: (.1, .88), f: (.38, .36), f2: (-.05, .06)),
+    Fig(.32, 1.2, 90, h: (.36, 1.18), f: (.36, .36), f2: (.28, .36)),
+  ], props: [Prop.box(.18, 0, .5, .3)]),
+  'glute_bridge': Move([_supine, _bridgeUp]),
