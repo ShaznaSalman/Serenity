@@ -198,3 +198,23 @@ const moves = <String, Move>{
     Fig(.32, 1.2, 90, h: (.36, 1.18), f: (.36, .36), f2: (.28, .36)),
   ], props: [Prop.box(.18, 0, .5, .3)]),
   'glute_bridge': Move([_supine, _bridgeUp]),
+  'hip_thrust': Move([
+    Fig(0, .22, 140, h: (.02, .38), f: (.5, .06)),
+    Fig(.1, .5, 180, h: (.08, .62), f: (.5, .06), hd: -15),
+  ], hold: Hold.barbell, props: [Prop.box(-.85, .34, .45, .08), Prop.line(-.62, 0, -.62, .34)]),
+  'side_leg_raise': Move([
+    Fig(0, .12, 178, h: (.03, .07), f: (.85, .2), f2: (.85, .08)),
+    Fig(0, .12, 178, h: (.03, .07), f: (.66, .66), f2: (.85, .08)),
+  ]),
+  'glute_kickback': Move([
+    Fig(0, .91, 84, h: (.5, 1.12), f: (0, .1), f2: (0, .06)),
+    Fig(0, .91, 78, h: (.5, 1.12), f: (-.56, .28), f2: (0, .06)),
+  ], props: [Prop.line(.54, 0, .54, 1.12), Prop.line(.54, .5, .85, .5), Prop.line(.85, 0, .85, .5)]),
+  'thigh_squeeze': Move([
+    Fig(0, .56, 90, h: (.24, .55), f: (.17, .06)),
+    Fig(0, .56, 90, h: (.24, .55), f: (.1, .06)),
+  ], front: true, thigh: .14, hold: Hold.block, secs: 3, props: [Prop.box(-.28, .38, .56, .07)]),
+  'hip_abduction_machine': Move([
+    Fig(0, .56, 90, h: (.26, .55), f: (.12, .06)),
+    Fig(0, .56, 90, h: (.26, .55), f: (.45, .12)),
+  ], front: true, thigh: .2, props: [Prop.box(-.28, .38, .56, .07)]),
