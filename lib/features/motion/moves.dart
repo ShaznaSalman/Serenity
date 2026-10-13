@@ -218,3 +218,43 @@ const moves = <String, Move>{
     Fig(0, .56, 90, h: (.26, .55), f: (.12, .06)),
     Fig(0, .56, 90, h: (.26, .55), f: (.45, .12)),
   ], front: true, thigh: .2, props: [Prop.box(-.28, .38, .56, .07)]),
+  'hip_adduction_machine': Move([
+    Fig(0, .56, 90, h: (.26, .55), f: (.45, .12)),
+    Fig(0, .56, 90, h: (.26, .55), f: (.12, .06)),
+  ], front: true, thigh: .2, props: [Prop.box(-.28, .38, .56, .07)]),
+  'calf_raise': Move([
+    _stand,
+    Fig(0, 1.0, 90, h: (.04, .97), f: (0, .15)),
+  ], secs: 2),
+  'seated_calf_raise': Move([
+    Fig(-.2, .52, 92, h: (.15, .62), f: (.2, .06)),
+    Fig(-.2, .52, 92, h: (.15, .68), f: (.2, .15)),
+  ], secs: 2, props: [Prop.box(-.42, .36, .4, .07), Prop.line(-.22, 0, -.22, .36)]),
+  'mini_squat_squeeze': Move([
+    Fig(-.12, .74, 74, h: (.35, 1.1), f: (0, .06)),
+    Fig(.03, .91, 92, h: (.1, .9), f: (0, .06)),
+  ], secs: 2),
+  'kettlebell_swing': Move([
+    Fig(-.25, .78, 22, h: (-.02, .6), f: (0, .06), hd: 10),
+    Fig(0, .91, 90, h: (.53, 1.38), f: (0, .06)),
+  ], hold: Hold.kettlebell, secs: 1.8),
+
+  // ----------------------------------------------------------- upper body
+  'push_up': Move([
+    _plankHigh,
+    Fig(-.13, .24, 2, h: (.37, .04), f: (-.92, .13)),
+  ]),
+  'knee_push_up': Move([
+    Fig(-.12, .38, 13, h: (.39, .04), f: (-.8, .3)),
+    Fig(-.12, .22, 2, h: (.39, .04), f: (-.82, .3)),
+  ]),
+  'wall_push_up': Move([
+    Fig(-.02, .9, 81, h: (.6, 1.36), f: (-.16, .06)),
+    Fig(.1, .88, 70, h: (.6, 1.36), f: (-.16, .06)),
+  ], props: [Prop.line(.66, 0, .66, 1.8)]),
+  'bench_press': Move([
+    Fig(.15, .54, 180, h: (-.33, 1.06), f: (.45, .06)),
+    Fig(.15, .54, 180, h: (-.28, .7), f: (.45, .06)),
+  ], hold: Hold.barbell, props: _bench),
+  'dumbbell_bench_press': Move([
+    Fig(.15, .54, 180, h: (-.33, 1.06), f: (.45, .06)),
