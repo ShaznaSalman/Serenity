@@ -258,3 +258,23 @@ const moves = <String, Move>{
   ], hold: Hold.barbell, props: _bench),
   'dumbbell_bench_press': Move([
     Fig(.15, .54, 180, h: (-.33, 1.06), f: (.45, .06)),
+    Fig(.15, .54, 180, h: (-.28, .68), f: (.45, .06)),
+  ], hold: Hold.dumbbell, props: _bench),
+  'incline_dumbbell_press': Move([
+    Fig(.1, .5, 145, h: (-.25, 1.31), f: (.45, .06)),
+    Fig(.1, .5, 145, h: (-.1, .92), f: (.45, .06)),
+  ], hold: Hold.dumbbell, props: [Prop.line(-.62, .9, -.02, .42), Prop.line(0, .4, .25, .4), Prop.line(0, 0, 0, .4)]),
+  'chest_press_machine': Move([
+    Fig(-.1, .55, 92, h: (.14, .98), f: (.3, .06)),
+    Fig(-.1, .55, 92, h: (.41, 1.0), f: (.3, .06)),
+  ], props: [Prop.box(-.32, .38, .42, .07), Prop.line(-.28, .4, -.28, 1.15), Prop.line(-.1, 0, -.1, .38)]),
+  'chest_fly': Move([
+    Fig(0, .91, 90, h: (.68, 1.36), f: (.17, .055)),
+    Fig(0, .91, 90, h: (.07, 1.32), f: (.17, .055)),
+  ], front: true, top: true, hold: Hold.dumbbell),
+  'cable_crossover': Move([
+    Fig(0, .91, 90, h: (.62, 1.62), f: (.14, .06)),
+    Fig(0, .91, 90, h: (.07, 1.02), f: (.14, .06)),
+  ], front: true, props: [Prop.cable(.95, 1.95), Prop.line(.95, 0, .95, 1.95), Prop.line(-.95, 0, -.95, 1.95)]),
+  'pull_up': Move([
+    Fig(0, .98, 90, h: (.32, 1.98), f: (.09, .12)),
