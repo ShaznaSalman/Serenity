@@ -278,3 +278,23 @@ const moves = <String, Move>{
   ], front: true, props: [Prop.cable(.95, 1.95), Prop.line(.95, 0, .95, 1.95), Prop.line(-.95, 0, -.95, 1.95)]),
   'pull_up': Move([
     Fig(0, .98, 90, h: (.32, 1.98), f: (.09, .12)),
+    Fig(0, 1.34, 90, h: (.32, 1.98), f: (.09, .48)),
+  ], front: true, props: [Prop.line(-.6, 2.0, .6, 2.0)]),
+  'lat_pulldown': Move([
+    Fig(0, .56, 90, h: (.42, 1.5), f: (.16, .06)),
+    Fig(0, .56, 90, h: (.34, 1.08), f: (.16, .06)),
+  ], front: true, thigh: .14, props: [Prop.cable(.0, 2.0), Prop.box(-.28, .38, .56, .07)]),
+  'seated_cable_row': Move([
+    Fig(-.3, .24, 84, h: (.25, .68), f: (.5, .2)),
+    Fig(-.3, .24, 96, h: (-.14, .52), f: (.5, .2)),
+  ], props: [Prop.cable(.95, .55), Prop.box(-.5, .08, .4, .07), Prop.line(.95, 0, .95, 1.2)]),
+  'band_row': Move([
+    Fig(0, .89, 90, h: (.5, 1.2), f: (.06, .06), f2: (-.08, .06)),
+    Fig(0, .89, 92, h: (.12, 1.1), f: (.06, .06), f2: (-.08, .06)),
+  ], props: [Prop.cable(.95, 1.15), Prop.line(.95, 0, .95, 1.6)]),
+  'dumbbell_row': Move([
+    Fig(-.3, .84, 10, h: (.2, .4), h2: (.3, .5), f: (-.3, .06), f2: (-.05, .5)),
+    Fig(-.3, .84, 10, h: (.02, .8), h2: (.3, .5), f: (-.3, .06), f2: (-.05, .5)),
+  ], hold: Hold.dumbbell, props: [Prop.box(-.4, .38, .95, .07), Prop.line(-.25, 0, -.25, .38), Prop.line(.42, 0, .42, .38)]),
+  'barbell_row': Move([
+    Fig(-.2, .8, 25, h: (.27, .48), f: (0, .06), hd: 10),
