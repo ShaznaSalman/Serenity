@@ -298,3 +298,23 @@ const moves = <String, Move>{
   ], hold: Hold.dumbbell, props: [Prop.box(-.4, .38, .95, .07), Prop.line(-.25, 0, -.25, .38), Prop.line(.42, 0, .42, .38)]),
   'barbell_row': Move([
     Fig(-.2, .8, 25, h: (.27, .48), f: (0, .06), hd: 10),
+    Fig(-.2, .8, 25, h: (.05, .8), f: (0, .06), hd: 10),
+  ], hold: Hold.barbell),
+  'face_pull': Move([
+    Fig(0, .91, 90, h: (.53, 1.46), f: (.06, .06), f2: (-.08, .06)),
+    Fig(0, .91, 94, h: (.16, 1.55), f: (.06, .06), f2: (-.08, .06)),
+  ], props: [Prop.cable(.95, 1.55), Prop.line(.95, 0, .95, 1.8)]),
+  'band_pull_apart': Move([
+    Fig(0, .91, 90, h: (.2, 1.34), f: (.14, .06)),
+    Fig(0, .91, 90, h: (.7, 1.38), f: (.14, .06)),
+  ], front: true, hold: Hold.band),
+  'back_extension': Move([
+    Fig(0, .78, -42, h: (.3, .52), f: (-.6, .2)),
+    Fig(0, .78, 42, h: (.28, 1.0), f: (-.6, .2)),
+  ], secs: 3.2, props: [Prop.line(-.1, .56, .06, .72), Prop.line(0, 0, 0, .62), Prop.line(-.62, .08, 0, .08)]),
+  'shoulder_press_db': Move([
+    Fig(0, .91, 90, h: (.38, 1.5), f: (.14, .06)),
+    Fig(0, .91, 90, h: (.2, 1.9), f: (.14, .06)),
+  ], front: true, hold: Hold.dumbbell),
+  'overhead_press': Move([
+    Fig(0, .91, 90, h: (.28, 1.42), f: (.14, .06)),
