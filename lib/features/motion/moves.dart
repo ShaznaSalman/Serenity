@@ -318,3 +318,23 @@ const moves = <String, Move>{
   ], front: true, hold: Hold.dumbbell),
   'overhead_press': Move([
     Fig(0, .91, 90, h: (.28, 1.42), f: (.14, .06)),
+    Fig(0, .91, 90, h: (.28, 1.89), f: (.14, .06)),
+  ], front: true, hold: Hold.barbell),
+  'shoulder_press_machine': Move([
+    Fig(0, .56, 90, h: (.38, 1.12), f: (.16, .06)),
+    Fig(0, .56, 90, h: (.28, 1.53), f: (.16, .06)),
+  ], front: true, thigh: .14, props: [Prop.box(-.28, .38, .56, .07), Prop.line(.38, .4, .38, 1.12), Prop.line(-.38, .4, -.38, 1.12)]),
+  'lateral_raise': Move([
+    Fig(0, .91, 90, h: (.24, .85), f: (.12, .06)),
+    Fig(0, .91, 90, h: (.69, 1.38), f: (.12, .06)),
+  ], front: true, hold: Hold.dumbbell),
+  'front_raise': Move([
+    Fig(0, .91, 90, h: (.08, .88), f: (0, .06)),
+    Fig(0, .91, 90, h: (.53, 1.4), f: (0, .06)),
+  ], hold: Hold.dumbbell),
+  'rear_delt_fly': Move([
+    Fig(-.22, .83, 16, h: (.27, .46), f: (0, .06)),
+    Fig(-.22, .83, 16, h: (.02, .92), f: (0, .06)),
+  ], hold: Hold.dumbbell),
+  'arm_raises': Move([
+    _standF,
