@@ -338,3 +338,23 @@ const moves = <String, Move>{
   ], hold: Hold.dumbbell),
   'arm_raises': Move([
     _standF,
+    Fig(0, .91, 90, h: (.7, 1.38), f: (.12, .06)),
+    Fig(0, .91, 90, h: (.18, 1.9), f: (.12, .06)),
+    Fig(0, .91, 90, h: (.7, 1.38), f: (.12, .06)),
+  ], front: true, secs: 4),
+  'shrug': Move([
+    Fig(0, .91, 90, h: (.24, .85), f: (.12, .06)),
+    Fig(0, .91, 90, h: (.24, .93), f: (.12, .06), sh: .08),
+  ], front: true, hold: Hold.dumbbell, secs: 2),
+  'bicep_curl': Move([
+    Fig(0, .91, 90, h: (.05, .88), f: (0, .06)),
+    Fig(0, .91, 90, h: (.2, 1.31), f: (0, .06)),
+  ], hold: Hold.dumbbell),
+  'hammer_curl': Move([
+    Fig(0, .91, 90, h: (.05, .88), f: (0, .06)),
+    Fig(0, .91, 90, h: (.2, 1.31), h2: (.05, .88), f: (0, .06)),
+    Fig(0, .91, 90, h: (.05, .88), f: (0, .06)),
+    Fig(0, .91, 90, h: (.05, .88), h2: (.2, 1.31), f: (0, .06)),
+  ], hold: Hold.dumbbell, secs: 4.5),
+  'barbell_curl': Move([
+    Fig(0, .91, 90, h: (.1, .88), f: (0, .06)),
