@@ -358,3 +358,23 @@ const moves = <String, Move>{
   ], hold: Hold.dumbbell, secs: 4.5),
   'barbell_curl': Move([
     Fig(0, .91, 90, h: (.1, .88), f: (0, .06)),
+    Fig(0, .91, 90, h: (.22, 1.3), f: (0, .06)),
+  ], hold: Hold.barbell),
+  'band_curl': Move([
+    Fig(0, .91, 90, h: (.08, .88), f: (0, .06)),
+    Fig(0, .91, 90, h: (.2, 1.31), f: (0, .06)),
+  ], props: [Prop.cable(.06, .04)]),
+  'tricep_dip': Move([
+    Fig(.08, .48, 92, h: (-.1, .46), f: (.68, .06)),
+    Fig(.08, .24, 92, h: (-.1, .46), f: (.68, .06)),
+  ], props: [Prop.box(-.5, .36, .42, .06), Prop.line(-.46, 0, -.46, .9), Prop.line(-.12, 0, -.12, .36)]),
+  'tricep_pushdown': Move([
+    Fig(0, .91, 86, h: (.28, 1.24), f: (0, .06)),
+    Fig(0, .91, 86, h: (.14, .88), f: (0, .06)),
+  ], props: [Prop.cable(.4, 2.0), Prop.line(.6, 0, .6, 2.0), Prop.line(.4, 2.0, .6, 2.0)]),
+  'overhead_tricep_extension': Move([
+    Fig(0, .91, 90, h: (-.22, 1.58), f: (0, .06)),
+    Fig(0, .91, 90, h: (.04, 1.93), f: (0, .06)),
+  ], hold: Hold.dumbbell),
+  'wrist_curl': Move([
+    Fig(-.12, .52, 72, h: (.4, .62), f: (.28, .06)),
