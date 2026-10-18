@@ -418,3 +418,23 @@ const moves = <String, Move>{
   ], secs: 5),
 
   // ========================================================== yoga poses
+  'easy_seat': Move([_lotus], front: true),
+  'box_breathing': Move([_lotus], front: true, secs: 8),
+  'prayer_pose': Move([
+    Fig(0, .91, 90, h: (.03, 1.24), f: (.09, .06)),
+  ], front: true),
+  'mountain': Move([_standF], front: true),
+  'raised_arms': Move([_armsBack]),
+  'standing_forward_bend': Move([_fold]),
+  'equestrian': Move([_lunge]),
+  'downward_dog': Move([_dog]),
+  'puppy': Move([
+    Fig(-.28, .5, -36, h: (.64, .05), f: (-.7, .06)),
+  ]),
+  'low_lunge': Move([
+    Fig(.06, .44, 92, h: (.1, 1.47), f: (.44, .06), f2: (-.7, .06)),
+  ]),
+  'thread_needle': Move([
+    Fig(-.3, .5, -42, h: (-.3, .06), h2: (.58, .05), f: (-.72, .06)),
+  ]),
+  'chair': Move([
