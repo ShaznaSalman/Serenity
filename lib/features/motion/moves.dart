@@ -458,3 +458,23 @@ const moves = <String, Move>{
   'tree': Move([
     Fig(0, .91, 90, h: (.03, 1.9), f: (.05, .06), f2: (-.03, .56), k: (.08, .48), k2: (-.42, .68)),
   ], front: true),
+  'warrior_3': Move([
+    Fig(0, .91, 2, h: (1.03, .94), f: (-.85, .93), f2: (0, .06)),
+  ]),
+  'garland': Move([
+    Fig(0, .26, 90, h: (.03, .6), f: (.24, .06), k: (.42, .46)),
+  ], front: true),
+  'low_plank': Move([
+    Fig(-.13, .26, 1, h: (.26, .04), f: (-.94, .13)),
+  ]),
+  'eight_limbed': Move([_eight]),
+  'standing_side_stretch': Move([
+    Fig(0, .91, 76, h: (.5, 1.83), h2: (.42, 1.86), f: (.1, .06)),
+  ], front: true),
+  'cobra': Move([_cobra]),
+  'sphinx': Move([
+    Fig(0, .09, 28, h: (.66, .05), f: (-.86, .06), c: -.04),
+  ]),
+  'bow': Move([
+    Fig(0, .13, 38, h: (-.1, .64), f: (-.1, .64), c: -.07, hd: 10),
+  ]),
