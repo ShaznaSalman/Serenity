@@ -498,3 +498,23 @@ const moves = <String, Move>{
   ]),
   'seated_side_bend': Move([
     Fig(0, .13, 74, h: (.48, .05), h2: (.36, 1.06), f: (-.12, .07), k: (.42, .1)),
+  ], front: true),
+  'bridge': Move([_bridgeUp]),
+  'wind_relieving': Move([
+    Fig(0, .1, 178, h: (-.04, .46), f: (.24, .5), f2: (.85, .08)),
+  ]),
+  'supine_twist': Move([
+    Fig(0, .91, 90, h: (.7, 1.38), f: (-.45, .5), f2: (-.1, .1), k: (-.36, .86), k2: (-.1, .48)),
+  ], front: true, top: true),
+  'happy_baby': Move([
+    Fig(0, .12, 180, h: (-.1, .56), f: (-.08, .58)),
+  ]),
+  'reclined_butterfly': Move([
+    Fig(0, .91, 90, h: (.12, 1.05), f: (.04, .56), k: (.44, .72)),
+  ], front: true, top: true),
+  'legs_up_wall': Move([
+    Fig(.1, .1, 180, h: (.12, .06), f: (.13, .95)),
+  ], props: [Prop.line(.24, 0, .24, 1.3)]),
+  'corpse': Move([
+    Fig(0, .91, 90, h: (.36, .9), f: (.17, .055)),
+  ], front: true, top: true, secs: 5),
