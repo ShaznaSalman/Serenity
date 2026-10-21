@@ -518,3 +518,23 @@ const moves = <String, Move>{
   'corpse': Move([
     Fig(0, .91, 90, h: (.36, .9), f: (.17, .055)),
   ], front: true, top: true, secs: 5),
+  'sun_salutation': Move([
+    Fig(0, .91, 90, h: (.14, 1.24), f: (0, .06)),
+    _armsBack,
+    _fold,
+    _lunge,
+    _plankHigh,
+    _eight,
+    _cobra,
+    _dog,
+    _lunge,
+    _fold,
+    _armsBack,
+  ], secs: 20),
+};
+
+const _lotus = Fig(0, .13, 90, h: (.38, .2), f: (-.12, .07), k: (.42, .1));
+const _armsBack = Fig(.03, .9, 98, h: (-.12, 1.93), f: (0, .06), c: -.03);
+const _lunge =
+    Fig(.06, .42, 62, h: (.36, .33), f: (.42, .06), f2: (-.72, .06), hd: 20);
+const _dog = Fig(-.1, .84, -46, h: (.61, .06), f: (-.45, .06));
