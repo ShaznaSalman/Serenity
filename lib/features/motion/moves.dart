@@ -558,3 +558,25 @@ const _walk = [
 const _stepAliases = <String, String>{
   'sun salutation': 'sun_salutation',
   'yoga flow': 'sun_salutation',
+  'guided yoga': 'sun_salutation',
+  'bedtime yoga': 'childs_pose',
+  'face yoga': 'cheek_puff',
+  'skipping': 'skipping',
+  'workout': 'bodyweight_squat',
+  'warm-up and stretches': 'jumping_jacks',
+  'toe touches': 'toe_touches',
+  'standing knee raises': 'standing_knee_raise',
+  'standing oblique crunch': 'standing_oblique_crunch',
+  'wall push-ups': 'wall_push_up',
+  'arm raises / shoulder circles': 'arm_raises',
+  'glute squeeze + mini squat': 'mini_squat_squeeze',
+  'standing glute kickbacks': 'glute_kickback',
+  'standing cat–cow': 'cat_cow',
+  'forward fold': 'standing_forward_fold',
+  "child's pose": 'childs_pose',
+  'seated forward fold': 'seated_forward_bend',
+  'legs up the wall': 'legs_up_wall',
+  'box breathing': 'box_breathing',
+};
+
+String? moveKeyForStep(String title) => _stepAliases[title.trim().toLowerCase()];
