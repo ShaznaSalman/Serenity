@@ -78,3 +78,23 @@ void main() {
     // Finish: warns about unticked sets, then shows the summary.
     await tapFinder(find.text('Finish'));
     expect(find.text('Finish workout?'), findsOneWidget);
+    await tapFinder(find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.widgetWithText(FilledButton, 'Finish')));
+    expect(find.text('Workout complete'), findsOneWidget);
+    expect(find.textContaining('1 sets'), findsOneWidget);
+    await tapFinder(find.widgetWithText(FilledButton, 'Done'));
+
+    // History lists it; the library opens with filters.
+    appRouter.push('/body/workouts');
+    await settle();
+    expect(find.text('Core'), findsOneWidget);
+    appRouter.push('/body/exercises');
+    await settle();
+    expect(find.text('Exercises'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, 'plank');
+    await settle();
+    expect(find.text('Plank'), findsOneWidget);
+    expect(find.text('Side Plank'), findsOneWidget);
+    await tapFinder(find.text('Plank'));
+    expect(find.text('How to'), findsOneWidget);
