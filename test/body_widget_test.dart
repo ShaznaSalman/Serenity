@@ -58,3 +58,23 @@ void main() {
 
     // Body tab with no plans offers the starter plans.
     await tapFinder(find.text('Body'));
+    expect(find.text('Start with your workout plan'), findsOneWidget);
+    await tapFinder(find.text('Add starter plans'));
+    expect(find.text('Core'), findsOneWidget);
+    expect(find.text('Upper body'), findsOneWidget);
+
+    // Open the Core plan and start it.
+    await tapFinder(find.text('Core'));
+    expect(find.text('Crunches'), findsOneWidget);
+    await tapFinder(find.text('Start workout'));
+
+    // Logger: first exercise with its planned reps.
+    expect(find.text('Crunches'), findsOneWidget);
+    expect(find.text('LAST TIME'), findsWidgets);
+    await tapFinder(find.byTooltip('Done').first);
+    expect(find.textContaining('Rest '), findsOneWidget);
+    expect(find.textContaining('1/'), findsOneWidget); // 1 of n sets done
+
+    // Finish: warns about unticked sets, then shows the summary.
+    await tapFinder(find.text('Finish'));
+    expect(find.text('Finish workout?'), findsOneWidget);
