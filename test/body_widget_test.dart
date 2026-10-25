@@ -118,3 +118,23 @@ void main() {
     addTearDown(db.close);
     await tester.binding.setSurfaceSize(const Size(420, 900));
     addTearDown(() async {
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+    });
+
+    Future<void> settle() async {
+      for (var k = 0; k < 3; k++) {
+        await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 50)));
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+    }
+
+    Future<void> tapFinder(Finder f) async {
+      if (f.evaluate().isEmpty) {
+        // Lazily built lists don't create off-screen items, and tabs keep
+        // their scroll position: look below first, then above.
+        final list = find.byType(Scrollable).first;
+        try {
+          await tester.scrollUntilVisible(f, 300, scrollable: list, maxScrolls: 20);
+        } catch (_) {
