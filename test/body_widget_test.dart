@@ -98,3 +98,23 @@ void main() {
     expect(find.text('Side Plank'), findsOneWidget);
     await tapFinder(find.text('Plank'));
     expect(find.text('How to'), findsOneWidget);
+
+    // Plate calculator.
+    appRouter.push('/body/plates?kg=100');
+    await settle();
+    expect(find.text('Each side'), findsOneWidget);
+    expect(find.text('25'), findsOneWidget);
+    expect(find.text('15'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 100));
+  });
+
+  testWidgets('quick workout and programs', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    await tester.binding.setSurfaceSize(const Size(420, 900));
+    addTearDown(() async {
