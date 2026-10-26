@@ -138,3 +138,23 @@ void main() {
         try {
           await tester.scrollUntilVisible(f, 300, scrollable: list, maxScrolls: 20);
         } catch (_) {
+          await tester.scrollUntilVisible(f, -300, scrollable: list, maxScrolls: 40);
+        }
+      }
+      await tester.ensureVisible(f);
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(f);
+      await settle();
+    }
+
+    /// Tabs keep their scroll position; jump the Body list back to the top.
+    Future<void> toBodyTop() async {
+      appRouter.go('/body');
+      await settle();
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, 4000));
+      await settle();
+    }
+
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
