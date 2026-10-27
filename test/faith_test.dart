@@ -38,3 +38,23 @@ void main() {
     test('basmala is split off ayah 1 for display, except 1 and 9', () {
       expect(q.displayText(q.ayah(1, 1)).hasBasmala, isFalse);
       expect(q.displayText(q.ayah(9, 1)).hasBasmala, isFalse);
+      final baqarah = q.displayText(q.ayah(2, 1));
+      expect(baqarah.hasBasmala, isTrue);
+      expect(baqarah.text.startsWith(q.basmala), isFalse);
+      expect(baqarah.text, isNotEmpty);
+      // Underlying text is untouched.
+      expect(q.ayah(2, 1).arabic.startsWith(q.basmala), isTrue);
+    });
+
+    test('juz lookup', () {
+      expect(q.juzOf(1, 1), 1);
+      expect(q.juzOf(2, 141), 1);
+      expect(q.juzOf(2, 142), 2);
+      expect(q.juzOf(114, 6), 30);
+    });
+  });
+
+  group('Faith database', () {
+    late AppDatabase db;
+    setUp(() => db = AppDatabase(NativeDatabase.memory()));
+    tearDown(() => db.close());
