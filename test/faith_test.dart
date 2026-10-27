@@ -1,0 +1,40 @@
+import 'dart:io';
+
+import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hijri/hijri_calendar.dart';
+import 'package:serenity/core/database/app_database.dart';
+import 'package:serenity/features/faith/fasting_screen.dart';
+import 'package:serenity/features/faith/quran/quran_data.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  group('Quran data', () {
+    late QuranData q;
+    setUpAll(() async {
+      final c = ProviderContainer();
+      addTearDown(c.dispose);
+      q = await c.read(quranDataProvider.future);
+    });
+
+    test('114 surahs, 6236 ayahs, 30 juz', () {
+      expect(q.surahs.length, 114);
+      final total = q.surahs.fold<int>(0, (n, s) => n + s.ayahCount);
+      expect(total, 6236);
+      expect(q.juzStarts.length, 30);
+    });
+
+    test('every ayah has Arabic and English text', () {
+      for (final s in q.surahs) {
+        for (final a in q.ayahsOf(s.number)) {
+          expect(a.arabic, isNotEmpty, reason: '${a.surah}:${a.number} ar');
+          expect(a.english, isNotEmpty, reason: '${a.surah}:${a.number} en');
+        }
+      }
+    });
+
+    test('basmala is split off ayah 1 for display, except 1 and 9', () {
+      expect(q.displayText(q.ayah(1, 1)).hasBasmala, isFalse);
+      expect(q.displayText(q.ayah(9, 1)).hasBasmala, isFalse);
