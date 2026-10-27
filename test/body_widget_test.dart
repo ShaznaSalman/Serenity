@@ -178,3 +178,23 @@ void main() {
     await tapFinder(find.widgetWithText(FilledButton, 'Discard'));
 
     // A bodyweight program needs no maxes.
+    await toBodyTop();
+    expect(find.text('Follow a program'), findsOneWidget);
+    appRouter.push('/body/programs');
+    await settle();
+    await tapFinder(find.text('Bodyweight start'));
+    await tapFinder(find.text('Start this program'));
+    expect(find.text('Next session'), findsOneWidget);
+    expect(find.textContaining('Week 1 · Day A'), findsWidgets);
+    await tapFinder(find.text('Start session'));
+    expect(find.text('Bodyweight Squat'), findsOneWidget);
+
+    // Finish it: the program moves to Day B.
+    await tapFinder(find.byTooltip('Done').first);
+    await tapFinder(find.text('Finish'));
+    await tapFinder(find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.widgetWithText(FilledButton, 'Finish')));
+    expect(find.text('Workout complete'), findsOneWidget);
+    await toBodyTop();
+    expect(find.textContaining('Next: Week 1 · Day B'), findsOneWidget);
