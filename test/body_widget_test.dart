@@ -158,3 +158,23 @@ void main() {
     await tester.pumpWidget(ProviderScope(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
+        databaseProvider.overrideWithValue(db),
+      ],
+      child: const SerenityApp(),
+    ));
+    await settle();
+
+    // Quick workout: build, then start straight into the logger.
+    appRouter.go('/body');
+    await settle();
+    await tapFinder(find.text('Quick workout'));
+    await tapFinder(find.text('Build my workout'));
+    expect(find.textContaining(' exercises'), findsOneWidget);
+    expect(find.byTooltip('Swap'), findsWidgets);
+    await tapFinder(find.text('Start')); // FilledButton.icon (a subtype)
+    expect(find.text('LAST TIME'), findsWidgets);
+    expect(find.byTooltip('Turn voice on'), findsOneWidget);
+    await tapFinder(find.text('Discard workout'));
+    await tapFinder(find.widgetWithText(FilledButton, 'Discard'));
+
+    // A bodyweight program needs no maxes.
