@@ -198,3 +198,24 @@ void main() {
     expect(find.text('Workout complete'), findsOneWidget);
     await toBodyTop();
     expect(find.textContaining('Next: Week 1 · Day B'), findsOneWidget);
+
+    // A strength program asks for one-rep maxes first.
+    appRouter.push('/body/programs/strength_foundations');
+    await settle();
+    await tapFinder(find.text('Start this program'));
+    expect(find.text('Switch program?'), findsOneWidget);
+    await tapFinder(find.widgetWithText(FilledButton, 'Switch'));
+    await settle(); // history lookups for pre-filling maxes
+    expect(find.text('Your one-rep maxes'), findsOneWidget);
+    await tester.enterText(
+        find.widgetWithText(TextField, 'Barbell Back Squat'), '100');
+    await tapFinder(find.widgetWithText(FilledButton, 'Save'));
+    expect(find.text('Next session'), findsOneWidget);
+    expect(find.textContaining('Barbell Back Squat: 3 × 8 @ 62.5 kg'),
+        findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 100));
+  });
+}
