@@ -98,3 +98,23 @@ void main() {
     test('one fast per day; null clears', () async {
       final day = DateTime(2026, 11, 30, 9);
       await db.setFast(day, 'sunnah');
+      await db.setFast(day, 'qada');
+      var fasts = await db.watchFasts().first;
+      expect(fasts.single.kind, 'qada');
+      await db.setFast(day, null);
+      fasts = await db.watchFasts().first;
+      expect(fasts, isEmpty);
+    });
+  });
+
+  test('upgrade from v1 keeps existing data and adds new tables', () async {
+    final dir = await Directory.systemTemp.createTemp('serenity_mig');
+    addTearDown(() => dir.delete(recursive: true));
+    final file = File('${dir.path}/db.sqlite');
+
+    // Build a v1 database: full schema, then strip the v2 tables.
+    var db = AppDatabase(NativeDatabase(file));
+    await db.insertMood(
+        MoodsCompanion.insert(createdAt: DateTime.now(), score: 4));
+    for (final t in [
+      'salah_logs',
