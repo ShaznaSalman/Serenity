@@ -58,3 +58,23 @@ void main() {
     late AppDatabase db;
     setUp(() => db = AppDatabase(NativeDatabase.memory()));
     tearDown(() => db.close());
+
+    test('salah cycles none -> prayed -> late -> none', () async {
+      final day = DateTime(2026, 11, 30, 15, 20);
+      Future<String?> status() async {
+        final rows = await db
+            .watchSalahBetween(day, day)
+            .first;
+        return rows.where((r) => r.prayer == 'asr').firstOrNull?.status;
+      }
+
+      expect(await status(), isNull);
+      await db.cycleSalah(day, 'asr');
+      expect(await status(), 'prayed');
+      await db.cycleSalah(day, 'asr');
+      expect(await status(), 'late');
+      await db.cycleSalah(day, 'asr');
+      expect(await status(), isNull);
+    });
+
+    test('bookmark toggles', () async {
