@@ -78,3 +78,23 @@ void main() {
     });
 
     test('bookmark toggles', () async {
+      expect(await db.toggleBookmark(2, 255), isTrue);
+      expect((await db.watchBookmarks().first).length, 1);
+      expect(await db.toggleBookmark(2, 255), isFalse);
+      expect(await db.watchBookmarks().first, isEmpty);
+    });
+
+    test('quran seconds and dhikr sum per day', () async {
+      await db.addQuranSession(120, 1);
+      await db.addQuranSession(60, 2);
+      await db.addDhikr('SubhanAllah', 33);
+      await db.addDhikr('Alhamdulillah', 33);
+      expect(await db.watchQuranSecondsOn(DateTime.now()).first, 180);
+      expect(await db.watchDhikrCountOn(DateTime.now()).first, 66);
+      final yesterday = DateTime.now().subtract(const Duration(days: 1));
+      expect(await db.watchQuranSecondsOn(yesterday).first, 0);
+    });
+
+    test('one fast per day; null clears', () async {
+      final day = DateTime(2026, 11, 30, 9);
+      await db.setFast(day, 'sunnah');
