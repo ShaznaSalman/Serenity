@@ -18,3 +18,14 @@ void main() {
   });
 
   test('joints stay finite and on or above the floor', () {
+    for (final m in moves.entries) {
+      for (var i = 0; i < 24; i++) {
+        for (final p in solveMove(m.value, i / 24).all) {
+          expect(p.$1.isFinite && p.$2.isFinite, isTrue, reason: m.key);
+          expect(p.$2, greaterThan(-0.1), reason: '${m.key} at $i');
+          expect(math.max(p.$1.abs(), p.$2), lessThan(2.6), reason: m.key);
+        }
+      }
+    }
+  });
+}
