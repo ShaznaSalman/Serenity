@@ -158,3 +158,24 @@ void main() {
     final wednesday = DateTime(2026, 12, 2);
 
     test('Eid days are forbidden', () {
+      expect(fastingNote(wednesday, h(1448, 10, 1))!.forbidden, isTrue);
+      expect(fastingNote(wednesday, h(1448, 12, 10))!.forbidden, isTrue);
+      expect(fastingNote(wednesday, h(1448, 12, 12))!.forbidden, isTrue);
+    });
+
+    test('Arafah, Ashura, white days, Ramadan', () {
+      expect(fastingNote(wednesday, h(1448, 12, 9))!.text, contains('Arafah'));
+      expect(fastingNote(wednesday, h(1448, 1, 10))!.text, contains('Ashura'));
+      expect(fastingNote(wednesday, h(1448, 5, 14))!.text, contains('White'));
+      expect(fastingNote(wednesday, h(1448, 9, 3))!.text, 'Ramadan, day 3');
+    });
+
+    test('Monday/Thursday, ordinary Wednesday', () {
+      expect(fastingNote(DateTime(2026, 11, 30), h(1448, 5, 2))!.text,
+          contains('Monday'));
+      expect(fastingNote(DateTime(2026, 12, 3), h(1448, 5, 5))!.text,
+          contains('Thursday'));
+      expect(fastingNote(wednesday, h(1448, 5, 4)), isNull);
+    });
+  });
+}
