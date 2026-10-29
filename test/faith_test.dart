@@ -118,3 +118,23 @@ void main() {
         MoodsCompanion.insert(createdAt: DateTime.now(), score: 4));
     for (final t in [
       'salah_logs',
+      'quran_bookmarks',
+      'quran_sessions',
+      'dhikr_logs',
+      'fast_logs',
+      'custom_duas',
+      'saved_yoga_flows',
+      'yoga_sessions',
+      'one_rep_maxes',
+      'program_enrollments',
+      'workout_sets',
+      'workouts',
+      'template_exercises',
+      'workout_templates',
+      'exercises',
+      'step_completions',
+      'routine_steps',
+      'routines',
+    ]) {
+      await db.customStatement('DROP TABLE $t');
+    }
