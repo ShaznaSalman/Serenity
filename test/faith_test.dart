@@ -138,3 +138,23 @@ void main() {
     ]) {
       await db.customStatement('DROP TABLE $t');
     }
+    await db.customStatement('PRAGMA user_version = 1');
+    await db.close();
+
+    db = AppDatabase(NativeDatabase(file));
+    addTearDown(db.close);
+    expect((await db.watchRecentMoods().first).single.score, 4);
+    await db.cycleSalah(DateTime.now(), 'fajr');
+    await db.setFast(DateTime.now(), 'nafl');
+    final v = await db.customSelect('PRAGMA user_version').getSingle();
+    expect(v.read<int>('user_version'), 6);
+  });
+
+  group('fastingNote', () {
+    HijriCalendar h(int y, int m, int d) => HijriCalendar()
+      ..hYear = y
+      ..hMonth = m
+      ..hDay = d;
+    final wednesday = DateTime(2026, 12, 2);
+
+    test('Eid days are forbidden', () {
