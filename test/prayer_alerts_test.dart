@@ -18,3 +18,23 @@ void main() {
         planPrayerAlerts(
             faith: colombo,
             alerts: const PrayerAlertSettings(),
+            now: morning),
+        isEmpty);
+  });
+
+  test('all five prayers over 14 days, skipping ones already past', () {
+    final plan = planPrayerAlerts(
+      faith: colombo,
+      alerts: const PrayerAlertSettings(
+          enabled: {'fajr', 'dhuhr', 'asr', 'maghrib', 'isha'}),
+      now: morning,
+    );
+    // Today's Fajr has passed: 14 * 5 - 1.
+    expect(plan.length, 69);
+    expect(plan.first.prayerLabel, 'Dhuhr');
+    expect(plan.every((a) => a.at.isAfter(morning)), isTrue);
+    // Ids are unique so one reminder never overwrites another.
+    expect(plan.map((a) => a.id).toSet().length, plan.length);
+    // In order.
+    for (var i = 1; i < plan.length; i++) {
+      expect(plan[i].at.isAfter(plan[i - 1].at), isTrue);
