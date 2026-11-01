@@ -38,3 +38,23 @@ void main() {
     // In order.
     for (var i = 1; i < plan.length; i++) {
       expect(plan[i].at.isAfter(plan[i - 1].at), isTrue);
+    }
+  });
+
+  test('minutes-before shifts the reminder, not the prayer time', () {
+    final plan = planPrayerAlerts(
+      faith: colombo,
+      alerts: const PrayerAlertSettings(enabled: {'asr'}, minutesBefore: 10),
+      now: morning,
+    );
+    final asr = computePrayerTimes(colombo, morning)!.asr;
+    expect(plan.first.prayerTime, asr);
+    expect(plan.first.at, asr.subtract(const Duration(minutes: 10)));
+    expect(plan.length, 14);
+  });
+
+  test('a reminder whose early time has passed is skipped', () {
+    final asr = computePrayerTimes(colombo, morning)!.asr;
+    final plan = planPrayerAlerts(
+      faith: colombo,
+      alerts: const PrayerAlertSettings(enabled: {'asr'}, minutesBefore: 15),
