@@ -58,3 +58,20 @@ void main() {
     final plan = planPrayerAlerts(
       faith: colombo,
       alerts: const PrayerAlertSettings(enabled: {'asr'}, minutesBefore: 15),
+      now: asr.subtract(const Duration(minutes: 5)),
+    );
+    expect(plan.first.prayerTime.day, isNot(asr.day));
+    expect(plan.length, 13);
+  });
+
+  test('ids stay inside the prayer-reminder range', () {
+    final plan = planPrayerAlerts(
+      faith: colombo,
+      alerts: const PrayerAlertSettings(
+          enabled: {'fajr', 'dhuhr', 'asr', 'maghrib', 'isha'}),
+      now: DateTime(2026, 12, 1),
+    );
+    expect(plan.every((a) => a.id >= 10000 && a.id < 11000), isTrue);
+    expect(fardPrayers.length, 5);
+  });
+}
