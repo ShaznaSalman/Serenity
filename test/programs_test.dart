@@ -38,3 +38,23 @@ void main() {
     });
 
     test('main-lift weights come from the training max', () {
+      final p = programByKey('strength_foundations')!;
+      final rx = prescribe(p, 0, 0, {'barbell_squat': 100, 'bench_press': 80});
+      final squat = rx.firstWhere((r) => r.key == 'barbell_squat');
+      // 100 × 0.9 × 0.70 = 63 → 62.5
+      expect(squat.weight, 62.5);
+      expect(squat.sets, 3);
+      expect(squat.reps, 8);
+      final bench = rx.firstWhere((r) => r.key == 'bench_press');
+      expect(bench.weight, 50); // 80 × 0.9 × 0.7 = 50.4 → 50
+      // Without a max, the % is still shown.
+      final noMax = prescribe(p, 0, 1, const {});
+      expect(noMax.first.weight, isNull);
+      expect(noMax.first.percent, 0.70);
+    });
+
+    test('week 4 is a recovery week; last week peaks', () {
+      final p = programByKey('strength_foundations')!;
+      expect(p.isDeload(3), isTrue);
+      expect(p.isDeload(0), isFalse);
+      final peak = prescribe(p, 7, 0, {'barbell_squat': 100}).first;
