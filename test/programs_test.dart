@@ -58,3 +58,23 @@ void main() {
       expect(p.isDeload(3), isTrue);
       expect(p.isDeload(0), isFalse);
       final peak = prescribe(p, 7, 0, {'barbell_squat': 100}).first;
+      expect(peak.weight, 80); // 100 × 0.9 × 0.9 = 81 → 80
+    });
+
+    test('accessories progress by week', () {
+      final p = programByKey('dumbbell_home')!;
+      final w1 = prescribe(p, 0, 0, const {});
+      final w5 = prescribe(p, 4, 0, const {});
+      final squat1 = w1.firstWhere((r) => r.key == 'goblet_squat');
+      final squat5 = w5.firstWhere((r) => r.key == 'goblet_squat');
+      expect(squat1.sets, 3);
+      expect(squat1.reps, 10);
+      expect(squat5.sets, 4);
+      expect(squat5.reps, 14);
+      final plank5 = w5.firstWhere((r) => r.key == 'plank');
+      expect(plank5.seconds, 45);
+    });
+
+    test('labels and formatting', () {
+      final p = programByKey('bodyweight_start')!;
+      expect(sessionLabel(p, 0, 1), 'Week 1 · Day B: Day B');
