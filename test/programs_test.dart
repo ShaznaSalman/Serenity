@@ -98,3 +98,23 @@ void main() {
     late AppDatabase db;
     setUp(() => db = AppDatabase(NativeDatabase.memory()));
     tearDown(() => db.close());
+
+    Future<int> exId(String key) async => (await db.exerciseByKey(key))!.id;
+
+    Future<int> runSession(int enrollmentId, ProgramDef p, int w, int d,
+        Map<String, double> maxes) async {
+      final rx = prescribe(p, w, d, maxes);
+      final items = [for (final r in rx) (await exId(r.key), r)];
+      final wid = await db.startProgramSession(
+          enrollmentId, sessionLabel(p, w, d), items);
+      final first = (await db.watchSetsOf(wid).first).first;
+      await db.updateSet(first.id, const WorkoutSetsCompanion(done: Value(true)));
+      expect(await db.finishWorkout(wid), isTrue);
+      return wid;
+    }
+
+    test('session sets carry the prescribed weight and reps', () async {
+      final p = programByKey('strength_foundations')!;
+      await db.setOneRepMax(await exId('barbell_squat'), 100);
+      await db.setOneRepMax(await exId('barbell_squat'), 110); // upsert
+      final maxes = await db.watchOneRepMaxes().first;
