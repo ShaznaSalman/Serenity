@@ -78,3 +78,23 @@ void main() {
     test('labels and formatting', () {
       final p = programByKey('bodyweight_start')!;
       expect(sessionLabel(p, 0, 1), 'Week 1 · Day B: Day B');
+      expect(formatPercent(0.7), '70 %');
+      expect(formatPercent(0.725), '72.5 %');
+      expect(
+          describeRx(const Prescription(
+              key: 'x', sets: 3, reps: 8, weight: 62.5, rest: 90)),
+          '3 × 8 @ 62.5 kg');
+      expect(
+          describeRx(const Prescription(
+              key: 'x', sets: 3, reps: 8, percent: 0.75, rest: 90)),
+          '3 × 8 @ 75 % TM');
+      expect(spokenDuration(90), '1 minute 30 seconds');
+      expect(spokenDuration(45), '45 seconds');
+      expect(spokenDuration(120), '2 minutes');
+    });
+  });
+
+  group('program database', () {
+    late AppDatabase db;
+    setUp(() => db = AppDatabase(NativeDatabase.memory()));
+    tearDown(() => db.close());
