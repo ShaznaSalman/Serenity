@@ -178,3 +178,23 @@ void main() {
     });
   });
 
+  group('generator', () {
+    late AppDatabase db;
+    late List<Exercise> library;
+    setUp(() async {
+      db = AppDatabase(NativeDatabase.memory());
+      library = await db.watchExercises().first;
+    });
+    tearDown(() => db.close());
+
+    test('bodyweight only: household equipment, no stretches or machines', () {
+      final plan = generateWorkout(
+          library: library, equipment: {'none'}, groups: {'Full body'},
+          minutes: 20, seed: 1);
+      expect(plan.length, exerciseCountFor(20));
+      for (final item in plan) {
+        expect(householdEquipment, contains(item.exercise.equipment),
+            reason: item.exercise.name);
+        expect(isMainWork(item.exercise), isTrue, reason: item.exercise.name);
+      }
+      expect(plan.map((i) => i.exercise.id).toSet().length, plan.length);
