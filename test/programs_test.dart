@@ -138,3 +138,23 @@ void main() {
     test('finishing advances day, then week; last session completes',
         () async {
       final p = programByKey('bodyweight_start')!; // 4 weeks × 3 days
+      final e = await db.enrollInProgram(p.key);
+      await runSession(e, p, 0, 0, const {});
+      var en = (await db.watchActiveEnrollment().first)!;
+      expect((en.week, en.day), (0, 1));
+      expect(en.pendingWorkoutId, isNull);
+
+      await db.skipProgramSession(e);
+      await runSession(e, p, 0, 2, const {});
+      en = (await db.watchActiveEnrollment().first)!;
+      expect((en.week, en.day), (1, 0));
+
+      // Jump to the last session and finish it.
+      await (db.update(db.programEnrollments)..where((t) => t.id.equals(e)))
+          .write(const ProgramEnrollmentsCompanion(week: Value(3), day: Value(2)));
+      await runSession(e, p, 3, 2, const {});
+      expect(await db.watchActiveEnrollment().first, isNull);
+    });
+
+    test('a normal workout does not advance the program', () async {
+      final p = programByKey('bodyweight_start')!;
