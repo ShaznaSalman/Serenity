@@ -118,3 +118,23 @@ void main() {
       await db.setOneRepMax(await exId('barbell_squat'), 100);
       await db.setOneRepMax(await exId('barbell_squat'), 110); // upsert
       final maxes = await db.watchOneRepMaxes().first;
+      expect(maxes[await exId('barbell_squat')], 110);
+
+      final e = await db.enrollInProgram(p.key);
+      final rx = prescribe(p, 0, 0, {'barbell_squat': 110});
+      final wid = await db.startProgramSession(e, 'x', [
+        for (final r in rx) (await exId(r.key), r),
+      ]);
+      final sets = await db.watchSetsOf(wid).first;
+      final squatSets =
+          sets.where((s) => s.exerciseOrder == 0).toList();
+      expect(squatSets.length, 3);
+      expect(squatSets.every((s) => s.weight == 70 && s.reps == 8), isTrue);
+      expect(squatSets.first.restSeconds, 180);
+      final plank = sets.where((s) => s.exerciseOrder == 3);
+      expect(plank.every((s) => s.seconds == 30), isTrue);
+    });
+
+    test('finishing advances day, then week; last session completes',
+        () async {
+      final p = programByKey('bodyweight_start')!; // 4 weeks × 3 days
