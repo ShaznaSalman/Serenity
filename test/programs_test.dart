@@ -158,3 +158,23 @@ void main() {
 
     test('a normal workout does not advance the program', () async {
       final p = programByKey('bodyweight_start')!;
+      await db.enrollInProgram(p.key);
+      final w = await db.startWorkout(name: 'Side quest');
+      await db.addExerciseToWorkout(w, await exId('plank'), sets: 1);
+      final s = (await db.watchSetsOf(w).first).single;
+      await db.updateSet(s.id, const WorkoutSetsCompanion(done: Value(true)));
+      await db.finishWorkout(w);
+      final en = (await db.watchActiveEnrollment().first)!;
+      expect((en.week, en.day), (0, 0));
+    });
+
+    test('enrolling in another program ends the first', () async {
+      await db.enrollInProgram('bodyweight_start');
+      await db.enrollInProgram('glutes_core');
+      final active = await db.watchActiveEnrollment().first;
+      expect(active!.programKey, 'glutes_core');
+      final all = await db.select(db.programEnrollments).get();
+      expect(all.where((e) => e.active).length, 1);
+    });
+  });
+
