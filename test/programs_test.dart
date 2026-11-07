@@ -218,3 +218,23 @@ void main() {
           groups: {'Core'}, minutes: 20, seed: 3);
       expect(plan, isNotEmpty);
       expect(plan.every((i) => {'abs', 'obliques'}.contains(i.exercise.primaryMuscle)),
+          isTrue);
+    });
+
+    test('prescriptions match the exercise kind', () {
+      final plan = generateWorkout(
+          library: library, equipment: {'none', 'dumbbell', 'band'},
+          groups: {'Full body'}, minutes: 45, seed: 5);
+      for (final i in plan) {
+        if (i.exercise.kind == 'time') {
+          expect(i.seconds, isNotNull);
+        } else {
+          expect(i.reps, isNotNull);
+        }
+      }
+    });
+
+    test('swap keeps the muscle and avoids duplicates', () {
+      final plan = generateWorkout(
+          library: library, equipment: {'none', 'dumbbell'},
+          groups: {'Legs'}, minutes: 20, seed: 2);
