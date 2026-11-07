@@ -198,3 +198,23 @@ void main() {
         expect(isMainWork(item.exercise), isTrue, reason: item.exercise.name);
       }
       expect(plan.map((i) => i.exercise.id).toSet().length, plan.length);
+    });
+
+    test('same seed, same workout; different seed usually differs', () {
+      List<int> ids(int seed) => [
+            for (final i in generateWorkout(
+                library: library, equipment: {'none', 'dumbbell'},
+                groups: {'Full body'}, minutes: 30, seed: seed))
+              i.exercise.id,
+          ];
+      expect(ids(7), ids(7));
+      final variants = {for (var s = 0; s < 6; s++) ids(s).join(',')};
+      expect(variants.length, greaterThan(1));
+    });
+
+    test('targets only the chosen muscles', () {
+      final plan = generateWorkout(
+          library: library, equipment: {'none', 'dumbbell'},
+          groups: {'Core'}, minutes: 20, seed: 3);
+      expect(plan, isNotEmpty);
+      expect(plan.every((i) => {'abs', 'obliques'}.contains(i.exercise.primaryMuscle)),
