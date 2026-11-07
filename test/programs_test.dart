@@ -238,3 +238,18 @@ void main() {
       final plan = generateWorkout(
           library: library, equipment: {'none', 'dumbbell'},
           groups: {'Legs'}, minutes: 20, seed: 2);
+      final first = plan.first.exercise;
+      final swap = swapFor(first, plan, library, {'none', 'dumbbell'}, 9);
+      expect(swap, isNotNull);
+      expect(swap!.primaryMuscle, first.primaryMuscle);
+      expect(plan.map((p) => p.exercise.id), isNot(contains(swap.id)));
+    });
+
+    test('impossible combination yields an empty plan, not a crash', () {
+      final plan = generateWorkout(
+          library: library, equipment: {'pullup_bar'}, groups: {'Chest'},
+          minutes: 20);
+      expect(plan, isEmpty);
+    });
+  });
+}
