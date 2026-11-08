@@ -18,3 +18,43 @@ void main() {
     dhuhr: DateTime(2026, 12, 1, 12, 0),
     asr: DateTime(2026, 12, 1, 15, 21),
     maghrib: DateTime(2026, 12, 1, 17, 52),
+    isha: DateTime(2026, 12, 1, 19, 2),
+  );
+
+  Routine routine(int id,
+          {int days = 127, int? time, String? anchor, bool remind = false}) =>
+      Routine(
+        id: id,
+        name: 'R$id',
+        colorValue: 0,
+        days: days,
+        timeOfDay: time,
+        anchor: anchor,
+        offsetMinutes: 0,
+        remind: remind,
+        sortOrder: id,
+        createdAt: day,
+        archived: false,
+      );
+
+  RoutineStep step(int id, int routineId,
+          {int? time, String? anchor, int offset = 0, bool remind = false}) =>
+      RoutineStep(
+        id: id,
+        routineId: routineId,
+        position: id,
+        title: 'S$id',
+        timeOfDay: time,
+        anchor: anchor,
+        offsetMinutes: offset,
+        remind: remind,
+      );
+
+  group('times', () {
+    test('anchor wins when prayer times known, else fixed fallback', () {
+      expect(
+          effectiveMinutes(
+              timeOfDay: 4 * 60 + 45,
+              anchor: 'fajr',
+              offsetMinutes: -5,
+              prayers: prayers),
