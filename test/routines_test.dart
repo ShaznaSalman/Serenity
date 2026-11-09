@@ -58,3 +58,23 @@ void main() {
               anchor: 'fajr',
               offsetMinutes: -5,
               prayers: prayers),
+          4 * 60 + 47);
+      expect(
+          effectiveMinutes(
+              timeOfDay: 4 * 60 + 45, anchor: 'fajr', offsetMinutes: -5),
+          4 * 60 + 45);
+      expect(effectiveMinutes(anchor: 'fajr'), isNull);
+      expect(effectiveMinutes(timeOfDay: 600), 600);
+    });
+
+    test('offset is clamped inside the day', () {
+      expect(
+          effectiveMinutes(anchor: 'isha', offsetMinutes: 5000, prayers: prayers),
+          24 * 60 - 1);
+    });
+
+    test('formatting', () {
+      expect(formatMinutes(0), '12:00 AM');
+      expect(formatMinutes(4 * 60 + 5), '4:05 AM');
+      expect(formatMinutes(12 * 60), '12:00 PM');
+      expect(formatMinutes(22 * 60 + 30), '10:30 PM');
