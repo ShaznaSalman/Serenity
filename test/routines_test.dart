@@ -78,3 +78,23 @@ void main() {
       expect(formatMinutes(4 * 60 + 5), '4:05 AM');
       expect(formatMinutes(12 * 60), '12:00 PM');
       expect(formatMinutes(22 * 60 + 30), '10:30 PM');
+      expect(anchorText('fajr', -5), 'Fajr − 5 min');
+      expect(anchorText('asr', 0), 'Asr');
+    });
+
+    test('weekday mask', () {
+      expect(runsOn(127, day), isTrue);
+      expect(runsOn(1 << 1, day), isTrue); // Tuesday
+      expect(runsOn(1 << 0, day), isFalse); // Monday only
+    });
+  });
+
+  group('timeline', () {
+    test('timed steps sorted; scheduled routine is one entry; '
+        'untimed steps and off-days skipped', () {
+      final items = buildTimeline(
+        routines: [
+          routine(1),
+          routine(2, time: 6 * 60),
+          routine(3, days: 1, time: 5 * 60), // Monday only
+        ],
