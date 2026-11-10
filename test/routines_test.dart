@@ -118,3 +118,23 @@ void main() {
         routines: [routine(1)],
         steps: [
           step(1, 1, time: 300),
+          step(2, 1, time: 600),
+          step(3, 1, time: 900),
+        ],
+        day: day,
+      );
+      expect(currentIndex(items, DateTime(2026, 12, 1, 4)), -1);
+      expect(currentIndex(items, DateTime(2026, 12, 1, 10)), 1);
+      expect(currentIndex(items, DateTime(2026, 12, 1, 23)), 2);
+    });
+  });
+
+  group('streak', () {
+    test('a day counts only when every step was done', () {
+      final r = routine(1);
+      final steps = [step(1, 1), step(2, 1)];
+      StepCompletion c(int stepId, int daysAgo) => StepCompletion(
+            id: stepId * 100 + daysAgo,
+            stepId: stepId,
+            day: day.subtract(Duration(days: daysAgo)),
+            doneAt: day,
