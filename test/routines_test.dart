@@ -98,3 +98,23 @@ void main() {
           routine(2, time: 6 * 60),
           routine(3, days: 1, time: 5 * 60), // Monday only
         ],
+        steps: [
+          step(10, 1, time: 20 * 60),
+          step(11, 1, anchor: 'fajr'),
+          step(12, 1), // untimed
+          step(20, 2, time: 23 * 60), // ignored: routine has its own time
+          step(21, 2),
+        ],
+        day: day,
+        prayers: prayers,
+      );
+      expect([for (final i in items) i.title], ['S11', 'R2', 'S10']);
+      expect(items[1].isRoutine, isTrue);
+      expect(items[1].routineSteps.length, 2);
+    });
+
+    test('current index is the last started item', () {
+      final items = buildTimeline(
+        routines: [routine(1)],
+        steps: [
+          step(1, 1, time: 300),
