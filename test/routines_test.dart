@@ -138,3 +138,23 @@ void main() {
             stepId: stepId,
             day: day.subtract(Duration(days: daysAgo)),
             doneAt: day,
+          );
+      final completions = [
+        c(1, 0), c(2, 0), // today: full
+        c(1, 1), c(2, 1), // yesterday: full
+        c(1, 2), // two days ago: partial -> breaks
+        c(1, 3), c(2, 3),
+      ];
+      expect(
+          routineStreak(
+              routine: r, steps: steps, completions: completions, now: day),
+          2);
+    });
+  });
+
+  group('reminder planning', () {
+    const colombo = FaithSettings(latitude: 6.9271, longitude: 79.8612);
+
+    test('only reminded items, only future, unique ids, routed', () {
+      final now = DateTime(2026, 12, 1, 12, 0);
+      final plan = planRoutineAlerts(
