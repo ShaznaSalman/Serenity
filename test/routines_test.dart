@@ -178,3 +178,23 @@ void main() {
       expect(plan.firstWhere((n) => n.title == 'S2').route, '/plan');
     });
   });
+
+  group('database', () {
+    late AppDatabase db;
+    setUp(() => db = AppDatabase(NativeDatabase.memory()));
+    tearDown(() => db.close());
+
+    test('templates install with steps in order', () async {
+      for (final t in routineTemplates) {
+        final id = await installTemplate(db, t);
+        final steps = await db.watchStepsOf(id).first;
+        expect(steps.length, t.steps.length, reason: t.name);
+        expect([for (final s in steps) s.title],
+            [for (final s in t.steps) s.title]);
+        expect([for (final s in steps) s.position],
+            List.generate(steps.length, (i) => i));
+      }
+      expect((await db.watchRoutines().first).length, routineTemplates.length);
+    });
+
+    test('early riser template is timed and anchors the fard prayers', () {
