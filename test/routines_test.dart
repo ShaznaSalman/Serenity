@@ -158,3 +158,23 @@ void main() {
     test('only reminded items, only future, unique ids, routed', () {
       final now = DateTime(2026, 12, 1, 12, 0);
       final plan = planRoutineAlerts(
+        routines: [routine(1), routine(2, time: 21 * 60, remind: true)],
+        steps: [
+          step(1, 1, time: 8 * 60, remind: true), // past today
+          step(2, 1, time: 18 * 60, remind: true),
+          step(3, 1, time: 19 * 60), // not reminded
+          step(4, 1, anchor: 'asr', remind: true),
+        ],
+        faith: colombo,
+        now: now,
+      );
+      // Today: S4 (asr), S2, R2. Next two days: S1, S4, S2, R2 each.
+      expect(plan.length, 3 + 4 * 2);
+      expect(plan.every((n) => n.at.isAfter(now)), isTrue);
+      expect(plan.map((n) => n.id).toSet().length, plan.length);
+      expect(plan.every((n) => n.id >= 20000 && n.id < 22000), isTrue);
+      final r2 = plan.firstWhere((n) => n.title == 'Time for R2');
+      expect(r2.route, '/routines/2/play');
+      expect(plan.firstWhere((n) => n.title == 'S2').route, '/plan');
+    });
+  });
