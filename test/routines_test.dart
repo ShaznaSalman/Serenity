@@ -218,3 +218,23 @@ void main() {
       );
       var steps = await db.watchStepsOf(id).first;
       await db.setStepDone(steps[0].id, day, true);
+      await db.setStepDone(steps[0].id, day, true); // idempotent
+      expect(await db.watchDoneStepIds(day).first, {steps[0].id});
+
+      await db.reorderSteps([steps[2].id, steps[0].id, steps[1].id]);
+      steps = await db.watchStepsOf(id).first;
+      expect([for (final s in steps) s.title], ['c', 'a', 'b']);
+
+      await db.addStep(
+          id, const RoutineStepsCompanion(title: Value('d')));
+      steps = await db.watchStepsOf(id).first;
+      expect(steps.last.title, 'd');
+      expect(steps.last.position, 3);
+
+      await db.deleteRoutine(id);
+      expect(await db.watchStepsOf(id).first, isEmpty);
+      expect(await db.watchDoneStepIds(day).first, isEmpty);
+    });
+  });
+
+  test('upgrade from v2 adds routine tables and keeps data', () async {
