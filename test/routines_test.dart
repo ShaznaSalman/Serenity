@@ -198,3 +198,23 @@ void main() {
     });
 
     test('early riser template is timed and anchors the fard prayers', () {
+      final t = routineTemplates.firstWhere((t) => t.id == 'early_riser');
+      expect(t.isDayPlan, isTrue);
+      final anchored = {for (final s in t.steps) if (s.anchor != null) s.title};
+      expect(anchored, containsAll(['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha']));
+      // Every step has a fallback clock time.
+      expect(t.steps.every((s) => s.minutes != null), isTrue);
+    });
+
+    test('done marks, reorder, add, delete cascades', () async {
+      final id = await db.createRoutine(
+        RoutinesCompanion.insert(
+            name: 'Test', colorValue: 0, createdAt: DateTime.now()),
+        [
+          for (final title in ['a', 'b', 'c'])
+            RoutineStepsCompanion.insert(
+                routineId: 0, position: 0, title: title),
+        ],
+      );
+      var steps = await db.watchStepsOf(id).first;
+      await db.setStepDone(steps[0].id, day, true);
