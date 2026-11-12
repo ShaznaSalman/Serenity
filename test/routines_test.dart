@@ -238,3 +238,23 @@ void main() {
   });
 
   test('upgrade from v2 adds routine tables and keeps data', () async {
+    final dir = await Directory.systemTemp.createTemp('serenity_v2');
+    addTearDown(() => dir.delete(recursive: true));
+    final file = File('${dir.path}/db.sqlite');
+
+    var db = AppDatabase(NativeDatabase(file));
+    await db.cycleSalah(day, 'fajr');
+    for (final t in [
+      'saved_yoga_flows',
+      'yoga_sessions',
+      'one_rep_maxes',
+      'program_enrollments',
+      'workout_sets',
+      'workouts',
+      'template_exercises',
+      'workout_templates',
+      'exercises',
+      'step_completions',
+      'routine_steps',
+      'routines',
+    ]) {
