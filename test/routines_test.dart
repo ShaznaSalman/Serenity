@@ -258,3 +258,15 @@ void main() {
       'routine_steps',
       'routines',
     ]) {
+      await db.customStatement('DROP TABLE $t');
+    }
+    await db.customStatement('PRAGMA user_version = 2');
+    await db.close();
+
+    db = AppDatabase(NativeDatabase(file));
+    addTearDown(db.close);
+    expect((await db.watchSalahBetween(day, day).first).length, 1);
+    final id = await installTemplate(db, routineTemplates.first);
+    expect(await db.watchStepsOf(id).first, isNotEmpty);
+  });
+}
