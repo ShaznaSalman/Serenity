@@ -18,3 +18,23 @@ void main() {
     addTearDown(db.close);
     await tester.binding.setSurfaceSize(const Size(420, 900));
     // Always unmount, so the once-a-second clock stream stops even if an
+    // expectation fails.
+    addTearDown(() async {
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+    });
+
+    /// Lets database work (real async) and animations (fake time) finish.
+    Future<void> settle() async {
+      for (var k = 0; k < 3; k++) {
+        await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 50)));
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+    }
+
+    Future<void> tapText(String text) async {
+      await tester.ensureVisible(find.text(text));
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.text(text));
+      await settle();
