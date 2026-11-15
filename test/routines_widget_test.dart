@@ -58,3 +58,23 @@ void main() {
     await tapText('Morning routine');
 
     // Detail screen for the new routine.
+    expect(find.text('0 of 8 done today'), findsOneWidget);
+    expect(find.text('Warm drink'), findsOneWidget);
+
+    // Tick the first step from the checklist.
+    await tester.tap(find.byType(Checkbox).first);
+    await settle();
+    expect(find.text('1 of 8 done today'), findsOneWidget);
+
+    // Play continues from the first unfinished step.
+    await tapText('Continue');
+    expect(find.text('Step 2 of 8'), findsOneWidget);
+    expect(find.text('Sun Salutation'), findsOneWidget);
+    await tapText('Done');
+    expect(find.text('Step 3 of 8'), findsOneWidget);
+    // Skip doesn't tick the step.
+    await tapText('Skip');
+    expect(find.text('Step 4 of 8'), findsOneWidget);
+
+    // A timed routine fills Today's plan.
+    appRouter.go('/');
