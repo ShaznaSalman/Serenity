@@ -38,3 +38,23 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
       await tester.tap(find.text(text));
       await settle();
+    }
+
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        databaseProvider.overrideWithValue(db),
+      ],
+      child: const SerenityApp(),
+    ));
+    await settle();
+
+    // Home shows the empty plan prompt.
+    expect(find.text('Plan your day'), findsOneWidget);
+
+    appRouter.push('/routines');
+    await settle();
+    await tapText('Add a routine');
+    await tapText('Morning routine');
+
+    // Detail screen for the new routine.
