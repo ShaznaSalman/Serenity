@@ -98,3 +98,14 @@ void main() {
 
     // More tab reaches Settings.
     appRouter.go('/more');
+    await settle();
+    await tapText('Settings');
+    expect(find.text('Appearance'), findsOneWidget);
+
+    // Unmount inside the body: drift schedules a zero-length cleanup timer
+    // on dispose, and Flutter checks for pending timers before tearDowns run.
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 100));
+  });
+}
