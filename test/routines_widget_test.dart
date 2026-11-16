@@ -78,3 +78,23 @@ void main() {
 
     // A timed routine fills Today's plan.
     appRouter.go('/');
+    await settle();
+    appRouter.push('/routines');
+    await settle();
+    await tapText('Add routine');
+    await tapText('Early riser day');
+    expect(find.text('Wake up'), findsWidgets);
+
+    appRouter.push('/plan');
+    await settle();
+    expect(find.text('Today’s plan'), findsOneWidget);
+    expect(find.textContaining('of 46 done'), findsOneWidget);
+
+    // Home now shows the plan card instead of the prompt.
+    appRouter.go('/');
+    await settle();
+    expect(find.text('Plan your day'), findsNothing);
+    expect(find.text('Full day'), findsOneWidget);
+
+    // More tab reaches Settings.
+    appRouter.go('/more');
