@@ -38,3 +38,20 @@ void main() {
       expect(computeStreak({morning, evening}, today), 1);
     });
 
+    test('long unbroken streak', () {
+      final days = {for (var i = 0; i < 30; i++) d(i)};
+      expect(computeStreak(days, today), 30);
+    });
+  });
+
+  group('dayOf', () {
+    test('strips time component', () {
+      expect(dayOf(DateTime(2026, 11, 5, 14, 37, 9)), DateTime(2026, 11, 5));
+    });
+
+    test('is idempotent', () {
+      final once = dayOf(DateTime(2026, 11, 5, 1, 2, 3));
+      expect(dayOf(once), once);
+    });
+  });
+}
