@@ -18,3 +18,23 @@ void main() {
     test('consecutive run ending today', () {
       expect(computeStreak({d(0), d(1), d(2)}, today), 3);
     });
+
+    test('yesterday logged but not today → still counts (grace day)', () {
+      expect(computeStreak({d(1), d(2), d(3)}, today), 3);
+    });
+
+    test('gap two days ago breaks the streak', () {
+      // today + yesterday logged, then a gap at day 2
+      expect(computeStreak({d(0), d(1), d(3), d(4)}, today), 2);
+    });
+
+    test('only old logs (2+ days ago) → 0', () {
+      expect(computeStreak({d(2), d(3)}, today), 0);
+    });
+
+    test('duplicate / unnormalized timestamps collapse to one day', () {
+      final morning = DateTime(2026, 11, 5, 8);
+      final evening = DateTime(2026, 11, 5, 22);
+      expect(computeStreak({morning, evening}, today), 1);
+    });
+
