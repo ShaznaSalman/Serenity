@@ -78,3 +78,23 @@ void main() {
 
     test('records beaten', () {
       const before = PersonalBests(weight: 70, oneRepMax: 80, volume: 480, reps: 8);
+      expect(recordsBeaten(_set(weight: 72.5, reps: 5), before, 'weight_reps'),
+          containsAll([PrKind.weight, PrKind.oneRepMax]));
+      expect(recordsBeaten(_set(weight: 50, reps: 10), before, 'weight_reps'),
+          {PrKind.volume});
+      expect(recordsBeaten(_set(weight: 50, reps: 5), before, 'weight_reps'),
+          isEmpty);
+      // No history yet: a first set is not a "record".
+      expect(recordsBeaten(_set(weight: 50, reps: 5), const PersonalBests(),
+          'weight_reps'), isEmpty);
+      expect(recordsBeaten(_set(reps: 9), before, 'reps'), {PrKind.reps});
+      expect(
+          recordsBeaten(_set(seconds: 45), const PersonalBests(seconds: 30), 'time'),
+          {PrKind.time});
+      expect(
+          recordsBeaten(_set(weight: 200, reps: 1, type: 'warmup'), before,
+              'weight_reps'),
+          isEmpty);
+    });
+
+    test('warm-up ramp', () {
