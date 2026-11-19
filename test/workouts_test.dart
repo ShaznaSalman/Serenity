@@ -38,3 +38,23 @@ void main() {
         for (final m in e.secondary) {
           expect(muscleLabels, contains(m), reason: '${e.key} $m');
         }
+        expect(equipmentLabels, contains(e.equipment), reason: e.key);
+        expect(kindLabels, contains(e.kind), reason: e.key);
+        expect(e.steps, isNotEmpty, reason: e.key);
+      }
+    });
+
+    test('every starter plan uses library exercises', () {
+      final keys = exerciseLibrary.map((e) => e.key).toSet();
+      for (final p in starterPlans) {
+        for (final s in p.slots) {
+          expect(keys, contains(s.key), reason: '${p.name}: ${s.key}');
+        }
+      }
+    });
+  });
+
+  group('maths', () {
+    test('estimated 1RM', () {
+      expect(estimateOneRepMax(100, 1), 100);
+      expect(estimateOneRepMax(100, 10), closeTo(133.33, 0.01));
