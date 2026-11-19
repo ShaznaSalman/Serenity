@@ -58,3 +58,23 @@ void main() {
     test('estimated 1RM', () {
       expect(estimateOneRepMax(100, 1), 100);
       expect(estimateOneRepMax(100, 10), closeTo(133.33, 0.01));
+      expect(estimateOneRepMax(100, 20), isNull); // too many reps
+      expect(estimateOneRepMax(null, 5), isNull);
+      expect(estimateOneRepMax(0, 5), isNull);
+    });
+
+    test('personal bests ignore warm-ups and unticked sets', () {
+      final b = PersonalBests.of([
+        _set(weight: 60, reps: 8),
+        _set(weight: 70, reps: 5),
+        _set(weight: 100, reps: 1, type: 'warmup'),
+        _set(weight: 90, reps: 3, done: false),
+      ]);
+      expect(b.weight, 70);
+      expect(b.volume, 480); // 60 × 8
+      expect(b.reps, 8);
+      expect(b.oneRepMax, closeTo(81.67, 0.01)); // 70 × (1 + 5/30)
+    });
+
+    test('records beaten', () {
+      const before = PersonalBests(weight: 70, oneRepMax: 80, volume: 480, reps: 8);
