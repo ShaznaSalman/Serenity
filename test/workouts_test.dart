@@ -98,3 +98,23 @@ void main() {
     });
 
     test('warm-up ramp', () {
+      final ramp = warmupSets(100);
+      expect([for (final r in ramp) r.weight], [20, 50, 70, 85]);
+      expect([for (final r in ramp) r.reps], [10, 5, 3, 1]);
+      expect(warmupSets(20), isEmpty);
+      // Light working weight: no duplicate or above-working steps.
+      final light = warmupSets(30);
+      expect(light.every((r) => r.weight < 30), isTrue);
+      expect(light.map((r) => r.weight).toSet().length, light.length);
+    });
+
+    test('plates', () {
+      expect(platesFor(100).perSide, [25, 15]);
+      expect(platesFor(60).perSide, [20]);
+      expect(platesFor(20).perSide, isEmpty);
+      final odd = platesFor(61);
+      expect(odd.perSide, [20]);
+      expect(odd.remainder, closeTo(1, 1e-9));
+      expect(platesFor(102.5).perSide, [25, 15, 1.25]);
+    });
+
