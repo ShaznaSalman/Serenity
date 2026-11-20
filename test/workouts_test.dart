@@ -178,3 +178,23 @@ void main() {
       final empty = await db.startWorkout(name: 'Nothing');
       expect(await db.finishWorkout(empty), isFalse);
       expect(await db.watchWorkout(empty).first, isNull);
+    });
+
+    test('next workout pre-fills from last time', () async {
+      final bench = (await db.exerciseByKey('bench_press'))!;
+      final first = await db.startWorkout(name: 'A');
+      await db.addExerciseToWorkout(first, bench.id, sets: 2);
+      for (final (i, s) in (await db.watchSetsOf(first).first).indexed) {
+        await db.updateSet(
+            s.id,
+            WorkoutSetsCompanion(
+                weight: Value(50.0 + i * 5), reps: const Value(8), done: const Value(true)));
+      }
+      await db.finishWorkout(first);
+
+      final second = await db.startWorkout(name: 'B');
+      await db.addExerciseToWorkout(second, bench.id, sets: 3);
+      final sets = await db.watchSetsOf(second).first;
+      expect([for (final s in sets) s.weight], [50, 55, 55]);
+      expect(sets.every((s) => !s.done), isTrue);
+    });
