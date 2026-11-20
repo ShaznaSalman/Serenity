@@ -118,3 +118,43 @@ void main() {
       expect(platesFor(102.5).perSide, [25, 15, 1.25]);
     });
 
+    test('formatting', () {
+      expect(formatWeight(60), '60');
+      expect(formatWeight(62.5), '62.5');
+      expect(formatWeight(1.25), '1.25');
+      expect(formatSeconds(45), '45s');
+      expect(formatSeconds(90), '1m 30s');
+      expect(describeSet(_set(weight: 60, reps: 8), 'weight_reps'), '60 kg × 8');
+      expect(describeSet(_set(seconds: 30), 'time'), '30s');
+    });
+  });
+
+  group('database', () {
+    late AppDatabase db;
+    setUp(() => db = AppDatabase(NativeDatabase.memory()));
+    tearDown(() => db.close());
+
+    test('built-ins are seeded on open and re-sync is idempotent', () async {
+      final list = await db.watchExercises().first;
+      expect(list.length, exerciseLibrary.length);
+      await db.syncBuiltinExercises();
+      expect((await db.watchExercises().first).length, exerciseLibrary.length);
+    });
+
+    test('starter plans install; workout pre-fills from the plan', () async {
+      for (final p in starterPlans) {
+        await installPlan(db, p);
+      }
+      final plans = await db.watchWorkoutTemplates().first;
+      expect(plans.length, starterPlans.length);
+
+      final core = plans.firstWhere((p) => p.name == 'Core');
+      final id = await db.startWorkout(name: 'Core', templateId: core.id);
+      final sets = await db.watchSetsOf(id).first;
+      final expected = starterPlans
+          .firstWhere((p) => p.name == 'Core')
+          .slots
+          .fold<int>(0, (n, s) => n + s.sets);
+      expect(sets.length, expected);
+      expect(sets.first.reps, 15); // crunches 3 × 15
+      final plank = await db.exerciseByKey('plank');
