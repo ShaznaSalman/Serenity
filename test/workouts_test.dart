@@ -158,3 +158,23 @@ void main() {
       expect(sets.length, expected);
       expect(sets.first.reps, 15); // crunches 3 × 15
       final plank = await db.exerciseByKey('plank');
+      expect(sets.firstWhere((s) => s.exerciseId == plank!.id).seconds, 30);
+    });
+
+    test('finish drops unticked sets; empty workout is discarded', () async {
+      final squat = (await db.exerciseByKey('barbell_squat'))!;
+      final id = await db.startWorkout(name: 'Legs');
+      await db.addExerciseToWorkout(id, squat.id, sets: 3);
+      var sets = await db.watchSetsOf(id).first;
+      await db.updateSet(
+          sets[0].id,
+          const WorkoutSetsCompanion(
+              weight: Value(60), reps: Value(5), done: Value(true)));
+      expect(await db.finishWorkout(id), isTrue);
+      sets = await db.watchSetsOf(id).first;
+      expect(sets.length, 1);
+      expect(await db.watchActiveWorkout().first, isNull);
+
+      final empty = await db.startWorkout(name: 'Nothing');
+      expect(await db.finishWorkout(empty), isFalse);
+      expect(await db.watchWorkout(empty).first, isNull);
