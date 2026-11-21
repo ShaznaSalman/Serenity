@@ -198,3 +198,23 @@ void main() {
       expect([for (final s in sets) s.weight], [50, 55, 55]);
       expect(sets.every((s) => !s.done), isTrue);
     });
+
+    test('warm-up sets go first; add set copies the last one', () async {
+      final dl = (await db.exerciseByKey('deadlift'))!;
+      final id = await db.startWorkout(name: 'Pull');
+      await db.addExerciseToWorkout(id, dl.id, sets: 1);
+      final work = (await db.watchSetsOf(id).first).single;
+      await db.updateSet(work.id,
+          const WorkoutSetsCompanion(weight: Value(100), reps: Value(5)));
+      await db.addWarmupSets(id, 0, warmupSets(100));
+      await db.addSet(id, 0);
+      final sets = await db.watchSetsOf(id).first;
+      expect([for (final s in sets) s.setType],
+          ['warmup', 'warmup', 'warmup', 'warmup', 'normal', 'normal']);
+      expect(sets.last.weight, 100);
+      expect([for (final s in sets) s.setIndex], [0, 1, 2, 3, 4, 5]);
+    });
+
+    test('deleting a plan keeps past workouts', () async {
+      final planId = await installPlan(db, starterPlans[2]);
+      final w = await db.startWorkout(name: 'Core', templateId: planId);
