@@ -238,3 +238,25 @@ void main() {
         RoutinesCompanion.insert(
             name: 'Keep me', colorValue: 0, createdAt: DateTime.now()),
         const []);
+    for (final t in [
+      'saved_yoga_flows',
+      'yoga_sessions',
+      'one_rep_maxes',
+      'program_enrollments',
+      'workout_sets',
+      'workouts',
+      'template_exercises',
+      'workout_templates',
+      'exercises',
+    ]) {
+      await db.customStatement('DROP TABLE $t');
+    }
+    await db.customStatement('PRAGMA user_version = 3');
+    await db.close();
+
+    db = AppDatabase(NativeDatabase(file));
+    addTearDown(db.close);
+    expect((await db.watchRoutines().first).single.name, 'Keep me');
+    expect((await db.watchExercises().first).length, exerciseLibrary.length);
+  });
+}
