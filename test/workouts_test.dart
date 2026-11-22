@@ -218,3 +218,23 @@ void main() {
     test('deleting a plan keeps past workouts', () async {
       final planId = await installPlan(db, starterPlans[2]);
       final w = await db.startWorkout(name: 'Core', templateId: planId);
+      final s = (await db.watchSetsOf(w).first).first;
+      await db.updateSet(s.id, const WorkoutSetsCompanion(done: Value(true)));
+      await db.finishWorkout(w);
+      await db.deleteWorkoutTemplate(planId);
+      final kept = await db.watchWorkout(w).first;
+      expect(kept, isNotNull);
+      expect(kept!.templateId, isNull);
+    });
+  });
+
+  test('upgrade from v3 adds workout tables, keeps routines', () async {
+    final dir = await Directory.systemTemp.createTemp('serenity_v3');
+    addTearDown(() => dir.delete(recursive: true));
+    final file = File('${dir.path}/db.sqlite');
+
+    var db = AppDatabase(NativeDatabase(file));
+    await db.createRoutine(
+        RoutinesCompanion.insert(
+            name: 'Keep me', colorValue: 0, createdAt: DateTime.now()),
+        const []);
