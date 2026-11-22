@@ -18,3 +18,23 @@ void main() {
         expect(p.intensity, inInclusiveRange(1, 3), reason: p.key);
         for (final f in p.focus) {
           expect(yogaFocusLabels, contains(f), reason: '${p.key} $f');
+        }
+      }
+    });
+
+    test('my sessions only use known poses', () {
+      for (final f in myYogaFlows) {
+        for (final s in f.steps) {
+          expect(yogaPoseByKey, contains(s.pose), reason: '${f.key} ${s.pose}');
+          expect(s.seconds, greaterThan(0));
+        }
+      }
+    });
+
+    test('sun salutation: 5 rounds of 12 poses, 5 seconds each', () {
+      final f = myFlowByKey('sun_salutation')!;
+      expect(f.steps.length, 60);
+      expect(f.steps.every((s) => s.seconds == 5), isTrue);
+      expect(f.seconds, 300);
+      expect(f.steps.first.note, 'Round 1 of 5');
+      expect(f.steps[48].note, 'Round 5 of 5');
