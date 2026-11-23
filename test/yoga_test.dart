@@ -38,3 +38,23 @@ void main() {
       expect(f.seconds, 300);
       expect(f.steps.first.note, 'Round 1 of 5');
       expect(f.steps[48].note, 'Round 5 of 5');
+    });
+
+    test('session lengths match the plan', () {
+      int mins(String k) => (myFlowByKey(k)!.seconds / 60).round();
+      expect(mins('main_flow'), inInclusiveRange(30, 40));
+      expect(mins('face_yoga'), inInclusiveRange(5, 7));
+      expect(mins('bedtime'), inInclusiveRange(10, 15));
+    });
+
+    test('sided poses in the main flow come as right/left pairs', () {
+      final steps = myFlowByKey('main_flow')!.steps;
+      for (var i = 0; i < steps.length; i++) {
+        if (steps[i].side == 'right') {
+          expect(steps[i + 1].pose, steps[i].pose);
+          expect(steps[i + 1].side, 'left');
+        }
+      }
+    });
+
+    test('routine template links point at real yoga sessions', () {
