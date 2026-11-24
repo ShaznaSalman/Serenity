@@ -98,3 +98,23 @@ void main() {
           final p = yogaPoseByKey[s.pose]!;
           expect(p.yin || p.role == PoseRole.breath, isTrue,
               reason: '$style ${p.key}');
+          expect(p.intensity, 1, reason: '$style ${p.key}');
+        }
+      }
+    });
+
+    test('focus is favoured', () {
+      var withHips = 0, withoutHips = 0;
+      for (var seed = 0; seed < 8; seed++) {
+        int hips(YogaFlow f) => f.steps
+            .where((s) => yogaPoseByKey[s.pose]!.focus.contains('hips'))
+            .length;
+        withHips += hips(buildYogaSession(
+            minutes: 30, style: 'hatha', focus: {'hips'}, seed: seed));
+        withoutHips +=
+            hips(buildYogaSession(minutes: 30, style: 'hatha', seed: seed));
+      }
+      expect(withHips, greaterThan(withoutHips));
+    });
+
+    test('no pose repeats except vinyasa links and sides', () {
