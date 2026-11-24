@@ -78,3 +78,23 @@ void main() {
           expect(f.steps.last.pose, 'corpse', reason: '$style $m');
           expect(f.steps.first.pose, 'easy_seat');
         }
+      }
+    });
+
+    test('beginner leaves out strong poses', () {
+      for (var seed = 0; seed < 10; seed++) {
+        final f = buildYogaSession(
+            minutes: 45, style: 'hatha', beginner: true, seed: seed);
+        for (final s in f.steps) {
+          expect(yogaPoseByKey[s.pose]!.intensity, lessThan(3), reason: s.pose);
+        }
+      }
+    });
+
+    test('yin and restorative only use passive poses', () {
+      for (final style in ['yin', 'restorative']) {
+        final f = buildYogaSession(minutes: 45, style: style, seed: 4);
+        for (final s in f.steps) {
+          final p = yogaPoseByKey[s.pose]!;
+          expect(p.yin || p.role == PoseRole.breath, isTrue,
+              reason: '$style ${p.key}');
