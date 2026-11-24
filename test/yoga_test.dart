@@ -58,3 +58,23 @@ void main() {
     });
 
     test('routine template links point at real yoga sessions', () {
+      for (final t in routineTemplates) {
+        for (final s in t.steps) {
+          final link = s.link;
+          if (link != null && link.startsWith('/body/yoga/flows/')) {
+            expect(myFlowByKey(link.split('/').last), isNotNull, reason: link);
+          }
+        }
+      }
+    });
+  });
+
+  group('builder', () {
+    test('fills exactly the requested time in every style', () {
+      for (final style in yogaStyleLabels.keys) {
+        for (final m in const [10, 20, 30, 45, 60]) {
+          final f = buildYogaSession(minutes: m, style: style, seed: m);
+          expect(f.seconds, m * 60, reason: '$style $m');
+          expect(f.steps.last.pose, 'corpse', reason: '$style $m');
+          expect(f.steps.first.pose, 'easy_seat');
+        }
