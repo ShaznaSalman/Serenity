@@ -118,3 +118,23 @@ void main() {
     });
 
     test('no pose repeats except vinyasa links and sides', () {
+      final f = buildYogaSession(minutes: 60, style: 'hatha', seed: 11);
+      final seen = <String>{};
+      for (final s in f.steps) {
+        if (s.side == 'left') continue;
+        expect(seen.add(s.pose), isTrue, reason: s.pose);
+      }
+    });
+
+    test('deterministic per seed', () {
+      String sig(int seed) => buildYogaSession(
+              minutes: 30, style: 'vinyasa', seed: seed)
+          .steps
+          .map((s) => s.pose)
+          .join(',');
+      expect(sig(3), sig(3));
+    });
+
+    test('saved JSON round-trips', () {
+      final f = buildYogaSession(minutes: 20, style: 'vinyasa', seed: 1);
+      final saved = SavedYogaFlow(
