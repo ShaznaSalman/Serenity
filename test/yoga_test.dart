@@ -138,3 +138,27 @@ void main() {
     test('saved JSON round-trips', () {
       final f = buildYogaSession(minutes: 20, style: 'vinyasa', seed: 1);
       final saved = SavedYogaFlow(
+        id: 1,
+        name: f.name,
+        style: f.style,
+        steps: flowToJson(f),
+        createdAt: DateTime(2026),
+      );
+      final back = flowFromSaved(saved);
+      expect(jsonEncode([for (final s in back.steps) s.toJson()]),
+          flowToJson(f));
+      expect(back.seconds, f.seconds);
+    });
+  });
+
+  test('database logs sessions and saves flows', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    await db.logYogaSession('Face yoga', 'face', 360);
+    expect((await db.watchYogaSessions().first).single.seconds, 360);
+    final id = await db.saveYogaFlow('Mine', 'yin', '[]');
+    expect((await db.savedYogaFlow(id))!.name, 'Mine');
+    await db.deleteSavedYogaFlow(id);
+    expect(await db.watchSavedYogaFlows().first, isEmpty);
+  });
+}
