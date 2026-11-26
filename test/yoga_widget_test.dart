@@ -38,3 +38,23 @@ void main() {
           await tester.scrollUntilVisible(f, 300, scrollable: list, maxScrolls: 20);
         } catch (_) {
           await tester.scrollUntilVisible(f, -300, scrollable: list, maxScrolls: 40);
+        }
+      }
+      await tester.ensureVisible(f);
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(f);
+      await settle();
+    }
+
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        databaseProvider.overrideWithValue(db),
+      ],
+      child: const SerenityApp(),
+    ));
+    await settle();
+
+    appRouter.go('/body');
+    await settle();
+    await tapFinder(find.text('Yoga'));
