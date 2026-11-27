@@ -58,3 +58,23 @@ void main() {
     appRouter.go('/body');
     await settle();
     await tapFinder(find.text('Yoga'));
+    expect(find.text('Sun Salutation × 5'), findsOneWidget);
+    expect(find.text('Main yoga flow'), findsOneWidget);
+
+    // Face yoga: first exercise, manual skip, then auto-advance on timer.
+    await tapFinder(find.text('Face yoga'));
+    expect(find.text('Cheek Puff'), findsOneWidget);
+    expect(find.text('1 of 8 · 6m 10s left'), findsOneWidget);
+    await tapFinder(find.byTooltip('Next pose'));
+    expect(find.text('Other cheek'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 51));
+    expect(find.text('Fish Face'), findsOneWidget);
+    await tapFinder(find.text('How to do it'));
+    expect(find.textContaining('Suck your cheeks in'), findsOneWidget);
+    await tester.tapAt(const Offset(200, 80)); // close sheet
+    await settle();
+
+    // Leaving after >1 minute logs the practice.
+    await tester.pump(const Duration(seconds: 15));
+    appRouter.go('/body');
+    await settle();
