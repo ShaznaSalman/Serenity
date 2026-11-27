@@ -78,3 +78,23 @@ void main() {
     await tester.pump(const Duration(seconds: 15));
     appRouter.go('/body');
     await settle();
+    final logged = await tester.runAsync(() => db.watchYogaSessions().first);
+    expect(logged!.single.title, 'Face yoga');
+
+    // Builder: Yin, 20 minutes.
+    appRouter.push('/body/yoga/build');
+    await settle();
+    await tapFinder(find.text('Yin'));
+    await tapFinder(find.text('Build my session'));
+    expect(find.text('20-min Yin · 20 min'), findsOneWidget);
+    expect(find.text('Easy Seat'), findsOneWidget);
+    await tapFinder(find.text('Start'));
+    expect(find.text('Easy Seat'), findsOneWidget);
+    expect(find.text('Sukhasana'), findsOneWidget);
+    appRouter.go('/body');
+    await settle();
+
+    // Dictionary search by Sanskrit name.
+    appRouter.push('/body/yoga/poses');
+    await settle();
+    await tester.enterText(find.byType(TextField), 'kapota');
