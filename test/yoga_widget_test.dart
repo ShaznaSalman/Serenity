@@ -98,3 +98,11 @@ void main() {
     appRouter.push('/body/yoga/poses');
     await settle();
     await tester.enterText(find.byType(TextField), 'kapota');
+    await settle();
+    expect(find.text('Sleeping Pigeon'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 100));
+  });
+}
